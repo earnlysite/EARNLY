@@ -3,153 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Espace client Earnly — Démonstration (données fictives)</title>
-<meta name="description" content="Démonstration du parcours utilisateur Earnly : salaire acquis, montant disponible, simulation, frais affichés avant validation, historique et remboursements. Données fictives.">
+<title>Application Earnly — Démonstration (données fictives)</title>
+<meta name="description" content="L’application Earnly en démonstration : salaire déjà gagné, calendrier du cycle, demande de versement avec frais affichés, historique et réglages. Données fictives.">
 <link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/espace-client.html">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#0b1120">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Espace client Earnly — Démonstration">
+<meta property="og:title" content="Application Earnly — Démonstration">
 <meta property="og:description" content="Le parcours d’une avance, de la consultation au remboursement, avec des données fictives.">
 <meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/espace-client.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
 <link rel="stylesheet" href="earnly.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="anim.css">
 </head>
-<body class="app" data-page="client">
+<body class="app app-client" data-page="client">
 <a class="skip" href="#app">Aller à l’application</a>
 <div class="demo-bar" role="note"><div class="db-in"><b>Démonstration.</b><span>Aucune avance réelle, aucun versement, aucune donnée transmise : tout reste dans votre navigateur.</span><a href="index.html">Retour au site</a></div></div>
 
 <div class="client-wrap">
-  <div>
+  <div class="client-stage">
     <div class="device">
-      <div class="device-s" id="app">
-        <div class="device-status" aria-hidden="true"><span>9:41</span><span class="device-isl"></span><span>●●●</span></div>
-        <div class="app-h">
-          <div class="bk"><i aria-hidden="true">B</i><div><b>Banque de démonstration</b><small id="hName">Bonjour</small></div></div>
-          <span class="pill demo">Démo</span>
-        </div>
+      <div class="device-s ea" id="app">
+        <div class="device-status" aria-hidden="true"><span>9:41</span><span class="device-isl"></span><span class="sig">●●● <i></i></span></div>
+
+        <header class="ea-h">
+          <div><b>Banque de démonstration</b><small>Compte courant ··· 4417</small></div>
+          <button type="button" class="ea-av" data-go="settings" aria-label="Réglages du profil" id="hAv">C</button>
+        </header>
 
         <div class="app-body">
-          <!-- Accueil -->
+          <!-- ACCUEIL -->
           <section class="scr on" id="scr-home" aria-label="Accueil">
-            <div class="acard dark">
-              <div class="xs muted">Salaire acquis au jour <b id="hDays" style="color:#fff">—</b> / 30</div>
-              <div class="big" style="margin-top:6px" id="hEarned">—</div>
-              <div class="bar" style="height:6px;margin-top:14px;background:#1f2a44"><i class="b-gr" id="hProg"></i></div>
-              <div class="xs muted" style="margin-top:8px">Salaire mensuel de référence : <span id="hSalary">—</span> · prochaine paie le <span id="hPay">—</span></div>
+            <p class="ea-hi" id="hHello">Bonjour</p>
+            <div class="ea-bal"><span>Solde du compte</span><b id="hBal">—</b></div>
+
+            <div class="ea-dark">
+              <div class="ea-row"><span class="ea-k">Salaire déjà gagné</span><span class="ea-k dim">mois de 30 jours</span></div>
+              <div class="ea-big" id="hEarned">—</div>
+              <div class="ea-sub">Salaire de référence : <span id="hSalary">—</span></div>
+              <div class="ea-prog"><i id="hProg"></i><em id="hCap"></em></div>
+              <div class="ea-row ea-foot"><span>Jours écoulés <b id="hDays">—</b>/30</span><span>Plafond à 40 %</span></div>
             </div>
-            <div class="acard">
-              <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Disponible maintenant</h3><b class="num" style="font-size:24px;color:var(--gr-ink)" id="hAvail">—</b></div>
-              <div class="bar" style="height:8px;margin-top:12px" id="hBar" role="img"><i class="b-ink" id="hBarA"></i><i class="b-gr" id="hBarR"></i></div>
-              <div class="legend"><span><i style="background:var(--ink)"></i>Déjà avancé <b id="hAlready">—</b></span><span><i style="background:var(--gr)"></i>Disponible</span></div>
-              <div class="xs muted" style="margin-top:8px">Plafond : 40 % du salaire acquis, soit <b id="hCeil">—</b></div>
-              <button class="btn btn-gr" style="width:100%;margin-top:14px;border-radius:12px" type="button" data-go="request" id="hCta">Demander une avance</button>
+
+            <div class="ea-card ea-acc">
+              <span class="ea-k gr">Montant accessible</span>
+              <div class="ea-big gr" id="hAvail">—</div>
+              <div class="ea-sub" id="hAlready">—</div>
+              <button class="ea-btn" type="button" data-go="request" id="hCta">Demander un versement <span aria-hidden="true">→</span></button>
             </div>
-            <div class="acard" id="hNext">
-              <h3>Prochain remboursement</h3>
-              <div id="hNextBody" style="margin-top:8px"></div>
+
+            <div class="ea-note"><b>Frais de service :</b> 5,5 % du montant demandé, affichés en euros avant toute validation. Remboursement automatique à la réception du salaire.</div>
+
+            <div class="ea-card" id="hNext"></div>
+          </section>
+
+          <!-- CALENDRIER -->
+          <section class="scr" id="scr-calendar" aria-label="Calendrier du cycle">
+            <h2 class="ea-t">Calendrier</h2>
+            <div class="ea-dark">
+              <div class="ea-row"><span class="ea-k">Avancement du cycle</span><span class="ea-k" id="cPct">—</span></div>
+              <div class="ea-big" id="cEarned">—</div>
+              <div class="ea-sub" id="cOf">—</div>
+              <div class="ea-prog"><i id="cProg"></i></div>
+              <div class="ea-row ea-foot"><span id="cDay">—</span><span id="cRate">—</span><span>Paie : jour 30</span></div>
+            </div>
+            <div class="ea-card">
+              <span class="ea-k">Salaire acquis cumulé</span>
+              <div id="cChart" class="ea-chart" role="img"></div>
+              <div class="legend" style="margin-top:4px"><span><i style="background:#22c68a"></i>Salaire acquis</span><span><i style="background:#7c3aed"></i>Plafond 40 %</span></div>
+            </div>
+            <div class="ea-card">
+              <div class="ea-row"><span class="ea-k">Jours du cycle</span><span class="ea-k dim">touchez un jour</span></div>
+              <div class="ea-days" id="cGrid" role="grid" aria-label="Jours du cycle de paie"></div>
+              <div class="ea-peek" id="cPeek" aria-live="polite"></div>
             </div>
           </section>
 
-          <!-- Demande -->
-          <section class="scr" id="scr-request" aria-label="Demander une avance">
-            <div class="acard" style="text-align:center">
-              <label for="rAmt" class="small muted">Montant souhaité</label>
-              <div class="amt-in"><input id="rAmt" inputmode="decimal" autocomplete="off" value="100" aria-describedby="rMax"><span>€</span></div>
-              <div class="xs muted" id="rMax">—</div>
-              <input class="range gr" type="range" id="rRange" min="0" max="100" step="5" value="100" aria-label="Ajuster le montant" style="margin-top:14px">
-              <div class="chips" style="justify-content:center;margin-top:12px" role="group" aria-label="Montants rapides">
-                <button type="button" data-amt="50">50 €</button><button type="button" data-amt="100">100 €</button><button type="button" data-amt="200">200 €</button><button type="button" data-amt="max">Maximum</button>
+          <!-- VERSEMENT -->
+          <section class="scr" id="scr-request" aria-label="Demander un versement">
+            <h2 class="ea-t">Demander un versement</h2>
+            <div class="ea-dark">
+              <span class="ea-k">Montant accessible</span>
+              <div class="ea-big" id="rAvail">—</div>
+              <div class="ea-sub" id="rAvailSub">—</div>
+            </div>
+            <div class="ea-card">
+              <label class="ea-k" for="rAmt">Montant du versement</label>
+              <div class="ea-amt"><input id="rAmt" inputmode="decimal" autocomplete="off" value="100"><span>€</span></div>
+              <div class="ea-chips" role="group" aria-label="Part du montant accessible">
+                <button type="button" data-pct="25">25 %</button><button type="button" data-pct="50">50 %</button><button type="button" data-pct="75">75 %</button><button type="button" data-pct="100">100 %</button>
               </div>
             </div>
-            <div class="callout am" id="rErr" role="alert" style="display:none;margin-top:12px"><span></span></div>
-            <div class="acard">
-              <h3>Détail avant validation</h3>
-              <div style="margin-top:6px">
-                <div class="arow"><span>Montant demandé</span><b id="rReq">—</b></div>
-                <div class="arow"><span>Frais de service (5,5 %)</span><b id="rFee">—</b></div>
-                <div class="arow"><span class="muted small">dont banque 5 % · Earnly 0,5 %</span><b class="small muted" id="rSplit">—</b></div>
-                <div class="arow"><span><b>Vous recevez</b></span><b id="rNet" style="color:var(--gr-ink)">—</b></div>
-                <div class="arow"><span>Remboursé le <span id="rPay">—</span></span><b id="rRepay">—</b></div>
-                <div class="arow"><span class="muted">Disponible après cette avance</span><b class="muted" id="rLeft">—</b></div>
-              </div>
+            <div class="callout am" id="rErr" role="alert" style="display:none;margin-top:10px"><span></span></div>
+            <div class="ea-card ea-recap">
+              <div class="arow"><span>Montant demandé</span><b id="rReq">—</b></div>
+              <div class="arow"><span>Frais de service (5,5 %)</span><b id="rFee">—</b></div>
+              <div class="arow sm"><span>dont banque 5 % · dont Earnly 0,5 %</span><b id="rSplit">—</b></div>
+              <div class="arow hl"><span>Vous recevez</span><b id="rNet">—</b></div>
+              <div class="arow"><span>Prélevé à la paie</span><b id="rRepay">—</b></div>
+              <div class="arow sm"><span>Accessible après ce versement</span><b id="rLeft">—</b></div>
             </div>
-            <label class="check" style="margin-top:14px;padding:0 4px"><input type="checkbox" id="rOk"><span>J’ai pris connaissance du montant des frais et j’accepte que l’avance et les frais soient prélevés à réception de mon salaire.</span></label>
-            <button class="btn btn-gr" type="button" id="rGo" style="width:100%;margin-top:14px;border-radius:12px" disabled>Continuer</button>
+            <label class="check ea-ok"><input type="checkbox" id="rOk"><span>J’ai pris connaissance des frais et j’accepte le prélèvement de l’avance et des frais à réception de mon salaire.</span></label>
+            <button class="ea-btn gr" type="button" id="rGo" disabled>Continuer</button>
           </section>
 
-          <!-- Activité -->
-          <section class="scr" id="scr-activity" aria-label="Activité">
-            <div class="seg" role="tablist" aria-label="Activité" style="margin-top:4px;width:100%;display:grid;grid-template-columns:1fr 1fr">
-              <button type="button" role="tab" aria-selected="true" data-act="hist">Historique</button>
-              <button type="button" role="tab" aria-selected="false" data-act="rep">Remboursements</button>
+          <!-- HISTORIQUE -->
+          <section class="scr" id="scr-history" aria-label="Historique">
+            <h2 class="ea-t">Historique</h2>
+            <div class="ea-seg" role="tablist" aria-label="Filtrer l’historique">
+              <button type="button" role="tab" aria-selected="true" data-hf="all">Tout</button>
+              <button type="button" role="tab" aria-selected="false" data-hf="pending">À rembourser</button>
+              <button type="button" role="tab" aria-selected="false" data-hf="repaid">Remboursés</button>
             </div>
-            <div id="actHist"></div>
-            <div id="actRep" hidden></div>
+            <div class="ea-card" id="hList"></div>
+            <div class="ea-card" id="hRepay"></div>
           </section>
 
-          <!-- Profil -->
-          <section class="scr" id="scr-profile" aria-label="Profil et paramètres">
-            <div class="acard">
-              <h3>Informations personnelles</h3>
-              <form id="pForm" style="display:grid;gap:12px;margin-top:12px" novalidate>
+          <!-- RÉGLAGES -->
+          <section class="scr" id="scr-settings" aria-label="Réglages">
+            <h2 class="ea-t">Réglages</h2>
+            <div class="ea-card">
+              <span class="ea-k">Profil (démonstration)</span>
+              <form id="pForm" class="ea-form" novalidate>
                 <label class="field"><span>Prénom</span><input class="in" name="name" autocomplete="off" maxlength="40"></label>
-                <label class="field"><span>Salaire mensuel de référence</span><div class="in-suffix"><input class="in num" name="salary" inputmode="decimal"><em>€</em></div><span class="hint">Dans le service réel, il serait déterminé par la banque.</span><span class="err"></span></label>
-                <label class="field"><span>Jour du cycle de paie</span><div class="in-suffix"><input class="in num" name="days" inputmode="numeric"><em>/ 30</em></div><span class="err"></span></label>
-                <button class="btn btn-p" type="submit">Enregistrer</button>
+                <label class="field"><span>Salaire mensuel de référence</span><div class="in-suffix"><input class="in num" name="salary" inputmode="decimal"><em>€</em></div><span class="err"></span></label>
+                <label class="field"><span>Jour du cycle</span><div class="in-suffix"><input class="in num" name="days" inputmode="numeric"><em>/ 30</em></div><span class="err"></span></label>
+                <button class="ea-btn" type="submit">Enregistrer</button>
               </form>
             </div>
-            <div class="acard">
-              <h3>Paramètres</h3>
-              <label class="check" style="margin-top:12px"><input type="checkbox" id="pNotif"><span>Me rappeler la date de remboursement (démonstration, aucune notification envoyée)</span></label>
-              <div class="arow" style="margin-top:10px"><span>Frais de service</span><b>5,5 % du montant</b></div>
+            <div class="ea-card">
+              <span class="ea-k">Conditions</span>
+              <div class="arow"><span>Frais de service</span><b>5,5 % du montant</b></div>
               <div class="arow"><span>Plafond</span><b>40 % du salaire acquis</b></div>
+              <div class="arow"><span>Remboursement</span><b>À réception du salaire</b></div>
+              <label class="check" style="margin-top:10px"><input type="checkbox" id="pNotif"><span>Me rappeler la date de prélèvement (démonstration)</span></label>
             </div>
-            <div class="acard">
-              <h3>Démonstration</h3>
-              <p class="small muted" style="margin-top:6px">Simulez l’arrivée de votre salaire pour voir le remboursement automatique, ou repartez de zéro.</p>
-              <button class="btn btn-o" type="button" id="pPay" style="width:100%;margin-top:12px">Simuler la réception du salaire</button>
-              <button class="btn btn-g" type="button" id="pReset" style="width:100%;margin-top:6px">Réinitialiser la démonstration</button>
+            <div class="ea-card">
+              <span class="ea-k">Démonstration</span>
+              <button class="ea-btn ghost" type="button" id="pPay">Simuler la réception du salaire</button>
+              <button class="ea-btn ghost" type="button" id="pReset">Réinitialiser</button>
             </div>
           </section>
         </div>
 
-        <nav class="app-tabs" role="tablist" aria-label="Navigation de l’application">
+        <nav class="app-tabs ea-tabs" role="tablist" aria-label="Navigation de l’application">
           <button role="tab" type="button" data-go="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Accueil</button>
-          <button role="tab" type="button" data-go="request" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>Avance</button>
-          <button role="tab" type="button" data-go="activity" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
-          <button role="tab" type="button" data-go="profile" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>Profil</button>
+          <button role="tab" type="button" data-go="calendar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendrier</button>
+          <button role="tab" type="button" data-go="request" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15.5 7.5A5.5 5.5 0 1 0 15.5 16.5M6 10.5h7M6 13.5h7"/></svg>Versement</button>
+          <button role="tab" type="button" data-go="history" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4l3 2"/></svg>Historique</button>
+          <button role="tab" type="button" data-go="settings" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg>Réglages</button>
         </nav>
 
-        <!-- Feuille de confirmation -->
-        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
-          <div class="sheet-c" id="sheetC"></div>
-        </div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sheet-c" id="sheetC"></div></div>
       </div>
     </div>
   </div>
 
   <aside class="client-aside">
-    <span class="eyebrow gr"><i></i>Espace client · démonstration</span>
-    <h1 class="d2" style="font-size:32px;margin-top:14px">Le parcours d’une avance, de bout en bout.</h1>
-    <p class="sub" style="margin-top:14px">Cette maquette fonctionnelle montre ce que verrait un client dans l’application de sa banque. Les calculs sont ceux du moteur Earnly ; les montants et la banque sont fictifs.</p>
-    <div class="panel panel-p" style="margin-top:24px">
+    <span class="eyebrow gr"><i></i>Application · démonstration</span>
+    <h1 class="d2" style="font-size:34px;margin-top:14px">L’application, telle que vos clients la verraient.</h1>
+    <p class="sub" style="margin-top:14px">Cinq écrans, les règles réelles du moteur Earnly, des montants fictifs. Tout est cliquable.</p>
+    <div class="ea-legend">
+      <button type="button" data-go="home"><b>01</b>Accueil<small>Salaire déjà gagné, montant accessible</small></button>
+      <button type="button" data-go="calendar"><b>02</b>Calendrier<small>Le salaire qui s’accumule jour après jour</small></button>
+      <button type="button" data-go="request"><b>03</b>Versement<small>Frais en euros avant validation</small></button>
+      <button type="button" data-go="history"><b>04</b>Historique<small>Avances et remboursements</small></button>
+      <button type="button" data-go="settings"><b>05</b>Réglages<small>Profil, conditions, simulation de la paie</small></button>
+    </div>
+    <div class="panel panel-p" style="margin-top:20px">
       <h2 class="h4">Calcul en cours</h2>
       <div class="formula" id="asideCalc" style="margin-top:12px;white-space:normal"></div>
-      <ul class="list-check" style="margin-top:18px;font-size:14px">
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Frais affichés en euros avant toute validation</span></li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Double confirmation avant l’avance</span></li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Historique et suivi des remboursements</span></li>
-      </ul>
+      <div class="actions" style="margin-top:14px"><span class="small muted">Avancer dans le mois :</span><button class="btn btn-o btn-xs" type="button" data-dd="1">+1 jour</button><button class="btn btn-o btn-xs" type="button" data-dd="5">+5 jours</button></div>
     </div>
-    <div class="actions" style="margin-top:20px"><a class="link gr" href="utilisateurs.html#simulateur">Ouvrir le simulateur →</a><a class="link pu" href="tableau-de-bord.html">Voir la console bancaire →</a></div>
+    <div class="actions" style="margin-top:20px"><a class="link gr" href="utilisateurs.html#simulateur">Simulateur détaillé →</a><a class="link pu" href="tableau-de-bord.html">Console bancaire →</a></div>
   </aside>
 </div>
 
 <script src="core.js"></script>
 <script src="site.js"></script>
 <script src="fx.js"></script>
+<script src="anim.js"></script>
 <script src="client-app.js"></script>
 </body>
 </html>

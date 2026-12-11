@@ -1,0 +1,152 @@
+/* =====================================================================
+   Earnly — bibliothèque d'animations (s'ajoute à fx.css, ne remplace rien)
+   Toutes les animations sont actives (aucune n'est définie puis annulée).
+   Tout est coupé si le système demande de réduire les animations.
+   ===================================================================== */
+
+/* ---------- 1. Images clés ---------- */
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}                         /* fondu vers le bas : réponses FAQ, messages */
+@keyframes pg{0%{box-shadow:0 0 0 0 rgba(124,58,237,.45)}70%{box-shadow:0 0 0 12px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
+@keyframes pgG{0%{box-shadow:0 0 0 0 rgba(34,198,138,.5)}70%{box-shadow:0 0 0 12px rgba(34,198,138,0)}100%{box-shadow:0 0 0 0 rgba(34,198,138,0)}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}                  /* tracé de courbe (pathLength=1) */
+@keyframes pi{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}} /* onde « ping » */
+@keyframes nw{0%{background:rgba(34,198,138,.28);transform:translateX(-8px);opacity:0}25%{opacity:1;transform:none}100%{background:transparent}}
+@keyframes sk{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+@keyframes ea-up{from{opacity:0;transform:translateY(16px)}}
+@keyframes heroIn{from{opacity:0;transform:perspective(1400px) rotateX(9deg) translateY(40px) scale(.96)}}
+@keyframes floatY{50%{transform:translateY(-8px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes shine{0%{background-position:-150% 0}100%{background-position:250% 0}}
+
+/* ---------- 2. Apparition au défilement : fondu + montée + netteté ---------- */
+.rv{filter:blur(6px);transition:opacity .75s var(--ease),transform .75s var(--ease),filter .75s var(--ease)}
+.rv.vis{filter:none}
+.rv-kids>*{filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.rv-kids.vis>*{filter:none}
+
+/* Titres de section révélés mot par mot (lavande → encre) */
+.an-words .fxw{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(5px);color:#a78bfa;transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease),color 1.1s var(--ease);transition-delay:calc(var(--i) * 38ms)}
+.an-words.go .fxw{opacity:1;transform:none;filter:none;color:inherit}
+.bg-night .an-words .fxw{color:#6ee7b7}.bg-night .an-words.go .fxw{color:inherit}
+
+/* ---------- 3. Héros : cadre qui se redresse en 3D, maquette flottante ---------- */
+.hero .app-embed{animation:heroIn 1.1s var(--ease) .25s both}
+.hero .app-embed .app-frame{transition:transform .5s var(--ease)}
+.an-tilt{transform-style:preserve-3d;transition:transform .4s var(--ease)}
+.hero .fx-aurora{transform:translate3d(calc(var(--px,0) * 30px),calc(var(--py,0) * 30px),0);transition:transform .6s var(--ease)}
+.hero .fx-ribbons{translate:calc(var(--px,0) * -18px) calc(var(--py,0) * -18px);transition:translate .6s var(--ease)}
+
+/* ---------- 4. Navigation : rétrécit au défilement, soulignement dégradé, pastille ---------- */
+.nav .w{transition:height .35s var(--ease)}
+.nav.an-sm .w{height:58px}
+.nav.an-sm{box-shadow:0 10px 30px -20px rgba(76,29,149,.35)}
+.nav .brand img{transition:transform .35s var(--ease)}
+.nav.an-sm .brand img{transform:scale(.9)}
+.nav-links>a{position:relative}
+.nav-links>a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.nav-links>a:hover::after,.nav-links>a[aria-current=page]::after{transform:scaleX(1)}
+.nav-aud{position:relative}
+.nav-aud .an-ind{position:absolute;top:3px;bottom:3px;left:0;border-radius:7px;background:#fff;box-shadow:var(--sh-1);transition:transform .4s var(--ease),width .4s var(--ease),opacity .2s;pointer-events:none;z-index:0;opacity:0}
+.nav-aud a{position:relative;z-index:1}
+.nav-aud.has-ind a[aria-current=page]{background:transparent;box-shadow:none;color:inherit}
+.nav-aud.has-ind .an-ind.pu{background:var(--grad-pu)}.nav-aud.has-ind .an-ind.gr{background:var(--grad-gr)}
+.nav-aud.has-ind a.on{color:#fff}
+
+/* ---------- 5. Boutons : flèche qui glisse, appui ---------- */
+.btn:active{transform:scale(.97)!important}
+.btn .ar,.btn [aria-hidden=true]:last-child:not(svg){display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .ar,.btn:hover [aria-hidden=true]:last-child:not(svg){transform:translateX(4px)}
+.btn svg:last-child{transition:transform .3s var(--ease)}
+.btn:hover svg:last-child{transform:translateX(3px)}
+
+/* ---------- 6. Accordéons qui s'ouvrent en douceur ---------- */
+:root{interpolate-size:allow-keywords}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+.faq details[open] .a{animation:fd .45s var(--ease) both}
+.faq summary{transition:color .2s,padding-left .3s var(--ease)}
+.faq summary:hover{color:var(--p1);padding-left:6px}
+.faq details[open] summary{color:var(--p1)}
+
+/* ---------- 7. Frise des étapes : point qui pulse ---------- */
+.rv.vis.steps>li:nth-child(2)::after,.rv.vis .steps>li:nth-child(2)::after{animation:pg 2.2s ease-out 1.4s infinite}
+.rv.vis.steps.gr>li:nth-child(2)::after{animation-name:pgG}
+.steps>li{transition:transform .35s var(--ease)}
+.steps>li:hover{transform:translateY(-4px)}
+.steps>li::before{transition:color .3s}
+.steps>li:hover::before{color:var(--p1)}
+
+/* ---------- 8. Histoire épinglée (étapes empilées au défilement) ---------- */
+@media (min-width:901px){
+  .story .steps{display:block;border-top:0;position:relative}
+  .story .steps::before,.story .steps::after{display:none}
+  .story .steps>li{position:sticky;top:calc(var(--nav-h,72px) + 40px + var(--i,0) * 18px);display:grid;grid-template-columns:200px 1fr;align-items:center;gap:40px;min-height:230px;padding:40px 48px;margin:0 0 28px;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:1px solid transparent;box-shadow:0 30px 70px -40px rgba(76,29,149,.45);transform-origin:50% 0;transform:scale(calc(1 - var(--cover,0) * .06));filter:brightness(calc(1 - var(--cover,0) * .08));transition:none}
+  .story .steps>li:hover{transform:scale(calc(1 - var(--cover,0) * .06))}
+  .story .steps>li::after{display:none}
+  .story .steps>li::before{grid-row:1 / span 2;margin:0;font-family:var(--fd,inherit);font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:.8;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .story .steps>li h3{font-size:30px;letter-spacing:-.02em;align-self:end;margin:0}
+  .story .steps>li p{font-size:18px;max-width:46ch;align-self:start}
+  .story .steps>li>*{opacity:.35;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .story .steps>li.on>*{opacity:1;transform:none;animation:ea-up .6s var(--ease) both}
+  .story .steps>li.on>p{animation-delay:.08s}
+  .story .steps.gr>li::before{background:var(--grad-gr);-webkit-background-clip:text;background-clip:text}
+  .story .an-bar{position:sticky;top:calc(var(--nav-h,72px) + 14px);height:3px;border-radius:3px;background:rgba(124,58,237,.12);margin-bottom:18px;z-index:2;overflow:hidden}
+  .story .an-bar i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+}
+
+/* ---------- 9. Curseurs : pouce qui grossit, halo à l'appui ---------- */
+input[type=range]::-webkit-slider-thumb{transition:transform .2s var(--ease),box-shadow .2s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.18)}
+input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(124,58,237,.18)}
+input[type=range].gr:active::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(34,198,138,.2)}
+input[type=range]::-moz-range-thumb{transition:transform .2s var(--ease),box-shadow .2s}
+input[type=range]:hover::-moz-range-thumb{transform:scale(1.18)}
+input[type=range]:active::-moz-range-thumb{box-shadow:0 0 0 8px rgba(124,58,237,.18)}
+
+/* ---------- 10. Montant invalide : secousse ---------- */
+input[aria-invalid=true],.sim.is-invalid .sim-big{animation:sk .45s cubic-bezier(.36,.07,.19,.97) both}
+
+/* ---------- 11. Lignes nouvelles, courbes, pings ---------- */
+.hist-item.nw,tr.nw,.op.new{animation:nw 1.6s var(--ease) both;border-radius:10px}
+.an-draw path.an-line,.an-draw polyline.an-line{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s var(--ease) .2s forwards}
+.an-ping{position:relative;display:inline-block}
+.an-ping::after,.status-bar .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:pi 2s ease-out infinite}
+.status-bar .dot{position:relative;color:#f59e0b}
+
+/* ---------- 12. Barres qui se remplissent quand elles apparaissent ---------- */
+.an-bars i,.an-bars .bar>i{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.an-bars.vis i,.an-bars.vis .bar>i{transform:scaleX(1)}
+
+/* ---------- 13. Carrousel mobile (cartes défilantes + progression) ---------- */
+@media (max-width:720px){
+  .an-car{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;scrollbar-width:none;margin-inline:calc(var(--gut,20px) * -1);padding-inline:var(--gut,20px);scroll-padding-inline:var(--gut,20px)}
+  .an-car::-webkit-scrollbar{display:none}
+  .an-car>*{flex:0 0 82%;scroll-snap-align:start}
+  .an-cbar{height:3px;border-radius:3px;background:rgba(124,58,237,.12);margin-top:14px;overflow:hidden}
+  .an-cbar i{display:block;height:100%;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,.2));transition:transform .15s}
+}
+@media (min-width:721px){.an-cbar{display:none}}
+
+/* ---------- 14. Intro logo (une fois par session, page d'accueil) ---------- */
+.an-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(700px 500px at 75% 15%,rgba(124,58,237,.28),transparent 60%),radial-gradient(600px 500px at 15% 90%,rgba(34,198,138,.28),transparent 60%),linear-gradient(180deg,#f6f4ff,#effcf6)}
+.an-intro .lg{display:flex;flex-direction:column;align-items:center;gap:22px;perspective:900px}
+.an-intro img{width:200px;height:auto;filter:drop-shadow(0 14px 30px rgba(124,58,237,.25))}
+.an-intro .tag{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#334155;font-weight:600;position:relative;isolation:isolate;padding:2px 6px}
+.an-intro .skip-i{position:absolute;right:24px;bottom:24px;background:#fff;color:#334155;border:1px solid rgba(15,23,42,.12);border-radius:999px;padding:8px 16px;font:600 13px/1 inherit;cursor:pointer}
+.an-intro .skip-i:hover{border-color:#7c3aed;color:#7c3aed}
+
+/* ---------- 15. Divers : brillance sur les pastilles démo, logo du pied qui respire ---------- */
+.pill.demo{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:shine 4.5s ease-in-out infinite}
+.band-it{transition:transform .4s var(--ease)}
+.band-it:hover{transform:translateY(-4px)}
+html{scroll-behavior:smooth}
+
+/* ---------- Réduire les animations ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv,.rv-kids>*,.an-words .fxw{filter:none!important;opacity:1!important;transform:none!important}
+  .an-bars i,.an-bars .bar>i{transform:none}
+  .an-draw .an-line{stroke-dashoffset:0}
+  .an-intro{display:none}
+}

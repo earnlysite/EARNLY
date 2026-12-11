@@ -1,0 +1,87 @@
+/* =====================================================================
+   Earnly — thème « fond coloré » (pages du site, hors application et console)
+   Fonds aux couleurs du logo sur tout le site, presque sans blanc.
+   Chargé en dernier : ne modifie ni le contenu ni la mise en page.
+   ===================================================================== */
+body:not(.app){
+  --ink:#f3f1ff; --ink-2:#e6e3f7; --ink-3:#cfd3ea; --mut:#a9b1cc; --mut-2:#7f89a8;
+  --line:rgba(196,181,253,.16); --line-2:rgba(196,181,253,.28);
+  --bg:rgba(255,255,255,.07); --surface:rgba(255,255,255,.06); --surface-2:rgba(255,255,255,.04);
+  --pu-ink:#c4b5fd; --pu-soft:rgba(124,58,237,.22); --pu-line:rgba(167,139,250,.4);
+  --gr-ink:#6ee7b7; --mint:rgba(34,198,138,.16); --gr-line:rgba(110,231,183,.35);
+  --amber-soft:rgba(245,158,11,.14); --red-soft:rgba(239,68,68,.14); --blue-soft:rgba(59,130,246,.15);
+  --sh-1:0 1px 2px rgba(0,0,0,.3); --sh-2:0 10px 30px -12px rgba(0,0,0,.55); --sh-3:0 30px 70px -25px rgba(0,0,0,.7);
+  --pu:#a78bfa; --p1:#b79cff;
+  --amber:#fcd34d; --red:#fca5a5; --blue:#93c5fd;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 700px at 100% 0%,rgba(124,58,237,.55),transparent 60%),
+    radial-gradient(900px 700px at 0% 30%,rgba(34,198,138,.35),transparent 60%),
+    radial-gradient(1000px 800px at 100% 70%,rgba(168,85,247,.38),transparent 60%),
+    radial-gradient(900px 700px at 0% 100%,rgba(20,184,166,.35),transparent 60%),
+    linear-gradient(180deg,#140b38 0%,#0d1730 35%,#1a0d3f 65%,#082a2a 100%);
+  background-attachment:fixed;
+}
+
+/* Sections : alternance de teintes de marque, jamais blanches */
+body:not(.app) .sec:not(.bg-soft):not(.bg-night),body:not(.app) .sec-s:not(.bg-night){background:transparent}
+body:not(.app) .bg-soft{background:linear-gradient(180deg,rgba(124,58,237,.22),rgba(34,198,138,.14))}
+body:not(.app) .bg-night{background:radial-gradient(900px 480px at 85% -10%,rgba(124,58,237,.5),transparent 60%),radial-gradient(700px 420px at -5% 110%,rgba(34,198,138,.32),transparent 60%),rgba(7,10,26,.55)}
+body:not(.app) .hero-mint{background:radial-gradient(900px 600px at 85% 0%,rgba(34,198,138,.55),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(124,58,237,.45),transparent 60%),linear-gradient(160deg,#06302a,#160d3a)}
+body:not(.app) .page-hd{background:radial-gradient(800px 380px at 90% 0%,rgba(124,58,237,.55),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(34,198,138,.38),transparent 60%),rgba(7,10,26,.35)}
+body:not(.app) .sec.bt::before{background:linear-gradient(90deg,transparent,rgba(167,139,250,.5),rgba(110,231,183,.5),transparent)}
+
+/* Navigation et bandeau */
+body:not(.app) .nav{background:rgba(14,10,40,.72)}
+body:not(.app) .nav.scrolled{border-bottom-color:rgba(196,181,253,.18)}
+body:not(.app) .nav-aud a[aria-current=page]{background:rgba(255,255,255,.12)}
+body:not(.app) .nav-aud .an-ind{background:rgba(255,255,255,.12)}
+body:not(.app) .burger{background:rgba(255,255,255,.08);border-color:var(--line-2)}
+body:not(.app) .mnav{background:#120c33}
+body:not(.app) .fx-marquee{background:rgba(255,255,255,.05);border-color:var(--line)}
+
+/* Cartes, panneaux, tableaux : verre teinté */
+body:not(.app) .panel,body:not(.app) .tbl-wrap,body:not(.app) .fee-split,body:not(.app) .stat-def,body:not(.app) .formula,body:not(.app) .faq details{background-color:rgba(255,255,255,.06)}
+body:not(.app) .feat{background:transparent}
+body:not(.app) .aud{background:linear-gradient(rgba(22,16,58,.85),rgba(22,16,58,.85)) padding-box,var(--grad) border-box}
+body:not(.app) .sim{background:linear-gradient(#17123d,#121a38) padding-box,linear-gradient(135deg,rgba(34,198,138,.7),rgba(124,58,237,.7)) border-box}
+body:not(.app) .sim-out{background:rgba(255,255,255,.04)}
+body:not(.app) .shot{background:#151236}
+body:not(.app) .callout.pu{color:#e4dcff}
+body:not(.app) .callout.gr,body:not(.app) .form-msg.ok{color:#d1fae5}
+body:not(.app) .pill.demo{background-color:rgba(251,191,36,.16);color:#fde68a;border-color:rgba(251,191,36,.4)}
+body:not(.app) .modal-c{background:#16123a}
+body:not(.app) .toast{background:#f3f1ff;color:#0f172a}
+@media (min-width:901px){body:not(.app) .story .steps>li{background:linear-gradient(#1a1442,#141c3c) padding-box,var(--grad) border-box}}
+
+/* Formulaires */
+body:not(.app) .in,body:not(.app) .sel,body:not(.app) textarea.in{background:rgba(255,255,255,.07);border-color:var(--line-2);color:var(--ink)}
+body:not(.app) .sel option{background:#16123a;color:#fff}
+body:not(.app) .in::placeholder{color:var(--mut-2)}
+body:not(.app) .seg button[aria-pressed=true],body:not(.app) .seg button[aria-selected=true]{background:rgba(255,255,255,.14);color:#fff}
+body:not(.app) .range::-webkit-slider-thumb{background:#fff;border-color:#a78bfa}
+body:not(.app) .range::-moz-range-thumb{background:#fff;border-color:#a78bfa}
+
+/* Boutons */
+body:not(.app) .btn-p{background:var(--grad-pu);color:#fff}
+body:not(.app) .btn-p:hover{background:var(--grad-pu)}
+body:not(.app) .btn-o{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.22)}
+body:not(.app) .btn-o:hover{border-color:rgba(255,255,255,.5)}
+body:not(.app) .skip{background:#fff;color:#0f172a}
+
+/* Console et application intégrées : on garde leur propre rendu, cadres assortis */
+body:not(.app) .console-tabs button{background:rgba(255,255,255,.07);color:var(--ink-3);border-color:var(--line-2)}
+body:not(.app) .browser{box-shadow:0 50px 100px -40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+
+/* Bandeau final et pied de page : un ton plus profond */
+body:not(.app) .foot{background:radial-gradient(800px 300px at 100% 0%,rgba(124,58,237,.35),transparent 60%),radial-gradient(700px 300px at 0% 100%,rgba(34,198,138,.22),transparent 60%),#070a1c}
+
+/* Intro du logo assortie */
+.an-intro{background:radial-gradient(700px 500px at 75% 15%,rgba(124,58,237,.6),transparent 60%),radial-gradient(600px 500px at 15% 90%,rgba(34,198,138,.45),transparent 60%),#0e0a2a}
+.an-intro .tag{color:#e6e3f7}
+.an-intro .skip-i{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+body:not(.app) .callout.am,body:not(.app) .form-msg.info{color:#fde68a;border-color:rgba(252,211,77,.35)}
+body:not(.app) .pill.bl{color:#bfdbfe}
+body:not(.app) .callout{color:var(--ink-3)}
+body:not(.app) .ctl-v input,body:not(.app) input:not([type=range]):not([type=checkbox]):not([type=radio]){background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line-2)}
+body:not(.app) input[type=checkbox]{accent-color:#8b5cf6}

@@ -87,7 +87,7 @@
   }
   if (!RM && 'IntersectionObserver' in window) {
     var co = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }); }, { threshold: .6 });
-    $$('.fee-split .v, .stat-def .v').forEach(function (el) { co.observe(el); });
+    $$('.fee-split .v, .stat-def .v, .band [data-count]').forEach(function (el) { co.observe(el); });
   }
 
   /* Halo qui suit la souris */
@@ -123,4 +123,70 @@
     mq.innerHTML = '<div class="tr">' + row + '<div aria-hidden="true" style="display:contents">' + items.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div>';
     var hero = d.querySelector('main .hero'); if (hero) hero.parentNode.insertBefore(mq, hero.nextSibling);
   }
+})();
+
+/* Mise à l'échelle des applications intégrées */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.app-embed'));
+  if (!els.length) return;
+  function fit() {
+    els.forEach(function (el) {
+      var w = el.clientWidth || el.parentNode.clientWidth, maxH = Math.max(560, Math.min(innerHeight - 140, 760));
+      var s = Math.min(1, w / 414, maxH / 824);
+      el.querySelector('.app-frame').style.setProperty('--s', s.toFixed(3));
+    });
+  }
+  addEventListener('resize', fit); fit();
+})();
+
+
+/* Réseau de points animé (fonds des sections sombres et des héros) */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hosts = [].slice.call(document.querySelectorAll('.hero, section.bg-night, .page-hd, .band'));
+  hosts.forEach(function (h) {
+    var c = document.createElement('canvas'); c.className = 'fx-net'; c.setAttribute('aria-hidden', 'true');
+    h.insertBefore(c, h.firstChild);
+    var ctx = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, P = [], run = false, raf;
+    var dark = h.classList.contains('bg-night') || h.classList.contains('band');
+    var cols = h.classList.contains('band') ? ['255,255,255'] : ['34,198,138', '124,58,237', '20,184,166'];
+    function size() {
+      W = h.clientWidth; H = h.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, W * H / 16000)); P = [];
+      for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1 + Math.random() * 1.8, c: cols[i % cols.length] });
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        for (var j = i + 1; j < P.length; j++) {
+          var q = P[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+          if (d < 14000) { ctx.strokeStyle = 'rgba(' + p.c + ',' + ((1 - d / 14000) * (dark ? .35 : .22)) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+        ctx.fillStyle = 'rgba(' + p.c + ',' + (dark ? .8 : .55) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      if (run) raf = requestAnimationFrame(frame);
+    }
+    size(); addEventListener('resize', function () { size(); });
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; frame(); } else if (!v) { run = false; cancelAnimationFrame(raf); } }).observe(h);
+  });
+})();
+
+/* Transitions entre pages : animation native si disponible, sinon voile de marque */
+(function () {
+  var d = document, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (d.documentElement.classList.contains('embed') || RM) return;
+  d.body.classList.add('fx-enter');
+  var native = 'onpagereveal' in window || (CSS && CSS.supports && CSS.supports('view-transition-name: none') && 'onpageswap' in window);
+  if (native) return;
+  var wipe = d.createElement('div'); wipe.className = 'fx-wipe'; wipe.setAttribute('aria-hidden', 'true'); d.body.appendChild(wipe);
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== '_self' || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname) || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault(); wipe.classList.add('on'); setTimeout(function () { location.href = a.href; }, 320);
+  });
+  addEventListener('pageshow', function (e) { if (e.persisted) wipe.classList.remove('on'); });
 })();

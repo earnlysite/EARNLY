@@ -14,6 +14,8 @@
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="earnly.css">
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body data-page="banques">
 <!--@header-->
@@ -21,7 +23,7 @@
 <div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
 <header class="nav">
   <div class="w">
-    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30"></a>
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo-light.png" alt="Earnly" width="86" height="30"></a>
     <nav class="nav-links" aria-label="Navigation principale">
       <div class="nav-aud" role="group" aria-label="Choisir votre profil">
         <a class="pu" href="banques.html" data-nav="banques" aria-current="page">Banques</a>
@@ -272,34 +274,29 @@
     </div>
   </section>
 
-  <!-- 8. Pilotage -->
+  <!-- 8. Pilotage : console intégrée -->
   <section class="sec bg-soft" id="pilotage" aria-labelledby="pil-t">
     <div class="w">
-      <div class="split mid">
-        <div class="rv">
-          <span class="eyebrow pu">Outils de pilotage</span>
-          <h2 id="pil-t" class="d2" style="margin-top:16px">Une console pour suivre l’activité, au centime près.</h2>
-          <p class="lead" style="margin-top:18px">Volumes, remboursements, montants en attente, revenus de la banque et part Earnly, évolution de l’activité, paramètres et accès.</p>
-          <ul class="list-check pu" style="margin-top:28px">
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span><b>Vue générale</b> : indicateurs clés et évolution sur la période choisie</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span><b>Avances et remboursements</b> : recherche, filtres, détail et export</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span><b>Analyse financière</b> : commissions générées et répartition des revenus</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span><b>Paramètres</b> : conditions, simulation et gestion des accès</span></li>
-          </ul>
-          <div class="actions" style="margin-top:32px"><a class="btn btn-p" href="tableau-de-bord.html">Explorer la console</a><span class="pill demo">Données fictives</span></div>
-        </div>
-        <div class="rv">
-          <div class="shot">
-            <div class="shot-bar"><i></i><i></i><i></i><span>Console Earnly · Avances</span><span class="pill demo">Données fictives</span></div>
-            <div class="shot-body" style="padding:0">
-              <table class="tbl" style="min-width:0;font-size:13px">
-                <thead><tr><th>Référence</th><th class="r">Montant</th><th class="r">Frais</th><th>Statut</th></tr></thead>
-                <tbody id="heroRows"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      <div class="hd c rv">
+        <span class="eyebrow pu"><i></i>Outils de pilotage</span>
+        <h2 id="pil-t" class="d2">La console, en direct.</h2>
+        <p class="lead">Avances, remboursements, rentabilité, pilote, simulation et API : explorez-la ici même.</p>
       </div>
+      <div class="console-tabs rv" role="tablist" aria-label="Écrans de la console">
+        <button type="button" role="tab" aria-selected="true" data-ct="vue-generale">Aperçu</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="avances">Opérations</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="remboursements">Remboursements</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="rentabilite">Rentabilité</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="pilote">Pilote</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="simulation">Simulation</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="api">API</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="parametres">Paramètres</button>
+      </div>
+      <div class="browser rv">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">console.earnly · Banque de démonstration</span><span class="pill demo">Données fictives</span><a class="btn btn-o btn-xs" href="tableau-de-bord.html" target="_blank" rel="noopener">Plein écran ↗</a></div>
+        <iframe id="consoleFrame" title="Console bancaire Earnly (démonstration)" src="tableau-de-bord.html?embed=1#vue-generale" loading="lazy"></iframe>
+      </div>
+      <p class="xs muted rv" style="text-align:center;margin-top:14px">Console de démonstration : banque fictive, données générées dans votre navigateur, aucune connexion bancaire.</p>
     </div>
   </section>
 
@@ -451,8 +448,10 @@ var s=D.series(D.today-29,D.today),el=document.querySelector('[data-hk="chart"]'
 var tb=document.getElementById('heroRows');if(tb)tb.innerHTML=D.ops.slice(-6).reverse().map(function(o){return'<tr><td class="mono">'+o.id+'</td><td class="r">'+F.eur(o.amount)+'</td><td class="r">'+F.eur(o.fee)+'</td><td>'+D.statusPill(o)+'</td></tr>'}).join('');
 })();
 </script>
+<script>(function(){var f=document.getElementById('consoleFrame');if(!f)return;document.querySelectorAll('[data-ct]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-ct]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});try{f.contentWindow.location.hash=b.getAttribute('data-ct')}catch(e){f.src='tableau-de-bord.html?embed=1#'+b.getAttribute('data-ct')}})})})();</script>
 <script src="site.js"></script>
 <script src="fx.js"></script>
+<script src="anim.js"></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

@@ -14,6 +14,8 @@
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="earnly.css">
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="theme.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Earnly","url":"https://earnlysite.github.io/EarnlyWS/","logo":"https://earnlysite.github.io/EarnlyWS/logo.png","description":"Infrastructure technologique d’accès anticipé à la rémunération pour les banques."}</script>
 </head>
 <body data-page="accueil">
@@ -22,7 +24,7 @@
 <div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
 <header class="nav">
   <div class="w">
-    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30"></a>
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo-light.png" alt="Earnly" width="86" height="30"></a>
     <nav class="nav-links" aria-label="Navigation principale">
       <div class="nav-aud" role="group" aria-label="Choisir votre profil">
         <a class="pu" href="banques.html" data-nav="banques">Banques</a>
@@ -56,48 +58,23 @@
 <!--/@header-->
 
 <main id="main">
-  <section class="hero">
+  <section class="hero bg-night hero-xl">
     <div class="grid-lines" aria-hidden="true"></div>
     <div class="w hero-grid">
       <div>
-        <span class="eyebrow"><i style="color:var(--pu)"></i>Accès anticipé à la rémunération</span>
+        <span class="eyebrow pu"><i></i>Accès anticipé à la rémunération</span>
         <h1 class="d1">Le salaire déjà gagné, <span class="gt">disponible avant le jour de paie.</span></h1>
         <p class="lead">Earnly fournit aux banques l’infrastructure pour proposer à leurs clients une avance sur la part de rémunération déjà acquise, directement dans leur application bancaire. La banque finance, Earnly calcule et suit, l’utilisateur voit tout avant de valider.</p>
         <div class="actions">
           <a class="btn btn-pu btn-l" href="banques.html">Je représente une banque <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="btn btn-o btn-l" href="utilisateurs.html">Je suis salarié</a>
+          <a class="btn btn-gr btn-l" href="utilisateurs.html">Je suis salarié</a>
         </div>
         <p class="hero-note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.8v.1"/></svg>Earnly n’est pas une banque. Le service sera accessible uniquement aux clients des banques partenaires qui le proposent.</p>
       </div>
 
-      <!-- Mise en scène produit : valeurs calculées en direct par le moteur Earnly -->
-      <div class="rv" data-example="2000,15,0,100" aria-label="Exemple illustratif d’écran client">
-        <div class="phone">
-          <div class="phone-s">
-            <div class="phone-top"><span>9:41</span><span class="phone-isl" aria-hidden="true"></span><span>●●●</span></div>
-            <div style="padding:14px 20px 0">
-              <div class="xs muted">Votre banque · Compte courant</div>
-              <div style="font-weight:650;font-size:17px;margin-top:2px">Salaire acquis</div>
-            </div>
-            <div style="margin:14px 14px 0;background:#0f172a;color:#fff;border-radius:18px;padding:18px">
-              <div class="xs" style="color:#94a3b8">Acquis au jour <span data-x="days">15</span> / 30</div>
-              <div class="num" style="font-size:32px;font-weight:700;letter-spacing:-.03em;margin-top:4px" data-x="earned">1 000,00 €</div>
-              <div class="bar" style="height:6px;margin-top:12px;background:#1f2a44"><i class="b-gr" data-w="progress" style="width:50%"></i></div>
-              <div class="xs" style="color:#94a3b8;margin-top:8px">Sur un salaire mensuel de <span data-x="salary">2 000 €</span></div>
-            </div>
-            <div style="margin:10px 14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px">
-              <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="small muted">Disponible</span><b class="num" style="font-size:20px" data-x="available">400,00 €</b></div>
-              <div class="xs muted" style="margin-top:2px">40 % du salaire acquis</div>
-            </div>
-            <div style="margin:10px 14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13px">
-              <div style="display:flex;justify-content:space-between"><span class="muted">Avance demandée</span><b class="num" data-x="requested">100,00 €</b></div>
-              <div style="display:flex;justify-content:space-between;margin-top:6px"><span class="muted">Frais de service (5,5 %)</span><b class="num" data-x="fee">5,50 €</b></div>
-              <div style="display:flex;justify-content:space-between;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)"><span>Remboursé à la paie</span><b class="num" data-x="repay">105,50 €</b></div>
-            </div>
-            <div style="padding:14px"><span class="btn btn-gr" style="width:100%;border-radius:12px" aria-hidden="true">Recevoir 100 €</span></div>
-            <div class="xs muted" style="text-align:center;padding:0 16px 18px;margin-top:auto">Exemple illustratif · données fictives</div>
-          </div>
-        </div>
+      <div class="rv app-embed" data-tab="home">
+        <div class="app-frame"><iframe title="Application Earnly en démonstration" src="espace-client.html?embed=1" loading="lazy"></iframe></div>
+        <p class="app-cap"><span class="pill demo">Application de démonstration</span> Touchez les onglets : tout est interactif.</p>
       </div>
     </div>
   </section>
@@ -132,7 +109,16 @@
     </div>
   </section>
 
-  <section class="sec bt" aria-labelledby="how-t">
+  <section class="band" aria-label="Le modèle en chiffres">
+    <div class="w band-in">
+      <div class="band-it rv"><b data-count>40 %</b><span>du salaire déjà acquis, au maximum</span></div>
+      <div class="band-it rv"><b data-count>5,5 %</b><span>de frais sur le montant avancé, affichés avant validation</span></div>
+      <div class="band-it rv"><b data-count>5 %</b><span>reviennent à la banque qui finance</span></div>
+      <div class="band-it rv"><b data-count>0 €</b><span>d’abonnement, de licence ou d’intégration pour la banque</span></div>
+    </div>
+  </section>
+
+  <section class="sec bt" aria-labelledby="how-t" data-story>
     <div class="w">
       <div class="hd rv">
         <span class="eyebrow">Fonctionnement</span>
@@ -247,6 +233,7 @@
 <script src="simulator.js"></script>
 <script src="site.js"></script>
 <script src="fx.js"></script>
+<script src="anim.js"></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

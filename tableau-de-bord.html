@@ -12,9 +12,11 @@
 <meta property="og:description" content="Avances, remboursements, revenus et paramètres : la console de pilotage, en démonstration avec des données fictives.">
 <meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/tableau-de-bord.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
 <link rel="stylesheet" href="earnly.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="anim.css">
 </head>
 <body class="app" data-page="console">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -33,6 +35,10 @@
       <button role="tab" id="t-advances" aria-controls="v-advances" aria-selected="false" data-tab="advances"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>Avances</button>
       <button role="tab" id="t-repayments" aria-controls="v-repayments" aria-selected="false" data-tab="repayments"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Remboursements</button>
       <button role="tab" id="t-finance" aria-controls="v-finance" aria-selected="false" data-tab="finance"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17V9M8 17V4M13 17v-6M18 17H2"/></svg>Analyse financière</button>
+      <button role="tab" id="t-profit" aria-controls="v-profit" aria-selected="false" data-tab="profit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M12.5 7.5c-.6-.8-1.5-1.2-2.5-1.2-1.6 0-2.8 1-2.8 2.2 0 2.8 5.6 1.4 5.6 4.2 0 1.3-1.2 2.2-2.8 2.2-1.1 0-2.1-.5-2.6-1.3M10 4.5v11"/></svg>Rentabilité</button>
+      <button role="tab" id="t-pilot" aria-controls="v-pilot" aria-selected="false" data-tab="pilot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 17V3l11 4-11 4"/></svg>Pilote</button>
+      <button role="tab" id="t-sim" aria-controls="v-sim" aria-selected="false" data-tab="sim"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" fill="#fff"/><circle cx="13" cy="10" r="1.8" fill="#fff"/><circle cx="6" cy="15" r="1.8" fill="#fff"/></svg>Simulation</button>
+      <button role="tab" id="t-api" aria-controls="v-api" aria-selected="false" data-tab="api"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg>API et intégration</button>
       <span class="k">Administration</span>
       <button role="tab" id="t-settings" aria-controls="v-settings" aria-selected="false" data-tab="settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4M15.3 15.3l-1.4-1.4M6.1 6.1 4.7 4.7"/></svg>Paramètres</button>
       <a class="site-link" href="espace-client.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg>Voir l’espace client</a>
@@ -108,6 +114,7 @@
               <th class="r">Frais</th><th class="r">Part banque</th><th class="r">Part Earnly</th>
               <th aria-sort="none"><button data-sort="due">Échéance</button></th>
               <th>Statut</th>
+              <th>Rapprochement</th>
             </tr></thead>
             <tbody id="advBody"></tbody>
           </table>
@@ -170,6 +177,71 @@
       <div class="card mt">
         <div class="card-h"><div><h2>Volumes par période</h2><p id="finTblSub"></p></div><button class="btn btn-o btn-s" type="button" id="finCsv">Exporter (CSV)</button></div>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Période</th><th class="r">Avances</th><th class="r">Volume avancé</th><th class="r">Montant moyen</th><th class="r">Frais générés</th><th class="r">Part banque</th><th class="r">Part Earnly</th><th class="r">Remboursé</th></tr></thead><tbody id="finBody"></tbody><tfoot id="finFoot"></tfoot></table></div>
+      </div>
+    </section>
+
+    <!-- Rentabilité -->
+    <section class="view" id="v-profit" role="tabpanel" aria-labelledby="t-profit">
+      <div class="kpis" id="pfKpis"></div>
+      <div class="cols">
+        <div class="card">
+          <div class="card-h"><div><h2>Compte de résultat de la période (banque)</h2><p>Calculé sur les avances émises pendant la période</p></div><span class="pill demo">Données fictives</span></div>
+          <div class="tbl-wrap"><table class="tbl" style="min-width:560px"><thead><tr><th>Poste</th><th>Calcul</th><th class="r">Montant</th></tr></thead><tbody id="pfBody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>De 100 € avancés…</h2></div>
+          <div class="card-b" id="pfUnit"></div>
+        </div>
+      </div>
+      <p class="xs muted mt">Le coût de financement et les pertes reposent sur les hypothèses de l’onglet Simulation. Des frais bruts ne sont pas un bénéfice.</p>
+    </section>
+
+    <!-- Pilote -->
+    <section class="view" id="v-pilot" role="tabpanel" aria-labelledby="t-pilot">
+      <div class="callout am" style="margin-bottom:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 2 17h16L10 3Z"/><path d="M10 8v4M10 14.5v.1"/></svg><span><b>Pilote fictif.</b> Lecture sur 12 semaines du jeu de démonstration : aucune phase pilote réelle n’a eu lieu.</span></div>
+      <div class="kpis" id="plKpis"></div>
+      <div class="cols">
+        <div class="card"><div class="card-h"><div><h2>Évolution hebdomadaire</h2><p>Avances et volume par semaine</p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Volume avancé</span></div></div><div class="card-b" id="plChart"></div></div>
+        <div class="card"><div class="card-h"><h2>Critères de réussite</h2></div><div class="card-b"><div class="slist" id="plGoals"></div></div></div>
+      </div>
+      <div class="card mt"><div class="card-h"><h2>Indicateurs par semaine</h2></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Semaine</th><th class="r">Clients actifs</th><th class="r">Avances</th><th class="r">Volume</th><th class="r">Montant moyen</th><th class="r">Revenus banque</th><th class="r">Remboursé à l’échéance</th></tr></thead><tbody id="plBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Simulation -->
+    <section class="view" id="v-sim" role="tabpanel" aria-labelledby="t-sim">
+      <div class="cols eq" style="margin-top:0">
+        <div class="card">
+          <div class="card-h"><div><h2>Hypothèses de la banque</h2><p>À remplacer par vos propres paramètres</p></div></div>
+          <div class="card-b" id="smIn" style="display:grid;gap:22px">
+            <div class="ctl"><div class="ctl-h"><label for="smCost">Coût de financement annuel</label><span class="ctl-v"><b id="smCostV">—</b></span></div><input id="smCost" class="range pu" type="range" min="0" max="10" step="0.1"></div>
+            <div class="ctl"><div class="ctl-h"><label for="smLoss">Taux de perte (stress)</label><span class="ctl-v"><b id="smLossV">—</b></span></div><input id="smLoss" class="range pu" type="range" min="0" max="10" step="0.1"><span class="xs muted">Part des montants avancés jamais remboursés. Observé sur la démonstration : <b id="smObs">—</b>.</span></div>
+            <div class="ctl"><div class="ctl-h"><label for="smVol">Volume mensuel avancé</label><span class="ctl-v"><b id="smVolV">—</b></span></div><input id="smVol" class="range pu" type="range" min="10000" max="5000000" step="10000"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Résultat estimé</h2><span class="pill demo">Estimation</span></div>
+          <div class="card-b" id="smOut"></div>
+        </div>
+      </div>
+      <div class="card mt"><div class="card-h"><div><h2>Sensibilité de la marge banque</h2><p>Marge nette pour 100 € avancés selon le taux de perte</p></div></div><div class="card-b" id="smChart"></div></div>
+    </section>
+
+    <!-- API -->
+    <section class="view" id="v-api" role="tabpanel" aria-labelledby="t-api">
+      <div class="callout pu" style="margin-bottom:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg><span><b>Spécification préliminaire.</b> L’API n’est pas publiée : ces exemples décrivent l’intégration envisagée, à finaliser avec la banque partenaire. Les réponses sont calculées par le moteur Earnly.</span></div>
+      <div class="api">
+        <nav class="api-list" aria-label="Points d’accès" id="apiList"></nav>
+        <div class="api-code">
+          <div class="api-bar"><span id="apiTitle">—</span><button class="btn btn-xs api-copy" type="button" id="apiCopy">Copier</button></div>
+          <pre id="apiReq"></pre>
+          <div class="api-bar sub"><span>Réponse</span><span class="pill gr" id="apiStatus">200</span></div>
+          <pre id="apiRes"></pre>
+        </div>
+      </div>
+      <div class="card mt"><div class="card-h"><div><h2>Journal des événements (webhooks)</h2><p>Notifications envoyées au système de la banque · dernières opérations fictives</p></div><span class="live"><i></i>Flux simulé</span></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Horodatage</th><th>Événement</th><th>Objet</th><th class="r">Montant</th><th>Livraison</th></tr></thead><tbody id="apiLog"></tbody></table></div>
       </div>
     </section>
 
@@ -243,6 +315,7 @@
 <script src="demo-data.js"></script>
 <script src="site.js"></script>
 <script src="fx.js"></script>
+<script src="anim.js"></script>
 <script src="bank-dashboard.js"></script>
 </body>
 </html>

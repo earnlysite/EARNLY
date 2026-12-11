@@ -28,13 +28,15 @@
   /* ---------- Onglets & routage ---------- */
   var TABS = { overview: ['vue-generale', 'Vue générale', 'Activité de la période sélectionnée'], advances: ['avances', 'Avances', 'Historique et détail des avances distribuées'],
     repayments: ['remboursements', 'Remboursements', 'Suivi des montants récupérés et des opérations en attente'], finance: ['analyse', 'Analyse financière', 'Commissions générées et répartition des revenus'],
+    profit: ['rentabilite', 'Rentabilité', 'Revenus, coût de financement et pertes de la période'], pilot: ['pilote', 'Pilote', 'Lecture d’un pilote fictif sur 12 semaines'],
+    sim: ['simulation', 'Simulation', 'Hypothèses de financement et de risque de la banque'], api: ['api', 'API et intégration', 'Points d’accès envisagés et événements transmis à la banque'],
     settings: ['parametres', 'Paramètres', 'Conditions, simulation et gestion des accès'] };
   function show(tab, push) {
     if (!TABS[tab]) tab = 'overview'; st.tab = tab;
     document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tab)); });
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === 'v-' + tab); });
     $('viewTitle').textContent = TABS[tab][1]; $('viewSub').textContent = TABS[tab][2];
-    $('periodTools').style.display = tab === 'settings' ? 'none' : '';
+    $('periodTools').style.display = /settings|pilot|sim|api/.test(tab) ? 'none' : '';
     if (push !== false) history.replaceState(null, '', '#' + TABS[tab][0]);
     document.title = TABS[tab][1] + ' · Console bancaire Earnly (démonstration)';
     render();
@@ -130,13 +132,24 @@
     $('advKpis').innerHTML = kpi('Avances (filtre)', F.int(L.length), periodLabel()) + kpi('Montant total', F.eur(sum.a, 0), 'Moyenne ' + F.eur(L.length ? sum.a / L.length : 0)) + kpi('Frais générés', F.eur(sum.f, 0), '5,5 % du montant') + kpi('dont part banque', F.eur(sum.b, 0), 'Part Earnly : ' + F.eur(sum.e, 0), 'pu');
     var rows = L.slice((a.page - 1) * PER, a.page * PER);
     $('advBody').innerHTML = rows.length ? rows.map(function (o) {
-      return '<tr class="click" data-op="' + o.id + '" tabindex="0"><td class="mono">' + o.id + '</td><td>' + D.fdate(o.day) + '</td><td class="mono">' + o.client + '</td><td class="r"><b>' + F.eur(o.amount) + '</b></td><td class="r">' + F.eur(o.fee) + '</td><td class="r">' + F.eur(o.feeBank) + '</td><td class="r">' + F.eur(o.feeEarnly) + '</td><td>' + D.fdate(o.due) + '</td><td>' + D.statusPill(o, st.t) + '</td></tr>';
-    }).join('') : '<tr><td colspan="9" class="empty">Aucune avance ne correspond à ces critères.</td></tr>';
+      return '<tr class="click" data-op="' + o.id + '" tabindex="0"><td class="mono">' + o.id + '</td><td>' + D.fdate(o.day) + '</td><td class="mono">' + o.client + '</td><td class="r"><b>' + F.eur(o.amount) + '</b></td><td class="r">' + F.eur(o.fee) + '</td><td class="r">' + F.eur(o.feeBank) + '</td><td class="r">' + F.eur(o.feeEarnly) + '</td><td>' + D.fdate(o.due) + '</td><td>' + D.statusPill(o, st.t) + '</td><td>' + recon(o) + '</td></tr>';
+    }).join('') : '<tr><td colspan="10" class="empty">Aucune avance ne correspond à ces critères.</td></tr>';
     $('advInfo').textContent = L.length ? ((a.page - 1) * PER + 1) + '–' + Math.min(a.page * PER, L.length) + ' sur ' + F.int(L.length) : '0 résultat';
     $('advPage').textContent = 'Page ' + a.page + ' / ' + pages;
     $('advPrev').disabled = a.page <= 1; $('advNext').disabled = a.page >= pages;
     document.querySelectorAll('#advTable th').forEach(function (th) { var b = th.querySelector('button'); if (!b) return; th.setAttribute('aria-sort', b.getAttribute('data-sort') === a.sort ? (a.dir > 0 ? 'ascending' : 'descending') : 'none'); });
   }
+  /* Rapprochement : remboursements reçus il y a moins de 3 jours = à rapprocher (action simulée, conservée pour la session) */
+  var RECON = {};
+  function recon(o) {
+    if (o.repaidDay == null || o.repaidDay > st.t) return '<span class="muted">—</span>';
+    if (RECON[o.id] || D.today - o.repaidDay > 3) return '<span class="pill gr">Rapproché</span>';
+    return '<button type="button" class="btn btn-o btn-xs" data-recon="' + o.id + '">Rapprocher</button>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-recon]'); if (!b) return; e.stopPropagation();
+    RECON[b.getAttribute('data-recon')] = 1; log('Rapprochement de ' + b.getAttribute('data-recon')); renderAdvances(); window.eaToast('Opération rapprochée (simulation, sans opération bancaire).');
+  }, true);
   var deb;
   $('advQ').addEventListener('input', function (e) { clearTimeout(deb); deb = setTimeout(function () { st.adv.q = e.target.value; st.adv.page = 1; renderAdvances(); }, 150); });
   advS.addEventListener('change', function (e) { st.adv.s = e.target.value; st.adv.page = 1; renderAdvances(); });
@@ -322,9 +335,117 @@
     renderAccess(); renderAudit(); renderSim(); window.eaToast('Démonstration réinitialisée.');
   });
 
+
+  /* ---------- Hypothèses de la banque (Simulation) ---------- */
+  if (S.costRate == null) S.costRate = 3.5;   // coût de refinancement annuel, hypothèse modifiable
+  if (S.lossRate == null) S.lossRate = 1;     // taux de perte de stress, hypothèse modifiable
+  if (S.vol == null) S.vol = 250000;          // volume mensuel simulé
+  function avgDays(f, t) { var n = 0, d = 0; D.ops.forEach(function (o) { if (o.day >= f && o.day <= t) { n++; d += o.due - o.day; } }); return n ? d / n : 15; }
+  function observedLoss() { var a = 0, u = 0; D.ops.forEach(function (o) { if (o.due <= D.today - 31) { a += o.amount; if (o.status === 'unpaid') u += o.amount; } }); return a ? u / a : 0; }
+
+  /* ---------- Rentabilité ---------- */
+  function renderProfit() {
+    var a = D.aggregate(st.f, st.t), dur = avgDays(st.f, st.t);
+    var cost = E.round2(a.advanced * S.costRate / 100 * dur / 365);
+    var loss = 0; D.ops.forEach(function (o) { if (o.day >= st.f && o.day <= st.t && D.statusAt(o, D.today) === 'unpaid') loss += o.amount; });
+    loss = E.round2(loss);
+    var net = E.round2(a.feesBank - cost - loss);
+    $('pfKpis').innerHTML = kpi('Revenus banque (5 %)', F.eur(a.feesBank, 0), F.int(a.count) + ' avances', 'pu') + kpi('Coût de financement', (cost ? '−' : '') + F.eur(cost, 0), S.costRate.toLocaleString('fr-FR') + ' % / an · ' + Math.round(dur) + ' j en moyenne') + kpi('Pertes constatées', (loss ? '−' : '') + F.eur(loss, 0), 'Impayés de plus de 30 jours') + kpi('Résultat net banque', F.eur(net, 0), a.advanced ? F.pct(net / a.advanced, 2) + ' du volume' : '—');
+    var rows = [['Volume avancé', 'Somme des avances émises', a.advanced, ''], ['Frais de service', 'Volume × 5,5 %', a.fees, ''], ['Part Earnly', 'Volume × 0,5 %', -a.feesEarnly, 'sub'], ['Revenus banque', 'Volume × 5 %', a.feesBank, 'tot'],
+      ['Coût de financement', 'Volume × ' + S.costRate.toLocaleString('fr-FR') + ' % × ' + Math.round(dur) + ' j / 365', -cost, 'sub'], ['Pertes', 'Avances impayées au-delà de 30 jours', -loss, 'sub'], ['Résultat net banque', 'Revenus − financement − pertes', net, 'tot']];
+    $('pfBody').innerHTML = rows.map(function (r) { return '<tr' + (r[3] === 'tot' ? ' style="background:var(--surface-2)"' : '') + '><td>' + (r[3] === 'tot' ? '<b>' + r[0] + '</b>' : r[0]) + '</td><td class="muted">' + r[1] + '</td><td class="r"><b' + (r[2] < 0 ? ' style="color:var(--red)"' : r[3] === 'tot' ? ' style="color:var(--p1)"' : '') + '>' + (r[2] < 0 ? '−' : '') + F.eur(Math.abs(r[2])) + '</b></td></tr>'; }).join('');
+    var u = unit(S.costRate, E.round2(observedLoss() * 100), dur);
+    $('pfUnit').innerHTML = unitBlock(u);
+  }
+  function unit(costRate, lossPct, dur) {
+    var f = E.fees(100), c = E.round2(100 * costRate / 100 * dur / 365), l = E.round2(lossPct);
+    return { fee: f.total, earnly: f.earnly, bank: f.bank, cost: c, loss: l, net: E.round2(f.bank - c - l), dur: dur };
+  }
+  function unitBlock(u) {
+    var max = u.fee, seg = function (v, c) { return '<i style="width:' + Math.max(0, v / max * 100) + '%;background:' + c + '"></i>'; };
+    return '<div class="bar" style="height:14px">' + seg(Math.max(0, u.net), '#7c3aed') + seg(u.cost, '#a78bfa') + seg(u.loss, '#f59e0b') + seg(u.earnly, '#0f172a') + '</div>' +
+      '<div class="rows" style="margin-top:16px"><div><span>Frais payés par le client</span><b>' + F.eur(u.fee) + '</b></div><div class="sub-row"><span>Part Earnly</span><b>−' + F.eur(u.earnly) + '</b></div><div class="sub-row"><span>Coût de financement (' + Math.round(u.dur) + ' j)</span><b>−' + F.eur(u.cost) + '</b></div><div class="sub-row"><span>Pertes (taux ' + u.loss.toLocaleString('fr-FR',{maximumFractionDigits:2}) + ' %)</span><b>−' + F.eur(u.loss) + '</b></div><div class="tot"><span>Marge nette banque</span><b style="color:' + (u.net >= 0 ? 'var(--p1)' : 'var(--red)') + '">' + F.eur(u.net) + '</b></div></div>' +
+      '<div class="legend"><span><i style="background:#7c3aed"></i>Marge</span><span><i style="background:#a78bfa"></i>Financement</span><span><i style="background:#f59e0b"></i>Pertes</span><span><i style="background:#0f172a"></i>Earnly</span></div>';
+  }
+
+  /* ---------- Pilote (12 semaines fictives) ---------- */
+  function renderPilot() {
+    var W = [], start = D.today - 83;
+    for (var w = 0; w < 12; w++) { var f = start + w * 7, t = f + 6, a = D.aggregate(f, t); W.push({ f: f, t: t, a: a }); }
+    var tot = D.aggregate(start, D.today);
+    var first = W[0].a, last = W[11].a;
+    $('plKpis').innerHTML = kpi('Clients actifs', F.int(tot.activeClients), 'Sur 12 semaines') + kpi('Avances', F.int(tot.count), 'Moyenne ' + F.eur(tot.avg, 0)) + kpi('Volume avancé', F.eur(tot.advanced, 0), delta(last.advanced, first.advanced) + ' semaine 12 vs 1') + kpi('Revenus banque', F.eur(tot.feesBank, 0), '5 % du volume', 'pu');
+    $('plChart').innerHTML = D.barSVG(W.map(function (x, i) { return 'S' + (i + 1); }), [{ v: W.map(function (x) { return x.a.advanced; }), c: '#7c3aed', n: 'Volume' }], { label: 'Volume avancé par semaine', ticks: 12 });
+    var ontime = tot.dueCount ? tot.repaidOnTime / tot.dueCount : 0, lossObs = observedLoss();
+    var goals = [['Remboursé à l’échéance', ontime, 0.95, F.pct(ontime, 1), '≥ 95 %'], ['Taux de perte observé', 1 - lossObs * 10, 0.9, F.pct(lossObs, 2), '≤ 1 %'], ['Part du plafond utilisée en moyenne', avgUse(start), 1, '≈ ' + F.pct(avgUse(start), 0), 'suivi'], ['Avances par client actif', Math.min(1, tot.count / Math.max(1, tot.activeClients) / 4), 1, (tot.count / Math.max(1, tot.activeClients)).toLocaleString('fr-FR', { maximumFractionDigits: 1 }), 'suivi']];
+    $('plGoals').innerHTML = goals.map(function (g) { return '<div class="r"><div><span>' + g[0] + ' <span class="muted xs">objectif ' + g[4] + '</span></span><b>' + g[3] + '</b></div><div class="bar"><i class="b-gr" style="width:' + Math.max(4, Math.min(100, g[1] / g[2] * 100)) + '%"></i></div></div>'; }).join('');
+    $('plBody').innerHTML = W.map(function (x, i) { var a = x.a; return '<tr><td><b>S' + (i + 1) + '</b> <span class="muted xs">' + D.fdate(x.f).slice(0, 5) + ' – ' + D.fdate(x.t).slice(0, 5) + '</span></td><td class="r">' + F.int(a.activeClients) + '</td><td class="r">' + F.int(a.count) + '</td><td class="r">' + F.eur(a.advanced, 0) + '</td><td class="r">' + F.eur(a.avg) + '</td><td class="r">' + F.eur(a.feesBank) + '</td><td class="r">' + (a.dueCount ? F.pct(a.repaidOnTime / a.dueCount, 1) : '—') + '</td></tr>'; }).join('');
+  }
+  function avgUse(f) { var s = 0, n = 0; D.ops.forEach(function (o) { if (o.day >= f) { s += o.amount / o.ceiling; n++; } }); return n ? s / n : 0; }
+
+  /* ---------- Simulation ---------- */
+  var smCost = $('smCost'), smLoss = $('smLoss'), smVol = $('smVol');
+  smCost.value = S.costRate; smLoss.value = S.lossRate; smVol.value = S.vol;
+  function paintR(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+  function renderSimTab() {
+    [smCost, smLoss, smVol].forEach(paintR);
+    $('smCostV').textContent = (+S.costRate).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
+    $('smLossV').textContent = (+S.lossRate).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
+    $('smVolV').textContent = F.eur(S.vol, 0) + ' / mois';
+    $('smObs').textContent = F.pct(observedLoss(), 2);
+    var dur = avgDays(D.today - 89, D.today), u = unit(S.costRate, S.lossRate, dur), k = S.vol / 100;
+    $('smOut').innerHTML = unitBlock(u) + '<div class="rows" style="margin-top:18px"><div><span>Revenus banque / mois</span><b style="color:var(--p1)">' + F.eur(u.bank * k, 0) + '</b></div><div><span>Coût de financement / mois</span><b>−' + F.eur(u.cost * k, 0) + '</b></div><div><span>Pertes / mois</span><b>−' + F.eur(u.loss * k, 0) + '</b></div><div class="tot"><span>Marge nette / an</span><b style="color:' + (u.net >= 0 ? 'var(--p1)' : 'var(--red)') + '">' + F.eur(u.net * k * 12, 0) + '</b></div><div><span>Part Earnly / an</span><b>' + F.eur(u.earnly * k * 12, 0) + '</b></div></div><p class="xs muted" style="margin-top:10px">Estimation à partir de vos hypothèses ; ni prévision, ni engagement.</p>';
+    var L = [], V = [];
+    for (var lp = 0; lp <= 6; lp++) { L.push(lp + ' %'); V.push(Math.max(0, unit(S.costRate, lp, dur).net)); }
+    $('smChart').innerHTML = D.barSVG(L, [{ v: V, c: '#7c3aed', n: 'Marge nette pour 100 €' }], { label: 'Marge nette selon le taux de perte', fmt: function (v) { return F.eur(v); }, ticks: 7 }) + '<p class="xs muted" style="margin-top:6px">Au-delà de ' + (u.bank - u.cost).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' % de pertes, la marge devient nulle.</p>';
+  }
+  [smCost, smLoss, smVol].forEach(function (r) { r.addEventListener('input', function () { S.costRate = +smCost.value; S.lossRate = +smLoss.value; S.vol = +smVol.value; save(); renderSimTab(); }); });
+
+  /* ---------- API ---------- */
+  var EP = [
+    { m: 'POST', p: '/v1/advances/quotes', t: 'Calculer le montant disponible et les frais', req: { customer_id: 'CL-48272', monthly_salary: 2400, days_elapsed: 14, already_advanced: 0, amount: 300 } },
+    { m: 'POST', p: '/v1/advances', t: 'Créer une avance après validation du client', req: { quote_id: 'qt_8f2c', customer_consent: true, idempotency_key: 'b2f1-7c9a' } },
+    { m: 'GET', p: '/v1/advances/AV-8553', t: 'Consulter une avance et son statut' },
+    { m: 'GET', p: '/v1/customers/CL-48272/balance', t: 'Salaire acquis et plafond d’un client' },
+    { m: 'POST', p: '/v1/repayments', t: 'Notifier le prélèvement à réception du salaire', req: { advance_id: 'AV-8553', amount: 316.5, collected_at: '2026-12-28' } },
+    { m: 'GET', p: '/v1/reports/fees?period=2026-11', t: 'Rapport de commissions d’une période' }
+  ];
+  var cur = 0;
+  function json(o) { return JSON.stringify(o, null, 2).replace(/"([^"]+)":/g, '<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g, ': <span class="s">"$1"</span>').replace(/: (-?\d+\.?\d*)/g, ': <span class="n">$1</span>').replace(/: (true|false|null)/g, ': <span class="b">$1</span>'); }
+  function apiRes(i) {
+    var q = E.quote({ salary: 2400, days: 14, amount: 300 });
+    var adv = { id: 'AV-8553', status: 'pending_repayment', amount: 300, fees: { total: q.fees.total, bank: q.fees.bank, earnly: q.fees.earnly }, net_received: q.netReceived, to_repay: q.toRepay, due_date: '2026-12-28' };
+    return [
+      { quote_id: 'qt_8f2c', earned_salary: q.earned, ceiling: q.ceiling, available: q.available, amount: 300, fees: { rate: 0.055, total: q.fees.total, bank: q.fees.bank, earnly: q.fees.earnly }, net_received: q.netReceived, to_repay: q.toRepay, valid: q.valid, expires_in: 600 },
+      Object.assign({}, adv, { created_at: '2026-12-11T09:41:00Z' }),
+      Object.assign({}, adv, { timeline: [{ event: 'advance.created', at: '2026-12-11T09:41:00Z' }, { event: 'advance.disbursed', at: '2026-12-11T09:41:03Z' }] }),
+      { customer_id: 'CL-48272', monthly_salary: 2400, days_elapsed: 14, earned_salary: q.earned, ceiling: q.ceiling, already_advanced: 0, available: q.available },
+      { repayment_id: 'rp_31d0', advance_id: 'AV-8553', amount: 316.5, status: 'succeeded', fee_split: { bank: q.fees.bank, earnly: q.fees.earnly } },
+      (function () { var a = D.aggregate(D.today - 29, D.today); return { period: 'derniers 30 jours (fictif)', advances: a.count, volume: a.advanced, fees_total: a.fees, bank_share: a.feesBank, earnly_share: a.feesEarnly }; })()
+    ][i];
+  }
+  function renderApi() {
+    $('apiList').innerHTML = EP.map(function (e, i) { return '<button type="button" data-ep="' + i + '" class="' + (i === cur ? 'on' : '') + '"><span class="m ' + e.m.toLowerCase() + '">' + e.m + '</span><span><code>' + esc(e.p) + '</code><small>' + esc(e.t) + '</small></span></button>'; }).join('');
+    var e = EP[cur];
+    $('apiTitle').innerHTML = '<span class="m ' + e.m.toLowerCase() + '">' + e.m + '</span> ' + esc(e.p);
+    var curl = 'curl -X ' + e.m + ' https://api.earnly.example' + e.p + ' \\\n  -H "Authorization: Bearer &lt;clé_banque&gt;"' + (e.req ? ' \\\n  -H "Content-Type: application/json" \\\n  -d \'' : '');
+    $('apiReq').innerHTML = '<span class="c">' + curl + '</span>' + (e.req ? json(e.req) + '\'' : '');
+    $('apiStatus').textContent = e.m === 'POST' && cur !== 0 ? '201 Created' : '200 OK';
+    $('apiRes').innerHTML = json(apiRes(cur));
+    var ev = []; D.ops.slice(-40).forEach(function (o) {
+      ev.push({ t: o.day, h: 9 + (+o.id.slice(3) % 9), n: 'advance.created', o: o.id, a: o.amount });
+      if (o.repaidDay != null) ev.push({ t: o.repaidDay, h: 7, n: 'repayment.succeeded', o: o.id, a: o.toRepay });
+      else if (D.statusAt(o) === 'late') ev.push({ t: o.due, h: 7, n: 'repayment.failed', o: o.id, a: o.toRepay });
+    });
+    ev.sort(function (x, y) { return y.t - x.t || y.h - x.h; });
+    $('apiLog').innerHTML = ev.slice(0, 12).map(function (x) { return '<tr><td class="mono">' + D.iso(x.t) + ' ' + String(x.h).padStart(2, '0') + ':' + String((x.a * 7) % 60 | 0).padStart(2, '0') + '</td><td><code class="ev ' + (x.n.indexOf('failed') > 0 ? 'bad' : x.n.indexOf('repay') === 0 ? 'ok' : '') + '">' + x.n + '</code></td><td class="mono">' + x.o + '</td><td class="r">' + F.eur(x.a) + '</td><td><span class="pill gr">200 · livré</span></td></tr>'; }).join('');
+  }
+  $('apiList').addEventListener('click', function (e) { var b = e.target.closest('[data-ep]'); if (!b) return; cur = +b.getAttribute('data-ep'); renderApi(); });
+  $('apiCopy').addEventListener('click', function () { var t = $('apiReq').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { window.eaToast('Requête copiée.'); }, function () { window.eaToast('Copie impossible dans ce navigateur.'); }); });
+
   /* ---------- Rendu ---------- */
   function render() {
-    ({ overview: renderOverview, advances: renderAdvances, repayments: renderRepayments, finance: renderFinance, settings: function () { renderSim(); renderAccess(); renderAudit(); } })[st.tab]();
+    ({ overview: renderOverview, advances: renderAdvances, repayments: renderRepayments, finance: renderFinance, profit: renderProfit, pilot: renderPilot, sim: renderSimTab, api: renderApi, settings: function () { renderSim(); renderAccess(); renderAudit(); } })[st.tab]();
   }
   var fromHash = Object.keys(TABS).filter(function (k) { return '#' + TABS[k][0] === location.hash; })[0];
   window.addEventListener('hashchange', function () { var k = Object.keys(TABS).filter(function (k) { return '#' + TABS[k][0] === location.hash; })[0]; if (k && k !== st.tab) show(k, false); });

@@ -14,6 +14,8 @@
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="earnly.css">
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="theme.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Combien puis-je demander ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu’à 40 % de votre salaire acquis à date, c’est-à-dire salaire mensuel × jours écoulés / 30, moins les avances déjà demandées sur le cycle."}},
 {"@type":"Question","name":"Combien cela coûte-t-il ?","acceptedAnswer":{"@type":"Answer","text":"Des frais de service de 5,5 % du montant avancé, affichés en euros avant validation. Pour 100 €, les frais sont de 5,50 €."}},
@@ -25,7 +27,7 @@
 <div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
 <header class="nav">
   <div class="w">
-    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30"></a>
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo-light.png" alt="Earnly" width="86" height="30"></a>
     <nav class="nav-links" aria-label="Navigation principale">
       <div class="nav-aud" role="group" aria-label="Choisir votre profil">
         <a class="pu" href="banques.html" data-nav="banques">Banques</a>
@@ -59,7 +61,7 @@
 <!--/@header-->
 
 <main id="main">
-  <section class="hero">
+  <section class="hero hero-mint">
     <div class="grid-lines" aria-hidden="true"></div>
     <div class="w hero-grid">
       <div>
@@ -72,26 +74,15 @@
         </div>
         <p class="hero-note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.8v.1"/></svg>Le service n’est pas encore disponible. Il le sera uniquement auprès des banques partenaires qui le proposent, selon leurs conditions.</p>
       </div>
-      <div class="rv">
-        <div class="panel panel-p" style="box-shadow:var(--sh-2)" data-example="2000,15,0,200">
-          <div class="xs muted" style="display:flex;justify-content:space-between"><span>Exemple · salaire de <span data-x="salary">2 000 €</span>, jour <span data-x="days">15</span> sur 30</span><span class="pill">Illustratif</span></div>
-          <div class="grid g3" style="gap:0;margin-top:20px;border:1px solid var(--line);border-radius:10px">
-            <div style="padding:16px"><div class="xs muted">Salaire acquis</div><div class="num" style="font-size:22px;font-weight:680;margin-top:4px" data-x="earned0">1 000 €</div></div>
-            <div style="padding:16px;border-left:1px solid var(--line)"><div class="xs muted">Plafond (40 %)</div><div class="num" style="font-size:22px;font-weight:680;margin-top:4px;color:var(--gr-ink)" data-x="ceiling0">400 €</div></div>
-            <div style="padding:16px;border-left:1px solid var(--line)"><div class="xs muted">Demandé</div><div class="num" style="font-size:22px;font-weight:680;margin-top:4px" data-x="requested0">200 €</div></div>
-          </div>
-          <div class="rows" style="margin-top:20px">
-            <div><span>Montant reçu sur votre compte</span><b data-x="net">200,00 €</b></div>
-            <div><span>Frais de service (5,5 %)</span><b data-x="fee">11,00 €</b></div>
-            <div class="tot"><span>Remboursé le jour de paie</span><b data-x="repay">211,00 €</b></div>
-          </div>
-        </div>
+      <div class="rv app-embed" data-tab="calendar">
+        <div class="app-frame"><iframe title="Application Earnly : calendrier du cycle" src="espace-client.html?embed=1&tab=calendar" loading="lazy"></iframe></div>
+        <p class="app-cap"><span class="pill demo">Application de démonstration</span> Touchez les onglets : tout est interactif.</p>
       </div>
     </div>
   </section>
 
   <!-- Concept -->
-  <section class="sec bt" aria-labelledby="cp-t">
+  <section class="sec bt" aria-labelledby="cp-t" data-story>
     <div class="w">
       <div class="hd rv">
         <span class="eyebrow gr">Le principe</span>
@@ -332,6 +323,7 @@
 <script src="simulator.js"></script>
 <script src="site.js"></script>
 <script src="fx.js"></script>
+<script src="anim.js"></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

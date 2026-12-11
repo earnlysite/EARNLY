@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earnly pour les utilisateurs — Votre salaire déjà gagné, avant la paie</title>
+<meta name="description" content="Comprendre l’accès anticipé à la rémunération : calcul du salaire acquis, plafond de 40 %, frais de 5,5 % affichés en euros, simulateur et questions fréquentes.">
+<link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/utilisateurs.html">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Earnly — Votre salaire déjà gagné, avant la paie">
+<meta property="og:description" content="Combien vous pouvez demander, combien cela coûte, combien vous recevez : tout est affiché avant validation.">
+<meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/utilisateurs.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="earnly.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien puis-je demander ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu’à 40 % de votre salaire acquis à date, c’est-à-dire salaire mensuel × jours écoulés / 30, moins les avances déjà demandées sur le cycle."}},
+{"@type":"Question","name":"Combien cela coûte-t-il ?","acceptedAnswer":{"@type":"Answer","text":"Des frais de service de 5,5 % du montant avancé, affichés en euros avant validation. Pour 100 €, les frais sont de 5,50 €."}},
+{"@type":"Question","name":"Comment se fait le remboursement ?","acceptedAnswer":{"@type":"Answer","text":"Automatiquement, à la réception de votre salaire sur votre compte : la banque prélève le montant avancé et les frais."}}]}</script>
+</head>
+<body data-page="utilisateurs">
+<!--@header-->
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
+<header class="nav">
+  <div class="w">
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <div class="nav-aud" role="group" aria-label="Choisir votre profil">
+        <a class="pu" href="banques.html" data-nav="banques">Banques</a>
+        <a class="gr" href="utilisateurs.html" data-nav="utilisateurs" aria-current="page">Utilisateurs</a>
+      </div>
+      <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="securite.html" data-nav="securite">Sécurité</a>
+      <a href="a-propos.html" data-nav="a-propos">À propos</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-o btn-s" href="utilisateurs.html#simulateur">Simuler une avance</a>
+      <a class="btn btn-p btn-s" href="contact.html?profil=banque">Contacter l’équipe</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div class="mnav-k">Vous êtes</div>
+  <a href="banques.html" data-nav="banques">Une banque <span aria-hidden="true">→</span></a>
+  <a href="utilisateurs.html" data-nav="utilisateurs" aria-current="page">Un utilisateur <span aria-hidden="true">→</span></a>
+  <div class="mnav-k">Découvrir</div>
+  <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="securite.html" data-nav="securite">Sécurité et données</a>
+  <a href="a-propos.html" data-nav="a-propos">À propos</a>
+  <a href="contact.html" data-nav="contact">Contact</a>
+  <div class="actions">
+    <a class="btn btn-o" href="utilisateurs.html#simulateur">Simuler une avance</a>
+    <a class="btn btn-p" href="contact.html?profil=banque">Contacter l’équipe</a>
+  </div>
+</div>
+<!--/@header-->
+
+<main id="main">
+  <section class="hero">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="w hero-grid">
+      <div>
+        <span class="eyebrow gr"><i></i>Pour les utilisateurs</span>
+        <h1 class="d1">Votre salaire déjà gagné, disponible avant la paie.</h1>
+        <p class="lead">Chaque jour travaillé, une partie de votre salaire est acquise. Avec Earnly, votre banque peut vous permettre d’en recevoir une partie avant la date de paie, avec un coût affiché en euros avant toute validation.</p>
+        <div class="actions">
+          <a class="btn btn-gr btn-l" href="#simulateur">Simuler une avance</a>
+          <a class="btn btn-o btn-l" href="#calcul">Comprendre le calcul</a>
+        </div>
+        <p class="hero-note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.8v.1"/></svg>Le service n’est pas encore disponible. Il le sera uniquement auprès des banques partenaires qui le proposent, selon leurs conditions.</p>
+      </div>
+      <div class="rv">
+        <div class="panel panel-p" style="box-shadow:var(--sh-2)" data-example="2000,15,0,200">
+          <div class="xs muted" style="display:flex;justify-content:space-between"><span>Exemple · salaire de <span data-x="salary">2 000 €</span>, jour <span data-x="days">15</span> sur 30</span><span class="pill">Illustratif</span></div>
+          <div class="grid g3" style="gap:0;margin-top:20px;border:1px solid var(--line);border-radius:10px">
+            <div style="padding:16px"><div class="xs muted">Salaire acquis</div><div class="num" style="font-size:22px;font-weight:680;margin-top:4px" data-x="earned0">1 000 €</div></div>
+            <div style="padding:16px;border-left:1px solid var(--line)"><div class="xs muted">Plafond (40 %)</div><div class="num" style="font-size:22px;font-weight:680;margin-top:4px;color:var(--gr-ink)" data-x="ceiling0">400 €</div></div>
+            <div style="padding:16px;border-left:1px solid var(--line)"><div class="xs muted">Demandé</div><div class="num" style="font-size:22px;font-weight:680;margin-top:4px" data-x="requested0">200 €</div></div>
+          </div>
+          <div class="rows" style="margin-top:20px">
+            <div><span>Montant reçu sur votre compte</span><b data-x="net">200,00 €</b></div>
+            <div><span>Frais de service (5,5 %)</span><b data-x="fee">11,00 €</b></div>
+            <div class="tot"><span>Remboursé le jour de paie</span><b data-x="repay">211,00 €</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="sec bt" aria-labelledby="cp-t">
+    <div class="w">
+      <div class="hd rv">
+        <span class="eyebrow gr">Le principe</span>
+        <h2 id="cp-t" class="d2">Ce n’est pas un crédit pour dépenser plus : c’est une partie de ce que vous avez déjà gagné.</h2>
+        <p class="lead">Le montant accessible est calculé sur le travail déjà accompli dans le mois, jamais sur un salaire futur. Il est limité pour rester raisonnable et vous le remboursez automatiquement quand votre salaire arrive.</p>
+      </div>
+      <ol class="steps gr rv">
+        <li><h3>Vous consultez</h3><p>Dans l’application de votre banque, vous voyez votre salaire acquis et le montant disponible.</p></li>
+        <li><h3>Vous choisissez</h3><p>Vous indiquez le montant souhaité. Les frais et le montant remboursé s’affichent immédiatement.</p></li>
+        <li><h3>Vous recevez</h3><p>Après votre validation, votre banque verse le montant sur votre compte.</p></li>
+        <li><h3>C’est remboursé</h3><p>Quand votre salaire arrive, l’avance et les frais sont prélevés automatiquement.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Calcul -->
+  <section class="sec bg-soft" id="calcul" aria-labelledby="cl-t">
+    <div class="w">
+      <div class="split">
+        <div class="rv">
+          <span class="eyebrow gr">Le calcul</span>
+          <h2 id="cl-t" class="d2" style="margin-top:16px">Comment est calculé votre salaire acquis ?</h2>
+          <p class="lead" style="margin-top:18px">Par convention, le mois compte 30 jours. Chaque jour écoulé depuis votre dernière paie ajoute un trentième de votre salaire mensuel.</p>
+          <div class="formula" style="margin-top:24px;white-space:normal;font-size:14px">Salaire acquis = <b>salaire mensuel</b> × <b>jours écoulés</b> / 30<br>Plafond d’avance = <b>40 %</b> du salaire acquis</div>
+        </div>
+        <div class="rv" data-example="1800,12,50,0">
+          <div class="panel">
+            <div style="padding:20px 24px;border-bottom:1px solid var(--line)"><b>Exemple pas à pas</b><div class="xs muted" style="margin-top:2px">Salaire mensuel de 1 800 €, 12 jours écoulés, 50 € déjà avancés ce mois-ci</div></div>
+            <div style="padding:8px 24px 20px">
+              <div class="rows" style="border-top:0">
+                <div><span>1. Salaire mensuel</span><b data-x="salary">1 800 €</b></div>
+                <div><span>2. Salaire acquis · 1 800 € × 12 / 30</span><b data-x="earned">720,00 €</b></div>
+                <div><span>3. Plafond d’avance · 40 % de 720 €</span><b data-x="ceiling">288,00 €</b></div>
+                <div><span>4. Montant déjà avancé</span><b>− 50,00 €</b></div>
+                <div class="tot hl"><span>5. Montant encore disponible</span><b data-x="available">238,00 €</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conditions + plafond -->
+  <section class="sec" id="conditions" aria-labelledby="co-t">
+    <div class="w">
+      <div class="grid g2" style="gap:64px">
+        <div class="rv">
+          <span class="eyebrow gr">Conditions d’accès</span>
+          <h2 id="co-t" class="d2" style="margin-top:16px">Qui pourra en bénéficier ?</h2>
+          <ul class="list-check" style="margin-top:28px">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Être client d’une banque partenaire qui propose le service.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Percevoir son salaire sur son compte dans cette banque.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Remplir les conditions d’éligibilité définies par la banque.</span></li>
+          </ul>
+          <div class="callout" style="margin-top:28px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg><span>L’accès n’est ni automatique ni universel : il dépend du déploiement du service par votre banque et de ses conditions. Aucune banque ne le propose encore à ce jour.</span></div>
+        </div>
+        <div class="rv" id="plafond">
+          <span class="eyebrow gr">Le plafond de 40 %</span>
+          <h2 class="d2" style="margin-top:16px">Une limite pour garder la maîtrise de votre budget.</h2>
+          <p class="sub" style="margin-top:18px">Vous ne pouvez jamais demander plus de 40 % de ce que vous avez déjà gagné. Le reste de votre salaire vous est versé normalement le jour de paie.</p>
+          <div class="panel panel-p" style="margin-top:28px" data-example="2000,15,0,0">
+            <div class="xs muted">Salaire acquis au jour 15 : <b data-x="earned0" style="color:var(--ink)">1 000 €</b></div>
+            <div class="bar" style="height:16px;margin-top:12px" role="img" aria-label="40 % du salaire acquis peuvent être avancés"><i class="b-gr" style="width:40%"></i><i class="b-mint" style="width:60%"></i></div>
+            <div class="legend"><span><i style="background:var(--gr)"></i>Accessible : <b data-x="ceiling0">400 €</b></span><span><i style="background:#b4eed3"></i>Versé à la paie</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frais -->
+  <section class="sec bg-soft" id="frais" aria-labelledby="fr-t">
+    <div class="w">
+      <div class="hd rv">
+        <span class="eyebrow gr">Les frais</span>
+        <h2 id="fr-t" class="d2">5,5 % du montant avancé. Rien d’autre.</h2>
+        <p class="lead">Les frais de service sont affichés en euros avant que vous validiez. Pas d’abonnement, pas de frais cachés. Ils rémunèrent la banque qui finance l’avance et Earnly qui fournit la technologie.</p>
+      </div>
+      <div class="fee-split rv">
+        <div><div class="k">Frais de service</div><div class="v">5,5 %</div><div class="s">du montant que vous demandez</div></div>
+        <div class="pu"><div class="k">Dont part de la banque</div><div class="v">5 %</div><div class="s">elle finance votre avance</div></div>
+        <div><div class="k">Dont part Earnly</div><div class="v">0,5 %</div><div class="s">pour le service technologique</div></div>
+      </div>
+      <div class="tbl-wrap rv" style="margin-top:24px">
+        <table class="tbl">
+          <caption class="sr">Frais selon le montant avancé</caption>
+          <thead><tr><th scope="col">Vous demandez</th><th scope="col" class="r">Frais (5,5 %)</th><th scope="col" class="r">dont Earnly</th><th scope="col" class="r">dont banque</th><th scope="col" class="r">Vous recevez</th><th scope="col" class="r">Remboursé à la paie</th></tr></thead>
+          <tbody data-fee-table="50,100,150,200,300"></tbody>
+        </table>
+      </div>
+      <p class="xs muted rv" style="margin-top:12px">Modèle de référence. Les conditions définitives sont celles de votre banque, présentées avant chaque validation. Les frais sont une commission de service, pas une taxe.</p>
+    </div>
+  </section>
+
+  <!-- Simulateur -->
+  <section class="sec" id="simulateur" aria-labelledby="sm-t">
+    <div class="w">
+      <div class="hd rv">
+        <span class="eyebrow gr">Simulateur</span>
+        <h2 id="sm-t" class="d2">Combien pouvez-vous demander, et combien recevrez-vous ?</h2>
+        <p class="lead">Renseignez votre salaire, le nombre de jours écoulés depuis votre dernière paie et le montant souhaité. Tout est calculé instantanément.</p>
+      </div>
+      <div class="sim rv" data-sim>
+        <div class="sim-in">
+          <div class="seg" role="group" aria-label="Exemples">
+            <button type="button" data-preset="1600,10,100">1 600 € · jour 10</button>
+            <button type="button" data-preset="2200,20,250">2 200 € · jour 20</button>
+            <button type="button" data-preset="3000,25,500">3 000 € · jour 25</button>
+          </div>
+          <div class="ctl">
+            <div class="ctl-h"><label for="s-sal">Salaire mensuel net</label><span class="ctl-v"><input id="s-sal-n" data-num="salary" inputmode="decimal" min="0" max="20000" value="2000" aria-label="Salaire mensuel en euros"><em>€</em></span></div>
+            <input id="s-sal" class="range gr" type="range" data-in="salary" min="500" max="6000" step="50" value="2000">
+            <div class="ctl-scale"><span>500 €</span><span>6 000 €</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-h"><label for="s-day">Jours écoulés depuis la dernière paie</label><span class="ctl-v"><input data-num="days" inputmode="numeric" min="0" max="30" value="15" aria-label="Jours écoulés"><em>/ 30</em></span></div>
+            <input id="s-day" class="range gr" type="range" data-in="days" min="0" max="30" step="1" value="15">
+            <div class="ctl-scale"><span>Jour 0</span><span>Jour 30</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-h"><label for="s-al">Déjà avancé ce mois-ci</label><span class="ctl-v"><input id="s-al" data-num="already" inputmode="decimal" min="0" value="0"><em>€</em></span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-h"><label for="s-amt">Montant souhaité</label><span class="ctl-v"><input data-num="amount" inputmode="decimal" min="0" value="150" aria-label="Montant souhaité en euros"><em>€</em></span></div>
+            <input id="s-amt" class="range gr" type="range" data-in="amount" min="0" max="400" step="5" value="150">
+            <div class="ctl-scale"><span>0 €</span><span>Max. <span data-o="amountMax">400 €</span></span></div>
+          </div>
+        </div>
+        <div class="sim-out" aria-live="polite">
+          <div class="sim-big">
+            <div><div class="k">Vous recevez</div><div class="v" data-o="net">150,00 €</div></div>
+            <div style="text-align:right"><div class="k">Remboursé le jour de paie</div><div class="v" style="font-size:28px" data-o="repay">158,25 €</div></div>
+          </div>
+          <div class="sim-gauge">
+            <div class="bar" data-bar role="img"><i class="b-ink" data-seg="adv"></i><i class="b-gr" data-seg="req"></i><i class="b-mint" data-seg="rest"></i></div>
+            <div class="legend"><span><i style="background:var(--ink)"></i>Déjà avancé</span><span><i style="background:var(--gr)"></i>Demandé</span><span><i style="background:#b4eed3"></i>Encore disponible</span><span><i style="background:var(--line)"></i>Au-delà du plafond</span></div>
+          </div>
+          <div class="callout am sim-err" data-err role="alert"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 2 17h16L10 3Z"/><path d="M10 8v4M10 14.5v.1"/></svg><span></span></div>
+          <div class="rows">
+            <div><span>Salaire acquis estimé</span><b data-o="earned">—</b></div>
+            <div><span>Plafond autorisé (40 %)</span><b data-o="ceiling">—</b></div>
+            <div class="sub-row"><span>Déjà avancé</span><b data-o="already">—</b></div>
+            <div><span>Montant encore disponible</span><b data-o="available">—</b></div>
+            <div><span>Montant demandé</span><b data-o="requested">—</b></div>
+            <div><span>Frais de service (5,5 %)</span><b data-o="fee">—</b></div>
+            <div class="sub-row"><span>dont banque (5 %)</span><b data-o="feeBank">—</b></div>
+            <div class="sub-row"><span>dont Earnly (0,5 %)</span><b data-o="feeEarnly">—</b></div>
+            <div class="tot hl"><span>Montant net perçu</span><b data-o="net">—</b></div>
+            <div class="tot"><span>Montant restant à rembourser</span><b data-o="repay">—</b></div>
+            <div><span>Salaire restant le jour de paie</span><b data-o="after">—</b></div>
+          </div>
+          <div class="formula" data-formula aria-label="Détail du calcul"></div>
+          <p class="xs muted">Simulation indicative, calculée dans votre navigateur. Aucune donnée n’est transmise ni enregistrée. Les conditions applicables sont celles de votre banque.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sécurité -->
+  <section class="sec bg-soft" id="securite" aria-labelledby="se-t">
+    <div class="w">
+      <div class="hd rv">
+        <span class="eyebrow gr">Sécurité et confidentialité</span>
+        <h2 id="se-t" class="d2">Vos données restent dans votre banque.</h2>
+      </div>
+      <div class="grid g3 rv">
+        <div class="feat"><span class="n">Dans votre application</span><h3>Pas de nouveau compte à ouvrir</h3><p>Le service s’utilise depuis l’application de votre banque, avec vos accès habituels.</p></div>
+        <div class="feat"><span class="n">Minimum nécessaire</span><h3>Pas d’analyse de vos dépenses</h3><p>Le calcul utilise votre salaire de référence, les jours écoulés et vos avances. Rien d’autre.</p></div>
+        <div class="feat"><span class="n">Votre accord</span><h3>Rien sans votre validation</h3><p>Aucune avance n’est déclenchée automatiquement. Vous validez chaque opération après avoir vu son coût.</p></div>
+      </div>
+      <p class="rv" style="margin-top:32px"><a class="link gr" href="securite.html">En savoir plus sur la sécurité et les données →</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="fq-t">
+    <div class="w w-n">
+      <div class="hd rv"><span class="eyebrow gr">Questions fréquentes</span><h2 id="fq-t" class="d2">Vos questions, nos réponses.</h2></div>
+      <div class="faq rv">
+        <details><summary>Combien puis-je demander ?</summary><div class="a"><p>Jusqu’à 40 % de votre salaire acquis à date, c’est-à-dire salaire mensuel × jours écoulés / 30. Si vous avez déjà demandé une avance pendant le mois, elle est déduite du montant disponible.</p></div></details>
+        <details><summary>Combien cela coûte-t-il ?</summary><div class="a"><p>Des frais de service de 5,5 % du montant avancé. Pour 100 €, cela représente 5,50 €. Le montant exact en euros s’affiche avant que vous validiez. Il n’y a pas d’abonnement.</p></div></details>
+        <details><summary>Combien vais-je recevoir réellement ?</summary><div class="a"><p>Dans le modèle de référence, vous recevez le montant demandé. Le jour de paie, ce montant et les frais sont remboursés : pour 100 € demandés, 105,50 € sont prélevés. Les modalités exactes sont celles de votre banque et vous sont présentées avant validation.</p></div></details>
+        <details><summary>Comment se passe le remboursement ?</summary><div class="a"><p>Automatiquement : quand votre salaire arrive sur votre compte, votre banque prélève le montant avancé et les frais. Vous n’avez aucune démarche à faire.</p></div></details>
+        <details><summary>Est-ce un crédit ?</summary><div class="a"><p>Il s’agit d’une avance sur une rémunération déjà acquise, limitée à 40 % de celle-ci et remboursée sur le salaire suivant. Les avances sont financées par votre banque ; son cadre juridique précis est défini avec elle.</p></div></details>
+        <details><summary>Mon employeur sera-t-il informé ?</summary><div class="a"><p>Le service fonctionne entre vous et votre banque. Votre employeur n’intervient pas dans la demande d’avance.</p></div></details>
+        <details><summary>Le service est-il disponible dans ma banque ?</summary><div class="a"><p>Pas encore. Earnly prépare son lancement : le service sera proposé par des banques partenaires qui n’ont pas encore été annoncées. Seules ces banques pourront vous le proposer.</p></div></details>
+        <details><summary>Qui touche les frais ?</summary><div class="a"><p>Sur 5,5 %, 5 % reviennent à la banque qui finance l’avance et 0,5 % à Earnly, qui fournit la technologie. Pour 100 € avancés : 5,00 € pour la banque, 0,50 € pour Earnly.</p></div></details>
+      </div>
+      <div class="callout gr rv" style="margin-top:40px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg><span>Envie de voir le parcours complet ? <a href="espace-client.html">Ouvrez l’espace client de démonstration</a> : consultation, demande, validation et historique, avec des données fictives.</span></div>
+    </div>
+  </section>
+</main>
+
+<!--@footer-->
+<footer class="foot">
+  <div class="w">
+    <div class="foot-top">
+      <div class="brand-wrap">
+        <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30" loading="lazy"></a>
+        <p>L’infrastructure qui permet aux banques de proposer à leurs clients un accès anticipé à leur rémunération déjà acquise.</p>
+      </div>
+      <div>
+        <h2>Solution</h2>
+        <ul>
+          <li><a href="banques.html">Pour les banques</a></li>
+          <li><a href="utilisateurs.html">Pour les utilisateurs</a></li>
+          <li><a href="utilisateurs.html#simulateur">Simulateur</a></li>
+          <li><a href="plateforme.html">Plateforme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Démonstrations</h2>
+        <ul>
+          <li><a href="tableau-de-bord.html">Console bancaire</a></li>
+          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="securite.html">Sécurité et données</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cookies.html">Cookies et stockage</a></li>
+          <li><a href="conditions.html">Conditions d’utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-disc">Earnly est un fournisseur de technologie. Earnly n’est pas une banque, n’octroie pas de crédit et ne détient aucun fonds : les avances sont financées et versées par la banque partenaire, selon ses propres conditions. Le service n’est disponible qu’auprès des banques qui le proposent. Les chiffres affichés dans les démonstrations sont fictifs.</p>
+    <div class="foot-bot"><span>© <span data-year>2026</span> Earnly</span><span>Projet en préparation de lancement</span></div>
+  </div>
+</footer>
+<!--/@footer-->
+<script src="core.js"></script>
+<script src="simulator.js"></script>
+<script src="site.js"></script>
+<script src="chatbot.js" defer></script>
+</body>
+</html>

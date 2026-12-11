@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sécurité et données — Earnly</title>
+<meta name="description" content="Principes de sécurité, flux de données et responsabilités de chaque acteur dans le service Earnly. Ce qui est en place et ce qui reste à mettre en place, présenté clairement.">
+<link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/securite.html">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Sécurité et données — Earnly"><meta property="og:description" content="Principes de sécurité, flux de données et responsabilités de chaque acteur dans le service Earnly. Ce qui est en place et ce qui reste à mettre en place, présenté clairement.">
+<meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/securite.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="earnly.css">
+</head>
+<body data-page="securite">
+<!--@header-->
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
+<header class="nav">
+  <div class="w">
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <div class="nav-aud" role="group" aria-label="Choisir votre profil">
+        <a class="pu" href="banques.html" data-nav="banques">Banques</a>
+        <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
+      </div>
+      <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="securite.html" data-nav="securite" aria-current="page">Sécurité</a>
+      <a href="a-propos.html" data-nav="a-propos">À propos</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-o btn-s" href="utilisateurs.html#simulateur">Simuler une avance</a>
+      <a class="btn btn-p btn-s" href="contact.html?profil=banque">Contacter l’équipe</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div class="mnav-k">Vous êtes</div>
+  <a href="banques.html" data-nav="banques">Une banque <span aria-hidden="true">→</span></a>
+  <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
+  <div class="mnav-k">Découvrir</div>
+  <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="securite.html" data-nav="securite" aria-current="page">Sécurité et données</a>
+  <a href="a-propos.html" data-nav="a-propos">À propos</a>
+  <a href="contact.html" data-nav="contact">Contact</a>
+  <div class="actions">
+    <a class="btn btn-o" href="utilisateurs.html#simulateur">Simuler une avance</a>
+    <a class="btn btn-p" href="contact.html?profil=banque">Contacter l’équipe</a>
+  </div>
+</div>
+<!--/@header-->
+
+<main id="main">
+
+  <section class="page-hd"><div class="w"><span class="eyebrow"><i style="color:var(--pu)"></i>Sécurité et données</span><h1 class="d2" style="max-width:22ch">La confiance se construit sur des principes clairs et vérifiables.</h1><p class="lead">Earnly évolue dans un environnement financier. Voici comment le service est conçu, qui fait quoi, et ce qui reste à mettre en place avec chaque banque partenaire.</p></div></section>
+
+  <section class="sec"><div class="w">
+    <div class="hd rv"><span class="eyebrow">Principes</span><h2 class="d2">Les règles de conception.</h2></div>
+    <div class="grid g3 rv">
+      <div class="feat"><span class="n">01</span><h3>Aucun fonds détenu par Earnly</h3><p>Les avances sont financées, versées et prélevées par la banque. Earnly ne reçoit ni ne transfère d’argent pour le compte des clients.</p></div>
+      <div class="feat"><span class="n">02</span><h3>Minimisation des données</h3><p>Seules les données nécessaires au calcul sont traitées : salaire de référence, jours écoulés, avances en cours. Pas d’analyse des dépenses.</p></div>
+      <div class="feat"><span class="n">03</span><h3>Pas de revente de données</h3><p>Les données des clients ne sont ni vendues, ni utilisées pour du ciblage publicitaire.</p></div>
+      <div class="feat"><span class="n">04</span><h3>Consentement explicite</h3><p>Aucune avance n’est déclenchée sans validation du client, après affichage des frais en euros.</p></div>
+      <div class="feat"><span class="n">05</span><h3>Accès par rôle</h3><p>La console distingue administrateurs, analystes et accès en lecture, avec journal des actions.</p></div>
+      <div class="feat"><span class="n">06</span><h3>Calcul unique et traçable</h3><p>Une seule source de règles, testée automatiquement, pour des montants identiques partout.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec bg-night" aria-labelledby="fx-t"><div class="w">
+    <div class="hd rv"><span class="eyebrow pu">Flux</span><h2 id="fx-t" class="d2" style="color:#fff">Le chemin des données et de l’argent.</h2><p class="lead">L’argent circule uniquement entre la banque et son client. Earnly reçoit les informations nécessaires au calcul et au suivi.</p></div>
+    <ol class="steps rv">
+      <li><h3>Données de calcul</h3><p>La banque transmet le salaire de référence et la date de paie selon les règles définies ensemble.</p></li>
+      <li><h3>Calcul et affichage</h3><p>Earnly calcule le disponible et les frais, affichés au client dans l’application de la banque.</p></li>
+      <li><h3>Décision et versement</h3><p>Sur validation du client, la banque décide et crédite le compte. Earnly enregistre l’opération.</p></li>
+      <li><h3>Remboursement</h3><p>La banque prélève l’avance et les frais à réception du salaire ; Earnly rapproche et répartit la commission.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec"><div class="w">
+    <div class="hd rv"><span class="eyebrow">Avancement</span><h2 class="d2">En place, et à mettre en place.</h2><p class="lead">Nous ne revendiquons aucune certification ni conformité qui n’aurait pas été obtenue. Ces points sont traités avec chaque banque lors de l’intégration.</p></div>
+    <div class="grid g2 rv">
+      <div class="panel panel-p"><span class="pill gr">En place sur ce site</span><div style="margin-top:18px"><ul class="list-check "><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Site statique servi en HTTPS, sans base de données</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Aucun cookie publicitaire ni outil de mesure d’audience</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Simulateurs et démonstrations calculés dans le navigateur, sans transmission</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Formulaire de contact limité aux informations nécessaires</span></li></ul></div></div>
+      <div class="panel panel-p"><span class="pill am">À mettre en place avec les partenaires</span><div style="margin-top:18px"><ul class="list-check list-x"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Hébergement des données de production et localisation</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Chiffrement, gestion des clés et authentification forte de la console</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Tests d’intrusion et audits de sécurité indépendants</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Analyse d’impact relative à la protection des données (AIPD)</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Cadre contractuel : sous-traitance, responsabilités, plan de continuité</span></li></ul></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec bg-soft"><div class="w">
+    <div class="hd rv"><span class="eyebrow">Responsabilités</span><h2 class="d2">Qui est responsable de quoi.</h2></div>
+    <div class="tbl-wrap rv"><table class="tbl cmp"><thead><tr><th>Acteur</th><th>Responsabilités</th><th>N’intervient pas sur</th></tr></thead><tbody>
+      <tr><td>Banque partenaire</td><td>Financement, décision d’octroi, versement, prélèvement, relation client, conformité bancaire, conditions commerciales.</td><td>Développement du moteur de calcul et de la console.</td></tr>
+      <tr><td>Earnly</td><td>Calcul, interface client, enregistrement et suivi des opérations, console de pilotage, sécurité de ses propres systèmes.</td><td>Détention ou transfert de fonds, octroi de crédit.</td></tr>
+      <tr><td>Utilisateur</td><td>Choix du montant, validation de chaque avance, exactitude des informations qu’il communique à sa banque.</td><td>—</td></tr>
+    </tbody></table></div>
+    <p class="small muted rv" style="margin-top:16px">Pour toute question : <a href="contact.html">contactez l’équipe</a>. Signalement d’une vulnérabilité : précisez « Sécurité » dans le sujet.</p>
+  </div></section>
+
+</main>
+
+<!--@footer-->
+<footer class="foot">
+  <div class="w">
+    <div class="foot-top">
+      <div class="brand-wrap">
+        <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30" loading="lazy"></a>
+        <p>L’infrastructure qui permet aux banques de proposer à leurs clients un accès anticipé à leur rémunération déjà acquise.</p>
+      </div>
+      <div>
+        <h2>Solution</h2>
+        <ul>
+          <li><a href="banques.html">Pour les banques</a></li>
+          <li><a href="utilisateurs.html">Pour les utilisateurs</a></li>
+          <li><a href="utilisateurs.html#simulateur">Simulateur</a></li>
+          <li><a href="plateforme.html">Plateforme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Démonstrations</h2>
+        <ul>
+          <li><a href="tableau-de-bord.html">Console bancaire</a></li>
+          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="securite.html">Sécurité et données</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cookies.html">Cookies et stockage</a></li>
+          <li><a href="conditions.html">Conditions d’utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-disc">Earnly est un fournisseur de technologie. Earnly n’est pas une banque, n’octroie pas de crédit et ne détient aucun fonds : les avances sont financées et versées par la banque partenaire, selon ses propres conditions. Le service n’est disponible qu’auprès des banques qui le proposent. Les chiffres affichés dans les démonstrations sont fictifs.</p>
+    <div class="foot-bot"><span>© <span data-year>2026</span> Earnly</span><span>Projet en préparation de lancement</span></div>
+  </div>
+</footer>
+<!--/@footer-->
+<script src="core.js"></script>
+<script src="site.js"></script>
+<script src="chatbot.js" defer></script>
+</body>
+</html>

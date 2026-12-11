@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Earnly</title>
+<meta name="description" content="Contactez l’équipe Earnly : banques et établissements financiers, utilisateurs, presse ou question générale.">
+<link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/contact.html">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Contact — Earnly"><meta property="og:description" content="Contactez l’équipe Earnly : banques et établissements financiers, utilisateurs, presse ou question générale.">
+<meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/contact.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="earnly.css">
+</head>
+<body data-page="contact">
+<!--@header-->
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
+<header class="nav">
+  <div class="w">
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <div class="nav-aud" role="group" aria-label="Choisir votre profil">
+        <a class="pu" href="banques.html" data-nav="banques">Banques</a>
+        <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
+      </div>
+      <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="securite.html" data-nav="securite">Sécurité</a>
+      <a href="a-propos.html" data-nav="a-propos">À propos</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-o btn-s" href="utilisateurs.html#simulateur">Simuler une avance</a>
+      <a class="btn btn-p btn-s" href="contact.html?profil=banque">Contacter l’équipe</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div class="mnav-k">Vous êtes</div>
+  <a href="banques.html" data-nav="banques">Une banque <span aria-hidden="true">→</span></a>
+  <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
+  <div class="mnav-k">Découvrir</div>
+  <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="securite.html" data-nav="securite">Sécurité et données</a>
+  <a href="a-propos.html" data-nav="a-propos">À propos</a>
+  <a href="contact.html" data-nav="contact" aria-current="page">Contact</a>
+  <div class="actions">
+    <a class="btn btn-o" href="utilisateurs.html#simulateur">Simuler une avance</a>
+    <a class="btn btn-p" href="contact.html?profil=banque">Contacter l’équipe</a>
+  </div>
+</div>
+<!--/@header-->
+
+<main id="main">
+
+  <section class="page-hd"><div class="w"><span class="eyebrow">Contact</span><h1 class="d2">Écrivez-nous.</h1><p class="lead">Établissement bancaire, utilisateur ou simple question : nous vous répondons par e-mail.</p></div></section>
+  <section class="sec-s"><div class="w"><div class="split">
+    <div class="rv">
+      <div class="panel panel-p"><span class="pill pu">Banques</span><p class="small" style="margin-top:12px">Présentation de la solution, démonstration de la console, étude d’intégration. Vous pouvez aussi utiliser le <a href="banques.html#contact">formulaire de la page Banques</a>.</p></div>
+      <div class="panel panel-p" style="margin-top:12px"><span class="pill gr">Utilisateurs</span><p class="small" style="margin-top:12px">Le service n’est pas encore proposé par une banque. Nous ne pouvons ni ouvrir d’accès ni traiter de demande d’avance. Ne transmettez aucune donnée bancaire ou de paie.</p></div>
+      <p class="xs muted" style="margin-top:16px">Les informations envoyées servent uniquement à répondre à votre message. <a href="confidentialite.html">Politique de confidentialité</a>.</p>
+    </div>
+    <form class="panel panel-p rv" data-contact="Contact" novalidate>
+      <div class="form-grid">
+        <label class="field full"><span>Vous êtes *</span><select class="in sel" name="Profil" id="cProfil" required><option value="">Sélectionner</option><option value="Banque ou établissement financier">Une banque ou un établissement financier</option><option value="Utilisateur">Un utilisateur</option><option value="Presse">Presse</option><option value="Autre">Autre</option></select><span class="err"></span></label>
+        <label class="field"><span>Nom et prénom *</span><input class="in" name="Nom" autocomplete="name" required><span class="err"></span></label>
+        <label class="field"><span>E-mail *</span><input class="in" type="email" name="E-mail" autocomplete="email" required><span class="err"></span></label>
+        <label class="field full"><span>Établissement <span class="hint">(si applicable)</span></span><input class="in" name="Établissement" autocomplete="organization"></label>
+        <label class="field full"><span>Sujet *</span><input class="in" name="Sujet" required><span class="err"></span></label>
+        <label class="field full"><span>Message *</span><textarea class="in" name="Message" required></textarea><span class="err"></span></label>
+        <label class="check full"><input type="checkbox" name="Consentement" required><span>J’accepte que ces informations soient utilisées pour répondre à ma demande. *<span class="err" style="display:block"></span></span></label>
+        <div class="hp" aria-hidden="true"><label>Ne pas remplir<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+      <div class="form-msg" role="status" aria-live="polite" style="margin-top:18px"></div>
+      <div class="actions" style="margin-top:20px"><button class="btn btn-p" type="submit">Envoyer</button><span class="xs muted">* champs obligatoires</span></div>
+    </form>
+  </div></div></section>
+
+</main>
+
+<!--@footer-->
+<footer class="foot">
+  <div class="w">
+    <div class="foot-top">
+      <div class="brand-wrap">
+        <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30" loading="lazy"></a>
+        <p>L’infrastructure qui permet aux banques de proposer à leurs clients un accès anticipé à leur rémunération déjà acquise.</p>
+      </div>
+      <div>
+        <h2>Solution</h2>
+        <ul>
+          <li><a href="banques.html">Pour les banques</a></li>
+          <li><a href="utilisateurs.html">Pour les utilisateurs</a></li>
+          <li><a href="utilisateurs.html#simulateur">Simulateur</a></li>
+          <li><a href="plateforme.html">Plateforme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Démonstrations</h2>
+        <ul>
+          <li><a href="tableau-de-bord.html">Console bancaire</a></li>
+          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="securite.html">Sécurité et données</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cookies.html">Cookies et stockage</a></li>
+          <li><a href="conditions.html">Conditions d’utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-disc">Earnly est un fournisseur de technologie. Earnly n’est pas une banque, n’octroie pas de crédit et ne détient aucun fonds : les avances sont financées et versées par la banque partenaire, selon ses propres conditions. Le service n’est disponible qu’auprès des banques qui le proposent. Les chiffres affichés dans les démonstrations sont fictifs.</p>
+    <div class="foot-bot"><span>© <span data-year>2026</span> Earnly</span><span>Projet en préparation de lancement</span></div>
+  </div>
+</footer>
+<!--/@footer-->
+<script src="core.js"></script>
+<script>(function(){var p=new URLSearchParams(location.search).get('profil'),s=document.getElementById('cProfil');if(p==='banque')s.value='Banque ou établissement financier';else if(p==='utilisateur')s.value='Utilisateur';})();</script>
+<script src="site.js"></script>
+<script src="chatbot.js" defer></script>
+</body>
+</html>

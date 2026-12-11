@@ -2,10 +2,10 @@
    Pages : réseau d'abord, cache en secours. Fichiers statiques : cache d'abord.
    Les envois de formulaires (POST, autres domaines) ne sont jamais interceptés.
    Après chaque modification du site, changez VERSION pour vider l'ancien cache. */
-const VERSION = 'earnly-v21';
+const VERSION = 'earnly-v22';
 const CORE = ['./', './index.html', './banques.html', './utilisateurs.html', './404.html',
   './earnly.css', './app.css', './core.js', './site.js',
-  './simulator.js', './chatbot.js', './logo.png', './favicon.png'];
+  './simulator.js', './chatbot.js', './fx.css', './fx.js', './logo.png', './favicon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -8,6 +8,9 @@
   'use strict';
   var E = root.Earnly; if (!E) throw new Error('core.js doit être chargé avant demo-data.js');
   var DAY = 864e5, HIST = 420, PAYDAY = 28;
+  /* Échelle : banque fictive de 4 000 000 de clients. Chaque opération de l'échantillon représente W opérations réelles
+     (l'échantillon garde la page légère ; tous les totaux, compteurs et graphiques sont multipliés par W). */
+  var BANK_CLIENTS = 4000000, W = 330;
   var now = new Date();
   var today = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY);
   var dd = function (n) { return new Date(n * DAY); };
@@ -22,20 +25,21 @@
 
   /* Clients fictifs (identifiants pseudonymisés, pas de noms) */
   var CLIENTS = [];
-  for (var c = 0; c < 900; c++) CLIENTS.push({ id: 'CL-' + String(10000 + Math.floor(rnd() * 89999)), salary: Math.round((1450 + Math.pow(rnd(), 1.4) * 2600) / 10) * 10, payday: PAYDAYS[Math.floor(rnd() * PAYDAYS.length)] });
+  for (var c = 0; c < 1460; c++) CLIENTS.push({ id: 'CL-' + String(10000 + Math.floor(rnd() * 89999)), salary: Math.round((1450 + Math.pow(rnd(), 1.4) * 2600) / 10) * 10, payday: PAYDAYS[Math.floor(rnd() * PAYDAYS.length)] });
 
-  var ops = [], seq = 4000;
+  var NWD = 50, NWE = 17;
+  var ops = [], seq = 400000;
   for (var k = HIST; k >= 0; k--) {
     var d = today - k, wd = dd(d).getUTCDay();
-    var growth = 0.55 + 0.45 * (HIST - k) / HIST;
-    var n = Math.round((wd === 0 || wd === 6 ? 5 : 15) * growth * (0.75 + rnd() * 0.5));
+    var growth = 0.8 + 0.2 * (HIST - k) / HIST;
+    var n = Math.round((wd === 0 || wd === 6 ? NWE : NWD) * growth * (0.75 + rnd() * 0.5));
     for (var i = 0; i < n; i++) {
       var cl = CLIENTS[Math.floor(rnd() * CLIENTS.length)];
       var elapsed = Math.min(30, d - prevPay(d, cl.payday));
       if (elapsed < 8 && rnd() < 0.45) continue; // demandes plus rares en début de cycle
       var q = E.quote({ salary: cl.salary, days: elapsed, amount: 0 });
       if (q.available < 20) continue;
-      var amount = Math.max(20, Math.min(Math.floor(q.available / 10) * 10, Math.round((20 + Math.pow(rnd(), 1.7) * 380) / 10) * 10));
+      var amount = Math.max(20, Math.min(Math.floor(q.available / 10) * 10, Math.round((20 + Math.pow(rnd(), 1.45) * 430) / 10) * 10));
       var f = E.fees(amount), due = nextPay(d, cl.payday);
       var o = {
         id: 'AV-' + (seq++), client: cl.id, day: d, salary: cl.salary, days: elapsed,
@@ -81,7 +85,8 @@
         else if (s === 'unpaid') { a.unpaid += o.toRepay; a.unpaidCount++; }
       }
     }
-    a.activeClients = Object.keys(a.clients).length; delete a.clients;
+    a.activeClients = Object.keys(a.clients).length * W; delete a.clients;
+    ['advanced', 'count', 'fees', 'feesBank', 'feesEarnly', 'repaid', 'repaidCount', 'collectedBank', 'collectedEarnly', 'outstanding', 'outstandingCount', 'late', 'lateCount', 'unpaid', 'unpaidCount', 'dueCount', 'repaidOnTime'].forEach(function (k) { a[k] *= W; });
     a.avg = a.count ? a.advanced / a.count : 0;
     ['advanced', 'fees', 'feesBank', 'feesEarnly', 'repaid', 'collectedBank', 'collectedEarnly', 'outstanding', 'late', 'unpaid', 'avg'].forEach(function (k) { a[k] = E.round2(a[k]); });
     return a;
@@ -105,6 +110,7 @@
       if (o.day >= f && o.day <= t) { var j = g.ix(o.day); s.advanced[j] += o.amount; s.count[j]++; s.feesBank[j] += o.feeBank; s.feesEarnly[j] += o.feeEarnly; }
       if (o.repaidDay != null && o.repaidDay >= f && o.repaidDay <= t) s.repaid[g.ix(o.repaidDay)] += o.toRepay;
     });
+    ['advanced', 'count', 'repaid', 'feesBank', 'feesEarnly'].forEach(function (k) { s[k] = s[k].map(function (v) { return v * W; }); });
     return s;
   }
 
@@ -140,6 +146,6 @@
   function iso(n) { return dd(n).toISOString().slice(0, 10); }
   function fromIso(s) { return Math.floor(Date.parse(s + 'T00:00:00Z') / DAY); }
 
-  root.EarnlyDemo = { ops: ops, today: today, first: today - HIST, PAYDAY: PAYDAY, STATUS: STATUS, statusAt: statusAt, statusPill: statusPill,
+  root.EarnlyDemo = { W: W, BANK_CLIENTS: BANK_CLIENTS, ops: ops, today: today, first: today - HIST, PAYDAY: PAYDAY, STATUS: STATUS, statusAt: statusAt, statusPill: statusPill,
     aggregate: aggregate, series: series, barSVG: barSVG, fdate: fdate, iso: iso, fromIso: fromIso, prevPay: prevPay, nextPay: nextPay };
 })(typeof window !== 'undefined' ? window : globalThis);

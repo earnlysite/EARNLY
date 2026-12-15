@@ -289,7 +289,7 @@ html.embed .device{width:390px;max-width:none;border-radius:48px;padding:12px;ba
 html.embed .device-s,html.embed .device-s.ea{border-radius:37px;height:800px}
 html.embed .device-status{display:flex}
 html.embed .client-stage{padding:0 12px}
-html.embed body{overflow:hidden}
+html.embed body.app-client{overflow:hidden}
 /* Onglet API */
 .api{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px}
 .api-list{display:grid;gap:6px;align-content:start}
@@ -321,3 +321,9 @@ html.embed .side-foot a,html.embed .m-top{display:none}
 .ea-days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start}
 .ea-days button{min-width:0;width:100%;height:auto;padding:0;align-self:start;line-height:1}
 .ea-days button:hover{transform:none;filter:brightness(1.05)}
+/* Jour touché : vert, et les jours précédents aussi (salaire acquis jusqu'à ce jour) */
+.ea-days .today{background:#e2e8f0;color:#0f172a;box-shadow:inset 0 0 0 2px #0f172a}
+.ea-days .past.today{background:linear-gradient(135deg,#6ee7b7,#22c68a);color:#053b28;box-shadow:inset 0 0 0 2px #0f172a}
+.ea-days .pick{background:linear-gradient(135deg,#22c68a,#0f9d6a)!important;color:#fff!important;box-shadow:0 0 0 3px rgba(34,198,138,.45),0 6px 14px -6px rgba(15,157,106,.8)!important;animation:eaPick .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes eaPick{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ea-days .past{transition:background .25s}

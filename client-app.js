@@ -96,11 +96,11 @@
       '<path d="' + area + '" fill="url(#eaA)"/><path class="' + (drawn ? '' : 'ea-draw') + '" d="' + done + '" fill="none" stroke="#22c68a" stroke-width="2.5" stroke-linecap="round"/>' +
       '<path d="' + cap + '" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4"/>' +
       '<circle cx="' + px(pd) + '" cy="' + py(pq.earned) + '" r="5" fill="#0f172a" stroke="#22c68a" stroke-width="2.5"/>' +
-      '<text x="' + Math.min(W - 80, px(pd) + 8) + '" y="' + (py(pq.earned) - 8) + '" font-size="10" fill="#0f172a" font-weight="600">Jour ' + pd + ' · ' + F.eur(pq.earned, 0) + '</text></svg>';
+      '<text x="' + Math.min(W - 96, px(pd) + 8) + '" y="' + (py(pq.earned) - 8) + '" font-size="10" fill="#0f172a" font-weight="600">Jour ' + pd + ' · ' + F.eur(pq.earned, 0) + '</text></svg>';
     drawn = true;
     $('cChart').setAttribute('aria-label', 'Salaire acquis : ' + F.eur(pq.earned) + ' au jour ' + pd);
     var g = '';
-    for (d = 1; d <= 30; d++) g += '<button type="button" role="gridcell" class="' + (d < r.days ? 'past' : d === r.days ? 'today' : '') + (peek === d ? ' sel' : '') + '" data-day="' + d + '" aria-label="Jour ' + d + '">' + d + '</button>';
+    for (d = 1; d <= 30; d++) g += '<button type="button" role="gridcell" class="' + (d < pd ? 'past' : d === pd ? 'pick' : '') + (d === r.days ? ' today' : '') + '" data-day="' + d + '" aria-pressed="' + (d === pd) + '" aria-label="Jour ' + d + (d === r.days ? ' (aujourd’hui)' : '') + '">' + d + '</button>';
     $('cGrid').innerHTML = g;
     $('cPeek').innerHTML = '<div class="arow"><span>Au jour ' + pd + (pd === r.days ? ' (aujourd’hui)' : '') + '</span><b>' + F.eur(pq.earned) + ' acquis</b></div><div class="arow"><span>Accessible ce jour-là</span><b class="gr">' + F.eur(pq.available) + '</b></div>';
   }

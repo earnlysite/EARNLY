@@ -92,7 +92,7 @@
       kpi('En attente de remboursement', F.eur(a.outstanding, 0), F.int(a.outstandingCount) + ' avances avant échéance', '', 'Avances non encore arrivées à échéance à la date de fin (avance + frais).') +
       kpi('Revenus banque (5 %)', F.eur(a.feesBank, 0), delta(a.feesBank, p && p.feesBank) + vs(p), 'pu', 'Part banque des frais générés par les avances de la période.') +
       kpi('Revenus Earnly (0,5 %)', F.eur(a.feesEarnly, 0), 'Part technologique', '', 'Part Earnly des frais générés par les avances de la période.') +
-      kpi('Clients actifs', F.int(a.activeClients), 'Ayant demandé au moins une avance', '', 'Nombre de clients distincts ayant obtenu une avance sur la période.') +
+      kpi('Clients actifs', F.int(a.activeClients), F.pct(a.activeClients / D.BANK_CLIENTS, 1) + ' des ' + F.int(D.BANK_CLIENTS) + ' clients', '', 'Clients distincts ayant obtenu au moins une avance sur la période, sur une base fictive de ' + F.int(D.BANK_CLIENTS) + ' clients.') +
       kpi('Montant moyen', F.eur(a.avg), 'Par avance', '', 'Volume avancé divisé par le nombre d’avances.');
     var s = D.series(st.f, st.t);
     $('ovChartSub').textContent = periodLabel() + ' · par ' + s.kind;
@@ -128,13 +128,13 @@
   function renderAdvances() {
     var L = advList(), a = st.adv, pages = Math.max(1, Math.ceil(L.length / PER));
     a.page = Math.min(a.page, pages);
-    var sum = L.reduce(function (s, o) { s.a += o.amount; s.f += o.fee; s.b += o.feeBank; s.e += o.feeEarnly; return s; }, { a: 0, f: 0, b: 0, e: 0 });
-    $('advKpis').innerHTML = kpi('Avances (filtre)', F.int(L.length), periodLabel()) + kpi('Montant total', F.eur(sum.a, 0), 'Moyenne ' + F.eur(L.length ? sum.a / L.length : 0)) + kpi('Frais générés', F.eur(sum.f, 0), '5,5 % du montant') + kpi('dont part banque', F.eur(sum.b, 0), 'Part Earnly : ' + F.eur(sum.e, 0), 'pu');
+    var sum = L.reduce(function (s, o) { s.a += o.amount * D.W; s.f += o.fee * D.W; s.b += o.feeBank * D.W; s.e += o.feeEarnly * D.W; return s; }, { a: 0, f: 0, b: 0, e: 0 }), NL = L.length * D.W;
+    $('advKpis').innerHTML = kpi('Avances (filtre)', F.int(NL), periodLabel()) + kpi('Montant total', F.eur(sum.a, 0), 'Moyenne ' + F.eur(NL ? sum.a / NL : 0)) + kpi('Frais générés', F.eur(sum.f, 0), '5,5 % du montant') + kpi('dont part banque', F.eur(sum.b, 0), 'Part Earnly : ' + F.eur(sum.e, 0), 'pu');
     var rows = L.slice((a.page - 1) * PER, a.page * PER);
     $('advBody').innerHTML = rows.length ? rows.map(function (o) {
       return '<tr class="click" data-op="' + o.id + '" tabindex="0"><td class="mono">' + o.id + '</td><td>' + D.fdate(o.day) + '</td><td class="mono">' + o.client + '</td><td class="r"><b>' + F.eur(o.amount) + '</b></td><td class="r">' + F.eur(o.fee) + '</td><td class="r">' + F.eur(o.feeBank) + '</td><td class="r">' + F.eur(o.feeEarnly) + '</td><td>' + D.fdate(o.due) + '</td><td>' + D.statusPill(o, st.t) + '</td><td>' + recon(o) + '</td></tr>';
     }).join('') : '<tr><td colspan="10" class="empty">Aucune avance ne correspond à ces critères.</td></tr>';
-    $('advInfo').textContent = L.length ? ((a.page - 1) * PER + 1) + '–' + Math.min(a.page * PER, L.length) + ' sur ' + F.int(L.length) : '0 résultat';
+    $('advInfo').textContent = L.length ? ((a.page - 1) * PER + 1) + '–' + Math.min(a.page * PER, L.length) + ' sur ' + F.int(L.length) : '0 résultat'; if (L.length) $('advInfo').textContent += ' · échantillon : 1 opération affichée pour %s'.replace('%s', D.W);
     $('advPage').textContent = 'Page ' + a.page + ' / ' + pages;
     $('advPrev').disabled = a.page <= 1; $('advNext').disabled = a.page >= pages;
     document.querySelectorAll('#advTable th').forEach(function (th) { var b = th.querySelector('button'); if (!b) return; th.setAttribute('aria-sort', b.getAttribute('data-sort') === a.sort ? (a.dir > 0 ? 'ascending' : 'descending') : 'none'); });
@@ -239,7 +239,7 @@
       kpi('Remboursées à l’échéance', a.dueCount ? F.pct(a.repaidOnTime / a.dueCount, 1) : '—', F.int(a.dueCount) + ' échéances sur la période', '', 'Part des avances arrivées à échéance sur la période remboursées le jour même.');
     var s = D.series(st.f, st.t);
     $('repChart').innerHTML = D.barSVG(s.labels, [{ v: s.repaid, c: '#22c68a', n: 'Remboursé' }], { label: 'Montants remboursés par ' + s.kind });
-    var up = {}; D.ops.forEach(function (o) { if (o.day <= st.t && o.due > st.t) { up[o.due] = up[o.due] || { n: 0, a: 0 }; up[o.due].n++; up[o.due].a += o.toRepay; } });
+    var up = {}; D.ops.forEach(function (o) { if (o.day <= st.t && o.due > st.t) { up[o.due] = up[o.due] || { n: 0, a: 0 }; up[o.due].n += D.W; up[o.due].a += o.toRepay * D.W; } });
     var keys = Object.keys(up).map(Number).sort(function (a, b) { return a - b; });
     $('repUpcoming').innerHTML = keys.length ? keys.map(function (k) { return '<tr><td>' + D.fdate(k, true) + '</td><td class="r">' + F.int(up[k].n) + '</td><td class="r"><b>' + F.eur(up[k].a) + '</b></td></tr>'; }).join('') : '<tr><td colspan="3" class="empty">Aucune échéance à venir.</td></tr>';
     var L = repList(), r = st.rep, pages = Math.max(1, Math.ceil(L.length / PER)); r.page = Math.min(r.page, pages);
@@ -247,7 +247,7 @@
       var rep = o.repaidDay != null && o.repaidDay <= st.t;
       return '<tr class="click" data-op="' + o.id + '" tabindex="0"><td class="mono">' + o.id + '</td><td class="mono">' + o.client + '</td><td>' + D.fdate(o.due) + '</td><td class="r">' + F.eur(o.toRepay) + '</td><td>' + (rep ? D.fdate(o.repaidDay) : '—') + '</td><td class="r">' + (rep ? F.eur(o.toRepay) : F.eur(0)) + '</td><td>' + D.statusPill(o, st.t) + '</td></tr>';
     }).join('') : '<tr><td colspan="7" class="empty">Aucune opération pour ce filtre.</td></tr>';
-    $('repInfo').textContent = L.length ? ((r.page - 1) * PER + 1) + '–' + Math.min(r.page * PER, L.length) + ' sur ' + F.int(L.length) : '0 résultat';
+    $('repInfo').textContent = L.length ? ((r.page - 1) * PER + 1) + '–' + Math.min(r.page * PER, L.length) + ' sur ' + F.int(L.length) : '0 résultat'; if (L.length) $('repInfo').textContent += ' · échantillon : 1 opération affichée pour %s'.replace('%s', D.W);
     $('repPage').textContent = 'Page ' + r.page + ' / ' + pages;
     $('repPrev').disabled = r.page <= 1; $('repNext').disabled = r.page >= pages;
   }
@@ -268,7 +268,7 @@
     $('finSplit').innerHTML = splitBlock(a);
     var B = [[0, 50, '20 – 50 €'], [50, 100, '51 – 100 €'], [100, 200, '101 – 200 €'], [200, 300, '201 – 300 €'], [300, 1e9, 'Plus de 300 €']], cnt = B.map(function () { return 0; }), tot = 0;
     var cyc = [0, 0, 0, 0, 0, 0];
-    D.ops.forEach(function (o) { if (o.day < st.f || o.day > st.t) return; tot++; for (var i = 0; i < B.length; i++) if (o.amount > B[i][0] && o.amount <= B[i][1]) { cnt[i]++; break; } cyc[Math.min(5, Math.floor((o.days - 1) / 5))]++; });
+    D.ops.forEach(function (o) { if (o.day < st.f || o.day > st.t) return; tot += D.W; for (var i = 0; i < B.length; i++) if (o.amount > B[i][0] && o.amount <= B[i][1]) { cnt[i] += D.W; break; } cyc[Math.min(5, Math.floor((o.days - 1) / 5))] += D.W; });
     $('finDist').innerHTML = B.map(function (b, i) { return '<div class="r"><div><span>' + b[2] + '</span><b>' + F.int(cnt[i]) + ' · ' + F.pct(tot ? cnt[i] / tot : 0, 0) + '</b></div><div class="bar"><i class="b-pu" style="width:' + (tot ? cnt[i] / tot * 100 : 0) + '%"></i></div></div>'; }).join('');
     $('finCycle').innerHTML = D.barSVG(['J1–5', 'J6–10', 'J11–15', 'J16–20', 'J21–25', 'J26–30'], [{ v: cyc, c: '#22c68a', n: 'Avances' }], { label: 'Avances selon le jour du cycle', fmt: F.int, ticks: 6 });
     $('finTblSub').textContent = periodLabel() + ' · regroupement par ' + s.kind;
@@ -339,9 +339,7 @@
   /* ---------- Hypothèses de la banque (Simulation) ---------- */
   if (S.costRate == null) S.costRate = 3.5;   // coût de refinancement annuel, hypothèse modifiable
   if (S.lossRate == null) S.lossRate = 1;     // taux de perte de stress, hypothèse modifiable
-  if (S.clients == null) S.clients = 350000;  // base de clients annuelle de la simulation
-  if (S.adopt == null) S.adopt = 10;          // % des clients utilisant le service dans l'année (hypothèse)
-  if (S.freq == null) S.freq = 6;             // avances par utilisateur et par an (hypothèse)
+  if (S.simV !== 2) { S.simV = 2; S.clients = D.BANK_CLIENTS; S.adopt = 12; S.freq = 8; S.avg = null; } // base de clients et hypothèses d'usage (fictives)
   function avgDays(f, t) { var n = 0, d = 0; D.ops.forEach(function (o) { if (o.day >= f && o.day <= t) { n++; d += o.due - o.day; } }); return n ? d / n : 15; }
   function observedLoss() { var a = 0, u = 0; D.ops.forEach(function (o) { if (o.due <= D.today - 31) { a += o.amount; if (o.status === 'unpaid') u += o.amount; } }); return a ? u / a : 0; }
 
@@ -349,7 +347,7 @@
   function renderProfit() {
     var a = D.aggregate(st.f, st.t), dur = avgDays(st.f, st.t);
     var cost = E.round2(a.advanced * S.costRate / 100 * dur / 365);
-    var loss = 0; D.ops.forEach(function (o) { if (o.day >= st.f && o.day <= st.t && D.statusAt(o, D.today) === 'unpaid') loss += o.amount; });
+    var loss = 0; D.ops.forEach(function (o) { if (o.day >= st.f && o.day <= st.t && D.statusAt(o, D.today) === 'unpaid') loss += o.amount * D.W; });
     loss = E.round2(loss);
     var net = E.round2(a.feesBank - cost - loss);
     $('pfKpis').innerHTML = kpi('Revenus banque (5 %)', F.eur(a.feesBank, 0), F.int(a.count) + ' avances', 'pu') + kpi('Coût de financement', (cost ? '−' : '') + F.eur(cost, 0), S.costRate.toLocaleString('fr-FR') + ' % / an · ' + Math.round(dur) + ' j en moyenne') + kpi('Pertes constatées', (loss ? '−' : '') + F.eur(loss, 0), 'Impayés de plus de 30 jours') + kpi('Résultat net banque', F.eur(net, 0), a.advanced ? F.pct(net / a.advanced, 2) + ' du volume' : '—');
@@ -424,7 +422,7 @@
         row('Marge nette banque sur l’année', Y.net, 'tot') +
       '</div>' +
       '<div style="margin-top:16px">' + unitBlock(u) + '</div>' +
-      '<p class="xs muted" style="margin-top:10px">Estimation à partir de vos hypothèses, ni prévision ni engagement. La base de 350 000 clients est un point de départ modifiable.</p>';
+      '<p class="xs muted" style="margin-top:10px">Estimation à partir de vos hypothèses, ni prévision ni engagement. La base de ' + nf(D.BANK_CLIENTS) + ' clients est un point de départ fictif et modifiable.</p>';
     var L = [], V = [];
     for (var lp = 0; lp <= 6; lp++) { L.push(lp + ' %'); V.push(Math.max(0, yr(lp))); }
     $('smChart').innerHTML = D.barSVG(L, [{ v: V, c: '#7c3aed', n: 'Marge nette annuelle' }], { label: 'Marge nette annuelle selon le taux de perte', fmt: function (v) { return F.eur(v, 0); }, ticks: 7 }) + '<p class="xs muted" style="margin-top:6px">Pour ' + nf(S.clients) + ' clients. Au-delà de ' + (u.bank - u.cost).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' % de pertes, la marge devient nulle.</p>';

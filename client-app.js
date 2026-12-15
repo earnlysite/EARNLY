@@ -76,34 +76,36 @@
   /* ---------- Calendrier ---------- */
   function renderCalendar() {
     var r = q(0), daily = S.salary / 30;
-    $('cPct').textContent = Math.round(r.days / 30 * 100) + ' %';
-    tween($('cEarned'), r.earned, function (v) { return F.eur(v, 0); });
-    $('cOf').textContent = 'acquis sur ' + F.eur(S.salary, 0);
-    $('cProg').style.width = (r.days / 30 * 100) + '%';
-    $('cDay').textContent = 'Jour ' + r.days;
+    var pd = peek || r.days, pq = q(0, pd), isToday = pd === r.days;
+    $('cPct').textContent = Math.round(pd / 30 * 100) + ' %';
+    tween($('cEarned'), pq.earned, function (v) { return F.eur(v, 0); });
+    $('cOf').innerHTML = 'acquis sur ' + F.eur(S.salary, 0) + ' · <b style="color:#6ee7b7">' + F.eur(pq.available, 0) + ' accessibles</b>';
+    $('cProg').style.width = (pd / 30 * 100) + '%';
+    $('cDay').textContent = 'Jour ' + pd;
+    $('cHint').innerHTML = isToday ? 'touchez un jour' : '<button type="button" id="cToday" style="all:unset;cursor:pointer;color:#0f9d6a;font-weight:700">← aujourd’hui</button>';
     $('cRate').textContent = '+' + F.eur(daily) + ' / jour';
     // courbe cumulée + plafond
     var W = 300, H = 130, px = function (d) { return 8 + d / 30 * (W - 16); }, py = function (v) { return H - 14 - v / S.salary * (H - 28); };
     var line = '', cap = '';
     for (var d = 0; d <= 30; d++) { line += (d ? 'L' : 'M') + px(d).toFixed(1) + ' ' + py(daily * d).toFixed(1); cap += (d ? 'L' : 'M') + px(d).toFixed(1) + ' ' + py(daily * d * 0.4).toFixed(1); }
-    var done = 'M' + px(0) + ' ' + py(0); for (d = 1; d <= r.days; d++) done += 'L' + px(d).toFixed(1) + ' ' + py(daily * d).toFixed(1);
-    var area = done + 'L' + px(r.days).toFixed(1) + ' ' + py(0) + 'Z';
+    var done = 'M' + px(0) + ' ' + py(0); for (d = 1; d <= pd; d++) done += 'L' + px(d).toFixed(1) + ' ' + py(daily * d).toFixed(1);
+    var area = done + 'L' + px(pd).toFixed(1) + ' ' + py(0) + 'Z';
     $('cChart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" aria-hidden="true"><defs><linearGradient id="eaA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c68a" stop-opacity=".35"/><stop offset="1" stop-color="#22c68a" stop-opacity="0"/></linearGradient></defs>' +
       '<line x1="8" x2="' + (W - 8) + '" y1="' + (H - 14) + '" y2="' + (H - 14) + '" stroke="#e6e9ef"/>' +
       '<path d="' + line + '" fill="none" stroke="#cbd5e1" stroke-dasharray="3 4"/>' +
       '<path d="' + area + '" fill="url(#eaA)"/><path class="' + (drawn ? '' : 'ea-draw') + '" d="' + done + '" fill="none" stroke="#22c68a" stroke-width="2.5" stroke-linecap="round"/>' +
       '<path d="' + cap + '" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4"/>' +
-      '<circle cx="' + px(r.days) + '" cy="' + py(r.earned) + '" r="5" fill="#0f172a" stroke="#22c68a" stroke-width="2.5"/>' +
-      '<text x="' + Math.min(W - 80, px(r.days) + 8) + '" y="' + (py(r.earned) - 8) + '" font-size="10" fill="#0f172a" font-weight="600">Jour ' + r.days + ' · ' + F.eur(r.earned, 0) + '</text></svg>';
+      '<circle cx="' + px(pd) + '" cy="' + py(pq.earned) + '" r="5" fill="#0f172a" stroke="#22c68a" stroke-width="2.5"/>' +
+      '<text x="' + Math.min(W - 80, px(pd) + 8) + '" y="' + (py(pq.earned) - 8) + '" font-size="10" fill="#0f172a" font-weight="600">Jour ' + pd + ' · ' + F.eur(pq.earned, 0) + '</text></svg>';
     drawn = true;
-    $('cChart').setAttribute('aria-label', 'Salaire acquis : ' + F.eur(r.earned) + ' au jour ' + r.days);
+    $('cChart').setAttribute('aria-label', 'Salaire acquis : ' + F.eur(pq.earned) + ' au jour ' + pd);
     var g = '';
     for (d = 1; d <= 30; d++) g += '<button type="button" role="gridcell" class="' + (d < r.days ? 'past' : d === r.days ? 'today' : '') + (peek === d ? ' sel' : '') + '" data-day="' + d + '" aria-label="Jour ' + d + '">' + d + '</button>';
     $('cGrid').innerHTML = g;
-    var pd = peek || r.days, pq = q(0, pd);
     $('cPeek').innerHTML = '<div class="arow"><span>Au jour ' + pd + (pd === r.days ? ' (aujourd’hui)' : '') + '</span><b>' + F.eur(pq.earned) + ' acquis</b></div><div class="arow"><span>Accessible ce jour-là</span><b class="gr">' + F.eur(pq.available) + '</b></div>';
   }
-  $('cGrid').addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (!b) return; peek = +b.getAttribute('data-day'); renderCalendar(); });
+  $('cGrid').addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (!b) return; var n = +b.getAttribute('data-day'); peek = n === q(0).days ? null : n; renderCalendar(); });
+  $('cHint').addEventListener('click', function (e) { if (e.target.id === 'cToday') { peek = null; renderCalendar(); } });
 
   /* ---------- Versement ---------- */
   var rAmt = $('rAmt'), rOk = $('rOk'), rGo = $('rGo');

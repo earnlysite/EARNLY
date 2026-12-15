@@ -339,7 +339,9 @@
   /* ---------- Hypothèses de la banque (Simulation) ---------- */
   if (S.costRate == null) S.costRate = 3.5;   // coût de refinancement annuel, hypothèse modifiable
   if (S.lossRate == null) S.lossRate = 1;     // taux de perte de stress, hypothèse modifiable
-  if (S.vol == null) S.vol = 250000;          // volume mensuel simulé
+  if (S.clients == null) S.clients = 350000;  // base de clients annuelle de la simulation
+  if (S.adopt == null) S.adopt = 10;          // % des clients utilisant le service dans l'année (hypothèse)
+  if (S.freq == null) S.freq = 6;             // avances par utilisateur et par an (hypothèse)
   function avgDays(f, t) { var n = 0, d = 0; D.ops.forEach(function (o) { if (o.day >= f && o.day <= t) { n++; d += o.due - o.day; } }); return n ? d / n : 15; }
   function observedLoss() { var a = 0, u = 0; D.ops.forEach(function (o) { if (o.due <= D.today - 31) { a += o.amount; if (o.status === 'unpaid') u += o.amount; } }); return a ? u / a : 0; }
 
@@ -383,23 +385,51 @@
   }
   function avgUse(f) { var s = 0, n = 0; D.ops.forEach(function (o) { if (o.day >= f) { s += o.amount / o.ceiling; n++; } }); return n ? s / n : 0; }
 
-  /* ---------- Simulation ---------- */
-  var smCost = $('smCost'), smLoss = $('smLoss'), smVol = $('smVol');
-  smCost.value = S.costRate; smLoss.value = S.lossRate; smVol.value = S.vol;
+  /* ---------- Simulation (base annuelle de clients) ---------- */
+  var smCost = $('smCost'), smLoss = $('smLoss'), smClients = $('smClients'), smAdopt = $('smAdopt'), smFreq = $('smFreq'), smAvg = $('smAvg');
+  var obsAvg = (function () { var a = D.aggregate(D.today - 364, D.today); return a.avg || 150; })();
+  if (S.avg == null) S.avg = Math.max(50, Math.min(600, Math.round(obsAvg / 10) * 10));
+  var SM = [smCost, smLoss, smClients, smAdopt, smFreq, smAvg];
+  smCost.value = S.costRate; smLoss.value = S.lossRate; smClients.value = S.clients; smAdopt.value = S.adopt; smFreq.value = S.freq; smAvg.value = S.avg;
   function paintR(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
   function renderSimTab() {
-    [smCost, smLoss, smVol].forEach(paintR);
-    $('smCostV').textContent = (+S.costRate).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
-    $('smLossV').textContent = (+S.lossRate).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
-    $('smVolV').textContent = F.eur(S.vol, 0) + ' / mois';
+    SM.forEach(paintR);
+    var nf = function (v, d) { return (+v).toLocaleString('fr-FR', { maximumFractionDigits: d || 0 }); };
+    $('smCostV').textContent = nf(S.costRate, 1) + ' %';
+    $('smLossV').textContent = nf(S.lossRate, 1) + ' %';
+    $('smClientsV').textContent = nf(S.clients) + ' clients';
+    $('smAdoptV').textContent = nf(S.adopt) + ' %';
+    $('smFreqV').textContent = nf(S.freq) + ' / an';
+    $('smAvgV').textContent = F.eur(S.avg, 0);
     $('smObs').textContent = F.pct(observedLoss(), 2);
-    var dur = avgDays(D.today - 89, D.today), u = unit(S.costRate, S.lossRate, dur), k = S.vol / 100;
-    $('smOut').innerHTML = unitBlock(u) + '<div class="rows" style="margin-top:18px"><div><span>Revenus banque / mois</span><b style="color:var(--p1)">' + F.eur(u.bank * k, 0) + '</b></div><div><span>Coût de financement / mois</span><b>−' + F.eur(u.cost * k, 0) + '</b></div><div><span>Pertes / mois</span><b>−' + F.eur(u.loss * k, 0) + '</b></div><div class="tot"><span>Marge nette / an</span><b style="color:' + (u.net >= 0 ? 'var(--p1)' : 'var(--red)') + '">' + F.eur(u.net * k * 12, 0) + '</b></div><div><span>Part Earnly / an</span><b>' + F.eur(u.earnly * k * 12, 0) + '</b></div></div><p class="xs muted" style="margin-top:10px">Estimation à partir de vos hypothèses ; ni prévision, ni engagement.</p>';
+    $('smAvgObs').textContent = F.eur(obsAvg, 0);
+    var dur = avgDays(D.today - 89, D.today), u = unit(S.costRate, S.lossRate, dur);
+    var users = Math.round(S.clients * S.adopt / 100), nAdv = users * S.freq, vol = nAdv * S.avg, k = vol / 100;
+    var fv = E.fees(vol), yr = function (lp) { return fv.bank - vol * S.costRate / 100 * dur / 365 - vol * lp / 100; };
+    var Y = { fee: fv.total, earnly: fv.earnly, bank: fv.bank, cost: vol * S.costRate / 100 * dur / 365, loss: vol * S.lossRate / 100 }; Y.net = Y.bank - Y.cost - Y.loss;
+    var row = function (l, v, st) { return '<div' + (st ? ' class="' + st + '"' : '') + '><span>' + l + '</span><b' + (st === 'tot' ? ' style="color:' + (v >= 0 ? 'var(--p1)' : 'var(--red)') + '"' : '') + '>' + (typeof v === 'string' ? v : (v < 0 ? '−' : '') + F.eur(Math.abs(v), 0)) + '</b></div>'; };
+    $('smOut').innerHTML =
+      '<div class="rows">' +
+        row('Clients de la banque', nf(S.clients)) +
+        row('Utilisateurs du service (' + nf(S.adopt) + ' %)', nf(users)) +
+        row('Avances dans l’année', nf(nAdv)) +
+        row('Volume avancé sur l’année', vol) +
+      '</div>' +
+      '<div class="rows" style="margin-top:14px">' +
+        row('Frais payés par les utilisateurs (5,5 %)', Y.fee) +
+        row('Part Earnly (0,5 %)', -Y.earnly, 'sub-row') +
+        row('Revenus banque (5 %)', Y.bank) +
+        row('Coût de financement (' + Math.round(dur) + ' j en moyenne)', -Y.cost, 'sub-row') +
+        row('Pertes (' + nf(S.lossRate, 1) + ' %)', -Y.loss, 'sub-row') +
+        row('Marge nette banque sur l’année', Y.net, 'tot') +
+      '</div>' +
+      '<div style="margin-top:16px">' + unitBlock(u) + '</div>' +
+      '<p class="xs muted" style="margin-top:10px">Estimation à partir de vos hypothèses, ni prévision ni engagement. La base de 350 000 clients est un point de départ modifiable.</p>';
     var L = [], V = [];
-    for (var lp = 0; lp <= 6; lp++) { L.push(lp + ' %'); V.push(Math.max(0, unit(S.costRate, lp, dur).net)); }
-    $('smChart').innerHTML = D.barSVG(L, [{ v: V, c: '#7c3aed', n: 'Marge nette pour 100 €' }], { label: 'Marge nette selon le taux de perte', fmt: function (v) { return F.eur(v); }, ticks: 7 }) + '<p class="xs muted" style="margin-top:6px">Au-delà de ' + (u.bank - u.cost).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' % de pertes, la marge devient nulle.</p>';
+    for (var lp = 0; lp <= 6; lp++) { L.push(lp + ' %'); V.push(Math.max(0, yr(lp))); }
+    $('smChart').innerHTML = D.barSVG(L, [{ v: V, c: '#7c3aed', n: 'Marge nette annuelle' }], { label: 'Marge nette annuelle selon le taux de perte', fmt: function (v) { return F.eur(v, 0); }, ticks: 7 }) + '<p class="xs muted" style="margin-top:6px">Pour ' + nf(S.clients) + ' clients. Au-delà de ' + (u.bank - u.cost).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' % de pertes, la marge devient nulle.</p>';
   }
-  [smCost, smLoss, smVol].forEach(function (r) { r.addEventListener('input', function () { S.costRate = +smCost.value; S.lossRate = +smLoss.value; S.vol = +smVol.value; save(); renderSimTab(); }); });
+  SM.forEach(function (r) { r.addEventListener('input', function () { S.costRate = +smCost.value; S.lossRate = +smLoss.value; S.clients = +smClients.value; S.adopt = +smAdopt.value; S.freq = +smFreq.value; S.avg = +smAvg.value; save(); renderSimTab(); }); });
 
   /* ---------- API ---------- */
   var EP = [

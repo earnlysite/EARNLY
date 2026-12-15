@@ -218,7 +218,10 @@
           <div class="card-b" id="smIn" style="display:grid;gap:22px">
             <div class="ctl"><div class="ctl-h"><label for="smCost">Coût de financement annuel</label><span class="ctl-v"><b id="smCostV">—</b></span></div><input id="smCost" class="range pu" type="range" min="0" max="10" step="0.1"></div>
             <div class="ctl"><div class="ctl-h"><label for="smLoss">Taux de perte (stress)</label><span class="ctl-v"><b id="smLossV">—</b></span></div><input id="smLoss" class="range pu" type="range" min="0" max="10" step="0.1"><span class="xs muted">Part des montants avancés jamais remboursés. Observé sur la démonstration : <b id="smObs">—</b>.</span></div>
-            <div class="ctl"><div class="ctl-h"><label for="smVol">Volume mensuel avancé</label><span class="ctl-v"><b id="smVolV">—</b></span></div><input id="smVol" class="range pu" type="range" min="10000" max="5000000" step="10000"></div>
+            <div class="ctl"><div class="ctl-h"><label for="smClients">Base de clients de la banque (sur l’année)</label><span class="ctl-v"><b id="smClientsV">—</b></span></div><input id="smClients" class="range pu" type="range" min="10000" max="2000000" step="10000"><span class="xs muted">Base de référence de la simulation : 350 000 clients.</span></div>
+            <div class="ctl"><div class="ctl-h"><label for="smAdopt">Part des clients utilisant le service dans l’année</label><span class="ctl-v"><b id="smAdoptV">—</b></span></div><input id="smAdopt" class="range pu" type="range" min="1" max="50" step="1"></div>
+            <div class="ctl"><div class="ctl-h"><label for="smFreq">Avances par utilisateur et par an</label><span class="ctl-v"><b id="smFreqV">—</b></span></div><input id="smFreq" class="range pu" type="range" min="1" max="24" step="1"></div>
+            <div class="ctl"><div class="ctl-h"><label for="smAvg">Montant moyen d’une avance</label><span class="ctl-v"><b id="smAvgV">—</b></span></div><input id="smAvg" class="range pu" type="range" min="50" max="600" step="10"><span class="xs muted">Moyenne observée sur la démonstration : <b id="smAvgObs">—</b>.</span></div>
           </div>
         </div>
         <div class="card">
@@ -226,7 +229,7 @@
           <div class="card-b" id="smOut"></div>
         </div>
       </div>
-      <div class="card mt"><div class="card-h"><div><h2>Sensibilité de la marge banque</h2><p>Marge nette pour 100 € avancés selon le taux de perte</p></div></div><div class="card-b" id="smChart"></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Sensibilité de la marge banque</h2><p>Marge nette sur l’année selon le taux de perte</p></div></div><div class="card-b" id="smChart"></div></div>
     </section>
 
     <!-- API -->

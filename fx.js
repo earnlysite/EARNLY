@@ -136,13 +136,15 @@
       el.querySelector('.app-frame').style.setProperty('--s', s.toFixed(3));
     });
   }
-  addEventListener('resize', fit); fit();
+  /* sur mobile, la barre d'adresse change la hauteur en défilant : on ne recalcule que si la largeur change */
+  var lw = innerWidth; addEventListener('resize', function () { if (innerWidth !== lw) { lw = innerWidth; fit(); } }); fit();
 })();
 
 
 /* Réseau de points animé (fonds des sections sombres et des héros) */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (innerWidth < 760) return; /* mobile : on épargne la mémoire et la batterie */
   var hosts = [].slice.call(document.querySelectorAll('.hero, section.bg-night, .page-hd, .band'));
   hosts.forEach(function (h) {
     var c = document.createElement('canvas'); c.className = 'fx-net'; c.setAttribute('aria-hidden', 'true');
@@ -168,7 +170,7 @@
       }
       if (run) raf = requestAnimationFrame(frame);
     }
-    size(); addEventListener('resize', function () { size(); });
+    size(); var lw = innerWidth; addEventListener('resize', function () { if (innerWidth !== lw) { lw = innerWidth; size(); } });
     new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; frame(); } else if (!v) { run = false; cancelAnimationFrame(raf); } }).observe(h);
   });
 })();

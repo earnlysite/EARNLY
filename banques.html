@@ -2,6 +2,8 @@
 <html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co https://*.workers.dev; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Earnly pour les banques — Proposez l’accès anticipé à la rémunération</title>
 <meta name="description" content="Infrastructure d’accès anticipé à la rémunération pour banques et néobanques : moteur de calcul, interface client intégrable, console de pilotage. Aucun abonnement, aucune licence, 5 % du montant avancé pour la banque.">
@@ -142,7 +144,7 @@
   </section>
 
   <!-- 4–5. Modèle de rémunération & commission -->
-  <section class="sec" id="remuneration" aria-labelledby="rem-t">
+  <section class="sec is-light" id="remuneration" aria-labelledby="rem-t">
     <div class="w">
       <div class="hd rv">
         <span class="eyebrow pu">Modèle de rémunération</span>
@@ -350,7 +352,7 @@
   </section>
 
   <!-- FAQ banques -->
-  <section class="sec" aria-labelledby="fq-t">
+  <section class="sec is-light" aria-labelledby="fq-t">
     <div class="w w-n">
       <div class="hd rv"><span class="eyebrow pu">Questions des établissements</span><h2 id="fq-t" class="d2">Questions fréquentes.</h2></div>
       <div class="faq rv">
@@ -364,7 +366,7 @@
   </section>
 
   <!-- 11. Contact -->
-  <section class="sec bg-soft" id="contact" aria-labelledby="ct-t">
+  <section class="sec bg-soft is-light" id="contact" aria-labelledby="ct-t">
     <div class="w">
       <div class="split">
         <div class="rv">
@@ -452,6 +454,7 @@ var tb=document.getElementById('heroRows');if(tb)tb.innerHTML=D.ops.slice(-6).re
 <script src="site.js"></script>
 <script src="fx.js"></script>
 <script src="anim.js"></script>
+<script src="scene.js"></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

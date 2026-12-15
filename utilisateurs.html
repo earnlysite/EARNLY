@@ -2,6 +2,8 @@
 <html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co https://*.workers.dev; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Earnly pour les utilisateurs — Votre salaire déjà gagné, avant la paie</title>
 <meta name="description" content="Comprendre l’accès anticipé à la rémunération : calcul du salaire acquis, plafond de 40 %, frais de 5,5 % affichés en euros, simulateur et questions fréquentes.">
@@ -179,7 +181,7 @@
   </section>
 
   <!-- Simulateur -->
-  <section class="sec" id="simulateur" aria-labelledby="sm-t">
+  <section class="sec is-light" id="simulateur" aria-labelledby="sm-t">
     <div class="w">
       <div class="hd rv">
         <span class="eyebrow gr">Simulateur</span>
@@ -259,7 +261,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="sec" id="faq" aria-labelledby="fq-t">
+  <section class="sec is-light" id="faq" aria-labelledby="fq-t">
     <div class="w w-n">
       <div class="hd rv"><span class="eyebrow gr">Questions fréquentes</span><h2 id="fq-t" class="d2">Vos questions, nos réponses.</h2></div>
       <div class="faq rv">
@@ -324,6 +326,7 @@
 <script src="site.js"></script>
 <script src="fx.js"></script>
 <script src="anim.js"></script>
+<script src="scene.js"></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

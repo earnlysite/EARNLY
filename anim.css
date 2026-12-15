@@ -150,3 +150,11 @@ html{scroll-behavior:smooth}
   .an-draw .an-line{stroke-dashoffset:0}
   .an-intro{display:none}
 }
+
+/* ---------- 16. Scène d'introduction Banques / Utilisateurs ---------- */
+.scene{position:fixed;inset:0;z-index:2147483000;touch-action:none;cursor:pointer}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-skip{position:absolute;right:20px;top:20px;padding:9px 16px;border-radius:99px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);cursor:pointer}
+.scene-skip:hover{background:rgba(255,255,255,.18)}
+.scene-on .hero .fx-words .fxw,.scene-on .hero .fx-fade{opacity:0!important;transform:translateY(.4em)!important;filter:blur(6px)!important}
+.scene-on .hero .app-embed{animation-play-state:paused}

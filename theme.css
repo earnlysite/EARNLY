@@ -85,3 +85,47 @@ body:not(.app) .pill.bl{color:#bfdbfe}
 body:not(.app) .callout{color:var(--ink-3)}
 body:not(.app) .ctl-v input,body:not(.app) input:not([type=range]):not([type=checkbox]):not([type=radio]){background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line-2)}
 body:not(.app) input[type=checkbox]{accent-color:#8b5cf6}
+
+/* =====================================================================
+   Zones claires : lecture longue, chiffres, simulateur et formulaires
+   (le blanc aide à lire et à saisir ; le reste du site reste coloré)
+   ===================================================================== */
+body:not(.app) .is-light{
+  --ink:#0f172a; --ink-2:#1e293b; --ink-3:#334155; --mut:#5b6b80; --mut-2:#8a97a8;
+  --line:#e6e9ef; --line-2:#d7dce4; --bg:#f4f6f9; --surface:#fff; --surface-2:#fafbfc;
+  --pu:#7c3aed; --p1:#7c3aed; --pu-ink:#5b21b6; --pu-soft:#f3eefe; --pu-line:#e2d6fc;
+  --gr-ink:#06734d; --mint:#e7f8ef; --gr-line:#bfead6;
+  --amber:#b45309; --amber-soft:#fef6e7; --red:#b42318; --red-soft:#fdecea; --blue:#1d4ed8; --blue-soft:#eaf0fe;
+  --sh-1:0 1px 2px rgba(15,23,42,.05); --sh-2:0 1px 2px rgba(15,23,42,.04),0 8px 24px -8px rgba(15,23,42,.12); --sh-3:0 24px 60px -20px rgba(15,23,42,.28);
+  color:var(--ink);position:relative;isolation:isolate
+}
+body:not(.app) .sec.is-light,body:not(.app) .sec-s.is-light{background:radial-gradient(700px 300px at 100% 0%,rgba(124,58,237,.07),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(34,198,138,.08),transparent 60%),linear-gradient(180deg,#fff,#f8f6ff)!important}
+body:not(.app) .sec.is-light::after,body:not(.app) .sec-s.is-light::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);opacity:.9}
+body:not(.app) .sec.is-light+.sec.is-light::after{display:none}
+body:not(.app) .legal-grid.is-light{background:#fff;border-radius:24px;padding:clamp(24px,4vw,56px);margin-top:-28px;margin-bottom:80px;box-shadow:0 40px 90px -40px rgba(0,0,0,.6);max-width:calc(var(--w) - 2 * var(--gut))}
+body:not(.app) .is-light .panel,body:not(.app) .is-light .tbl-wrap,body:not(.app) .is-light .fee-split,body:not(.app) .is-light .stat-def,body:not(.app) .is-light .formula,body:not(.app) .is-light .faq details{background-color:#fff}
+body:not(.app) .is-light .faq details{background-color:transparent}
+body:not(.app) .is-light .sim{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,rgba(34,198,138,.55),rgba(124,58,237,.55)) border-box}
+body:not(.app) .is-light .sim-out{background:#fafbfc}
+body:not(.app) .is-light .in,body:not(.app) .is-light .sel,body:not(.app) .is-light textarea.in,body:not(.app) .is-light .ctl-v input,body:not(.app) .is-light input:not([type=range]):not([type=checkbox]):not([type=radio]){background:#fff;color:var(--ink);border-color:var(--line-2)}
+body:not(.app) .is-light .sel option{background:#fff;color:#0f172a}
+body:not(.app) .is-light .btn-o{background:#fff;color:var(--ink);border-color:var(--line-2)}
+body:not(.app) .is-light .btn-o:hover{border-color:var(--ink-3)}
+body:not(.app) .is-light .seg button[aria-pressed=true],body:not(.app) .is-light .seg button[aria-selected=true]{background:#fff;color:var(--ink)}
+body:not(.app) .is-light .range::-webkit-slider-thumb{border-color:var(--ink)}
+body:not(.app) .is-light .range::-moz-range-thumb{border-color:var(--ink)}
+body:not(.app) .is-light .callout{color:var(--ink-3)}
+body:not(.app) .is-light .callout.pu{color:#3b1d80}
+body:not(.app) .is-light .callout.gr,body:not(.app) .is-light .form-msg.ok{color:#05452f}
+body:not(.app) .is-light .callout.am,body:not(.app) .is-light .form-msg.info{color:#7c3d06;border-color:#f5dfb6}
+body:not(.app) .is-light .pill.bl{color:var(--blue)}
+body:not(.app) .is-light .pill.demo{background-color:#fff4d6;color:#7a4b00;border-color:#f1d58a}
+body:not(.app) .is-light .an-words .fxw{color:#7c3aed}
+body:not(.app) .is-light .an-words.go .fxw{color:inherit}
+
+/* Mobile : fond non fixé et sans flou d'arrière-plan (plus fluide, évite les rechargements de page sur iPhone) */
+@media (max-width:900px){
+  body:not(.app){background-attachment:scroll}
+  body:not(.app) .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .fx-aurora i{filter:blur(50px)}
+}

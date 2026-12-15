@@ -1,0 +1,5 @@
+# Signalement d'une vulnérabilité sur le site Earnly
+Contact: https://earnlysite.github.io/EarnlyWS/contact.html
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://earnlysite.github.io/EarnlyWS/security.txt

@@ -317,3 +317,7 @@ code.ev.ok{background:#dcfce7;color:#065f46}code.ev.bad{background:#fee2e2;color
 html.embed .demo-bar{display:none}
 html.embed body.app .shell{min-height:100vh}
 html.embed .side-foot a,html.embed .m-top{display:none}
+/* Grille des jours : cases carrées calculées sur la largeur (évite le débordement après un clic) */
+.ea-days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start}
+.ea-days button{min-width:0;width:100%;height:auto;padding:0;align-self:start;line-height:1}
+.ea-days button:hover{transform:none;filter:brightness(1.05)}

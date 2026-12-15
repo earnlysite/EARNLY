@@ -21,7 +21,7 @@
   if (!S || !Array.isArray(S.history)) S = seed();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-  var amount = 100, screen = 'home', hf = 'all', peek = null, fresh = null;
+  var amount = 100, screen = 'home', hf = 'all', peek = null, fresh = null, drawn = false;
   function pending() { return S.history.filter(function (h) { return h.status === 'pending'; }); }
   function already() { return E.round2(pending().reduce(function (s, h) { return s + h.amount; }, 0)); }
   function q(a, days) { return E.quote({ salary: S.salary, days: days == null ? S.days : days, alreadyAdvanced: already(), amount: a == null ? amount : a }); }
@@ -42,6 +42,7 @@
   /* ---------- Navigation ---------- */
   function go(s) {
     if (!$('scr-' + s)) s = 'home';
+    if (s === 'calendar' && screen !== 'calendar') drawn = false;
     screen = s;
     $$('.scr').forEach(function (x) { x.classList.toggle('on', x.id === 'scr-' + s); });
     $$('.ea-tabs [data-go]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-go') === s)); });
@@ -90,10 +91,11 @@
     $('cChart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" aria-hidden="true"><defs><linearGradient id="eaA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c68a" stop-opacity=".35"/><stop offset="1" stop-color="#22c68a" stop-opacity="0"/></linearGradient></defs>' +
       '<line x1="8" x2="' + (W - 8) + '" y1="' + (H - 14) + '" y2="' + (H - 14) + '" stroke="#e6e9ef"/>' +
       '<path d="' + line + '" fill="none" stroke="#cbd5e1" stroke-dasharray="3 4"/>' +
-      '<path d="' + area + '" fill="url(#eaA)"/><path class="ea-draw" d="' + done + '" fill="none" stroke="#22c68a" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="' + area + '" fill="url(#eaA)"/><path class="' + (drawn ? '' : 'ea-draw') + '" d="' + done + '" fill="none" stroke="#22c68a" stroke-width="2.5" stroke-linecap="round"/>' +
       '<path d="' + cap + '" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4"/>' +
       '<circle cx="' + px(r.days) + '" cy="' + py(r.earned) + '" r="5" fill="#0f172a" stroke="#22c68a" stroke-width="2.5"/>' +
       '<text x="' + Math.min(W - 80, px(r.days) + 8) + '" y="' + (py(r.earned) - 8) + '" font-size="10" fill="#0f172a" font-weight="600">Jour ' + r.days + ' · ' + F.eur(r.earned, 0) + '</text></svg>';
+    drawn = true;
     $('cChart').setAttribute('aria-label', 'Salaire acquis : ' + F.eur(r.earned) + ' au jour ' + r.days);
     var g = '';
     for (d = 1; d <= 30; d++) g += '<button type="button" role="gridcell" class="' + (d < r.days ? 'past' : d === r.days ? 'today' : '') + (peek === d ? ' sel' : '') + '" data-day="' + d + '" aria-label="Jour ' + d + '">' + d + '</button>';
@@ -126,8 +128,8 @@
   $$('[data-pct]').forEach(function (b) { b.addEventListener('click', function () { amount = Math.floor(q(0).available * +b.getAttribute('data-pct') / 100); renderRequest(); }); });
 
   var sheet = $('sheet'), sheetC = $('sheetC'), lastF;
-  function openSheet(html) { sheetC.innerHTML = html; lastF = document.activeElement; sheet.classList.add('open'); var f = sheetC.querySelector('button'); if (f) f.focus(); }
-  function closeSheet() { sheet.classList.remove('open'); if (lastF && lastF.focus) lastF.focus(); }
+  function openSheet(html) { sheetC.innerHTML = html; lastF = document.activeElement; sheet.classList.add('open'); var f = sheetC.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
+  function closeSheet() { sheet.classList.remove('open'); if (lastF && lastF.focus) lastF.focus({ preventScroll: true }); }
   sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('[data-sclose]')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
   rGo.addEventListener('click', function () {
@@ -141,7 +143,7 @@
       var op = { id: 'AV-' + (10000 + Math.floor(Math.random() * 89999)), created: Date.now(), amount: r2.requested, fee: r2.fees.total, feeBank: r2.fees.bank, feeEarnly: r2.fees.earnly, net: r2.netReceived, repay: r2.toRepay, status: 'pending', repaidAt: null };
       S.history.unshift(op); fresh = op.id; save(); rOk.checked = false; amount = Math.min(100, Math.floor(q(0).available));
       sheetC.innerHTML = '<div class="ea-success"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#22c68a" stroke-width="3"/><path d="m15 27 7 7 15-16" fill="none" stroke="#22c68a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="shT" style="font-size:19px;text-align:center;margin-top:12px">Versement enregistré</h2><p class="small muted" style="text-align:center;margin-top:6px">' + F.eur(op.net) + ' seraient crédités sur votre compte (démonstration). Référence ' + op.id + '.</p><button class="ea-btn" type="button" id="shDone">Voir l’historique</button>';
-      $('shDone').focus();
+      $('shDone').focus({ preventScroll: true });
       $('shDone').addEventListener('click', function () { closeSheet(); hf = 'all'; go('history'); });
     });
   });

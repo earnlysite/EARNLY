@@ -208,9 +208,9 @@
       '<h3 class="h4" style="margin-top:24px;margin-bottom:14px">Chronologie</h3><ul class="timeline">' + tl + '</ul>' +
       '<p class="xs muted" style="margin-top:8px">Opération fictive générée pour la démonstration.</p>';
     lastF = document.activeElement; drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
-    drawer.querySelector('.x').focus();
+    drawer.querySelector('.x').focus({ preventScroll: true });
   }
-  function closeOp() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); if (lastF) lastF.focus(); }
+  function closeOp() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); if (lastF) lastF.focus({ preventScroll: true }); }
   drawer.addEventListener('click', function (e) { if (e.target.closest('[data-dclose]')) closeOp(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) closeOp(); });
   document.addEventListener('click', function (e) { var r = e.target.closest('tr[data-op]'); if (r) openOp(r.getAttribute('data-op')); });

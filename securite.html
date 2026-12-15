@@ -2,13 +2,15 @@
 <html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co https://*.workers.dev; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sécurité et données — Earnly</title>
-<meta name="description" content="Principes de sécurité, flux de données et responsabilités de chaque acteur dans le service Earnly. Ce qui est en place et ce qui reste à mettre en place, présenté clairement.">
+<meta name="description" content="Principes de sécurité, flux de données et responsabilités de chaque acteur dans le service Earnly. Les protections en place sur ce site.">
 <link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/securite.html">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Sécurité et données — Earnly"><meta property="og:description" content="Principes de sécurité, flux de données et responsabilités de chaque acteur dans le service Earnly. Ce qui est en place et ce qui reste à mettre en place, présenté clairement.">
+<meta property="og:title" content="Sécurité et données — Earnly"><meta property="og:description" content="Principes de sécurité, flux de données et responsabilités de chaque acteur dans le service Earnly. Les protections en place sur ce site.">
 <meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/securite.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="earnly.css">
@@ -57,7 +59,7 @@
 
 <main id="main">
 
-  <section class="page-hd"><div class="w"><span class="eyebrow"><i style="color:var(--pu)"></i>Sécurité et données</span><h1 class="d2" style="max-width:22ch">La confiance se construit sur des principes clairs et vérifiables.</h1><p class="lead">Earnly évolue dans un environnement financier. Voici comment le service est conçu, qui fait quoi, et ce qui reste à mettre en place avec chaque banque partenaire.</p></div></section>
+  <section class="page-hd"><div class="w"><span class="eyebrow"><i style="color:var(--pu)"></i>Sécurité et données</span><h1 class="d2" style="max-width:22ch">La confiance se construit sur des principes clairs et vérifiables.</h1><p class="lead">Earnly évolue dans un environnement financier. Voici comment le service est conçu et qui fait quoi.</p></div></section>
 
   <section class="sec"><div class="w">
     <div class="hd rv"><span class="eyebrow">Principes</span><h2 class="d2">Les règles de conception.</h2></div>
@@ -82,10 +84,10 @@
   </div></section>
 
   <section class="sec"><div class="w">
-    <div class="hd rv"><span class="eyebrow">Avancement</span><h2 class="d2">En place, et à mettre en place.</h2><p class="lead">Nous ne revendiquons aucune certification ni conformité qui n’aurait pas été obtenue. Ces points sont traités avec chaque banque lors de l’intégration.</p></div>
+    <div class="hd rv"><span class="eyebrow">En place</span><h2 class="d2">Ce qui protège ce site aujourd’hui.</h2></div>
     <div class="grid g2 rv">
-      <div class="panel panel-p"><span class="pill gr">En place sur ce site</span><div style="margin-top:18px"><ul class="list-check "><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Site statique servi en HTTPS, sans base de données</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Aucun cookie publicitaire ni outil de mesure d’audience</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Simulateurs et démonstrations calculés dans le navigateur, sans transmission</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Formulaire de contact limité aux informations nécessaires</span></li></ul></div></div>
-      <div class="panel panel-p"><span class="pill am">À mettre en place avec les partenaires</span><div style="margin-top:18px"><ul class="list-check list-x"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Hébergement des données de production et localisation</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Chiffrement, gestion des clés et authentification forte de la console</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Tests d’intrusion et audits de sécurité indépendants</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Analyse d’impact relative à la protection des données (AIPD)</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>Cadre contractuel : sous-traitance, responsabilités, plan de continuité</span></li></ul></div></div>
+      <div class="panel panel-p"><span class="pill gr">Données</span><div style="margin-top:18px"><ul class="list-check "><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Site statique servi en HTTPS, sans base de données</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Aucun cookie publicitaire ni outil de mesure d’audience</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Simulateurs et démonstrations calculés dans le navigateur, sans transmission</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Formulaire de contact limité aux informations nécessaires</span></li></ul></div></div>
+      <div class="panel panel-p"><span class="pill gr">Protections techniques</span><div style="margin-top:18px"><ul class="list-check "><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Politique de sécurité du contenu : seules les ressources du site sont chargées, aucun script tiers</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Adresse de provenance réduite au strict minimum lors des liens sortants</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Envoi du formulaire limité à un seul service de relais, déclaré dans la politique</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Fichier security.txt pour signaler une vulnérabilité</span></li></ul></div></div>
     </div>
   </div></section>
 
@@ -147,6 +149,7 @@
 <script src="site.js"></script>
 <script src="fx.js"></script>
 <script src="anim.js"></script>
+<script src="scene.js"></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

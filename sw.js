@@ -3,7 +3,7 @@
    une mise à jour du site est toujours prise en compte immédiatement.
    Les envois de formulaires (POST, autres domaines) ne sont jamais interceptés.
    Après chaque modification du site, changez VERSION pour vider l'ancien cache. */
-const VERSION = 'earnly-v41';
+const VERSION = 'earnly-v42';
 const CORE = ['./', './index.html', './banques.html', './utilisateurs.html', './404.html',
   './earnly.css', './app.css', './core.js', './site.js',
   './simulator.js', './chatbot.js', './fx.css', './fx.js', './anim.css', './anim.js', './scene.js', './api.js', './api.css', './theme.css', './logo-light.png', './logo.png', './favicon.png'];

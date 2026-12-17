@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co https://*.workers.dev; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Earnly — Documentation d’intégration bancaire</title>
+<meta name="description" content="Intégrer l’avance sur salaire acquis dans une application bancaire : parcours en 7 appels, référence des points d’accès, webhooks, erreurs et bac à sable interactif.">
+<link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/api.html">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="API Earnly — Documentation d’intégration bancaire"><meta property="og:description" content="Parcours d’intégration, référence des points d’accès, webhooks et bac à sable interactif.">
+<meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/api.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="earnly.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="api.css">
+</head>
+<body data-page="api">
+<!--@header-->
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="status-bar" role="note"><div class="w"><span class="dot am" aria-hidden="true"></span><span><b>Earnly prépare son lancement.</b><span class="sb-long"> Aucune banque partenaire n’est encore annoncée : les démonstrations utilisent des données fictives.</span><span class="sb-short"> Démonstrations avec données fictives.</span></span></div></div>
+<header class="nav">
+  <div class="w">
+    <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo-light.png" alt="Earnly" width="86" height="30"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <div class="nav-aud" role="group" aria-label="Choisir votre profil">
+        <a class="pu" href="banques.html" data-nav="banques">Banques</a>
+        <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
+      </div>
+      <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="api.html" data-nav="api" aria-current="page">API</a>
+      <a href="securite.html" data-nav="securite">Sécurité</a>
+      <a href="a-propos.html" data-nav="a-propos">À propos</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-o btn-s" href="utilisateurs.html#simulateur">Simuler une avance</a>
+      <a class="btn btn-p btn-s" href="contact.html?profil=banque">Contacter l’équipe</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div class="mnav-k">Vous êtes</div>
+  <a href="banques.html" data-nav="banques">Une banque <span aria-hidden="true">→</span></a>
+  <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
+  <div class="mnav-k">Découvrir</div>
+  <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="api.html" data-nav="api" aria-current="page">Documentation API</a>
+  <a href="securite.html" data-nav="securite">Sécurité et données</a>
+  <a href="a-propos.html" data-nav="a-propos">À propos</a>
+  <a href="contact.html" data-nav="contact">Contact</a>
+  <div class="actions">
+    <a class="btn btn-o" href="utilisateurs.html#simulateur">Simuler une avance</a>
+    <a class="btn btn-p" href="contact.html?profil=banque">Contacter l’équipe</a>
+  </div>
+</div>
+<!--/@header-->
+
+<main id="main">
+  <section class="page-hd api-hd"><div class="w">
+    <span class="eyebrow pu"><i></i>Documentation API · v0.9</span>
+    <h1 class="d2">Intégrez l’avance sur salaire acquis en <span class="gt">7 appels.</span></h1>
+    <p class="lead">Une API REST en JSON pour afficher le salaire acquis, calculer les frais, créer les avances et déclarer les remboursements, depuis l’application de la banque.</p>
+    <div class="actions" style="margin-top:24px"><a class="btn btn-pu" href="#demarrer">Commencer</a><a class="btn btn-o" href="#bac-a-sable">Essayer dans le bac à sable</a></div>
+    <ul class="api-facts"><li><b>REST + JSON</b><span>OAuth 2.0, HTTPS</span></li><li><b>11 points d’accès</b><span>clients, avances, remboursements, rapports</span></li><li><b>7 webhooks</b><span>suivi en temps réel</span></li><li><b>Bac à sable</b><span>dans votre navigateur</span></li></ul>
+  </div></section>
+
+  <div class="w api-doc is-light" data-api-doc>
+    <aside class="ad-side" aria-label="Sommaire de la documentation">
+      <nav>
+        <span class="ad-nav-g">Guide</span>
+        <a href="#demarrer">Démarrer</a><a href="#concepts">Calculs et cycle de vie</a><a href="#authentification">Authentification</a><a href="#conventions">Conventions</a>
+        <!--nav-->
+        <span class="ad-nav-g">Aller plus loin</span>
+        <a href="#webhooks">Webhooks</a><a href="#erreurs">Erreurs</a><a href="#bac-a-sable">Bac à sable</a><a href="#faq-api">Questions d’intégration</a>
+      </nav>
+    </aside>
+
+    <div class="ad-main">
+      <div class="ad-note"><b>Spécification préliminaire.</b> L’API n’est pas encore en production : elle sera ouverte avec chaque banque partenaire, d’abord en environnement de test. Les exemples et le bac à sable de cette page sont calculés dans votre navigateur par le vrai moteur Earnly.</div>
+
+      <section id="demarrer" class="ad-sec">
+        <h2>Démarrer</h2>
+        <p class="ad-lead">Le client reste dans l’application de sa banque. La banque appelle l’API Earnly pour les calculs et le suivi ; c’est elle qui verse et prélève l’argent.</p>
+        <div class="ad-roles">
+          <div><b>La banque</b><span>Transmet le salaire et la date de paie, affiche les écrans, verse les fonds, prélève à la paie.</span></div>
+          <div><b>Earnly</b><span>Calcule le salaire acquis, le plafond et les frais, enregistre les avances, notifie et produit les rapports.</span></div>
+          <div><b>Le client</b><span>Choisit un montant, voit les frais en euros, valide. Rien d’autre à installer.</span></div>
+        </div>
+        <h3>Le parcours complet en 7 appels</h3>
+        <ol class="ad-flow">
+          <li><i>1</i><b>S’authentifier</b><code>POST /oauth/token</code><span>Une fois par heure.</span></li>
+          <li><i>2</i><b>Envoyer le profil de paie</b><code>PUT /v1/customers/{id}</code><span>Salaire et date de paie, à chaque paie.</span></li>
+          <li><i>3</i><b>Afficher le disponible</b><code>GET …/balance</code><span>À l’ouverture de l’écran.</span></li>
+          <li><i>4</i><b>Calculer les frais</b><code>POST /v1/advances/quotes</code><span>Quand le client choisit un montant.</span></li>
+          <li><i>5</i><b>Créer l’avance</b><code>POST /v1/advances</code><span>Quand le client valide.</span></li>
+          <li><i>6</i><b>Confirmer le versement</b><code>POST …/disbursement</code><span>Après le virement.</span></li>
+          <li><i>7</i><b>Déclarer le remboursement</b><code>POST /v1/repayments</code><span>Le jour de la paie.</span></li>
+        </ol>
+        <p>Vous pouvez jouer ce parcours en un clic dans le <a href="#bac-a-sable">bac à sable</a>.</p>
+      </section>
+
+      <section id="concepts" class="ad-sec">
+        <h2>Calculs et cycle de vie</h2>
+        <p class="ad-lead">Toutes les réponses appliquent les mêmes règles que le simulateur, l’application client et la console.</p>
+        <div class="ad-formulas">
+          <div><span>Salaire acquis</span><b>salaire mensuel × jours écoulés ÷ 30</b></div>
+          <div><span>Plafond</span><b>40 % du salaire acquis</b></div>
+          <div><span>Disponible</span><b>plafond − avances en cours</b></div>
+          <div><span>Frais de service</span><b>5,5 % du montant = 5 % banque + 0,5 % Earnly</b></div>
+        </div>
+        <div class="ad-example"><b>Exemple.</b> Salaire de 2 400 €, 14 jours depuis la dernière paie : salaire acquis 1 120 €, plafond 448 €. Pour 300 € demandés, les frais sont de 16,50 € (15 € banque, 1,50 € Earnly) ; le client reçoit 300 € et 316,50 € sont prélevés à la paie.</div>
+        <h3>Cycle de vie d’une avance</h3>
+        <!--statuses-->
+      </section>
+
+      <section id="authentification" class="ad-sec">
+        <h2>Authentification</h2>
+        <p>Chaque banque reçoit un <code>client_id</code> et un <code>client_secret</code>. Elle les échange contre un jeton valable une heure (OAuth 2.0, « client credentials »), envoyé ensuite dans chaque requête :</p>
+        <pre class="ad-pre">Authorization: Bearer &lt;jeton&gt;</pre>
+        <ul class="ad-list"><li>Les appels se font de serveur à serveur, jamais depuis l’application mobile.</li><li>Le secret n’est jamais affiché ni stocké côté client.</li><li>Un certificat client (mTLS) et une liste d’adresses autorisées pourront être ajoutés selon la politique de la banque.</li></ul>
+      </section>
+
+      <section id="conventions" class="ad-sec">
+        <h2>Conventions</h2>
+        <div class="ad-tbl"><table><tbody>
+          <tr><td>Adresse de base</td><td><code>https://api.earnly.example</code> <span class="muted">(adresse d’exemple, définitive à l’ouverture)</span></td></tr>
+          <tr><td>Version</td><td>Dans le chemin : <code>/v1</code>. Aucun changement incompatible sans nouvelle version.</td></tr>
+          <tr><td>Format</td><td>JSON en UTF-8. En-tête <code>Content-Type: application/json</code>.</td></tr>
+          <tr><td>Montants</td><td>Nombres en euros avec 2 décimales (<code>316.5</code> = 316,50 €). Devise : <code>EUR</code>.</td></tr>
+          <tr><td>Dates</td><td>ISO 8601 : <code>2026-12-28</code>, ou <code>2026-12-28T09:41:00Z</code> en UTC.</td></tr>
+          <tr><td>Idempotence</td><td>En-tête <code>Idempotency-Key</code> obligatoire pour créer une avance ou déclarer un remboursement : rejouer la même requête ne crée jamais de doublon.</td></tr>
+          <tr><td>Pagination</td><td>Paramètre <code>limit</code> ; la réponse indique <code>has_more</code> et <code>next_cursor</code>.</td></tr>
+          <tr><td>Identifiants clients</td><td>Pseudonymisés par la banque : ni nom, ni IBAN, ni adresse ne transitent.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="reference" class="ad-sec">
+        <h2>Référence des points d’accès</h2>
+        <p class="ad-lead">Exemples générés par le moteur Earnly en suivant le parcours complet, dans l’ordre.</p>
+        <!--ref-->
+      </section>
+
+      <section id="webhooks" class="ad-sec">
+        <h2>Webhooks</h2>
+        <p>Earnly notifie le système de la banque à chaque changement d’état, par une requête <code>POST</code> vers l’adresse qu’elle a déclarée. Répondre <code>2xx</code> sous 10 secondes ; sinon, la notification est renvoyée avec un délai croissant.</p>
+        <!--webhooks-->
+        <h4>Vérifier la signature</h4>
+        <p>Chaque notification porte l’en-tête <code>Earnly-Signature: t=&lt;horodatage&gt;, v1=&lt;signature&gt;</code> : un HMAC-SHA256 de <code>horodatage.corps</code> avec votre secret de webhook.</p>
+<pre class="ad-pre">import crypto from "node:crypto";
+
+function verifier(enTete, corpsBrut, secret) {
+  const { t, v1 } = Object.fromEntries(enTete.split(", ").map(p =&gt; p.split("=")));
+  const attendu = crypto.createHmac("sha256", secret).update(`${t}.${corpsBrut}`).digest("hex");
+  const recent = Math.abs(Date.now() / 1000 - Number(t)) &lt; 300; // 5 minutes
+  return recent &amp;&amp; crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(attendu));
+}</pre>
+      </section>
+
+      <section id="erreurs" class="ad-sec">
+        <h2>Erreurs</h2>
+        <p>Les erreurs renvoient un code HTTP et un objet <code>error</code> avec un <code>code</code> stable à tester dans votre code, et un <code>message</code> en français à afficher si besoin.</p>
+        <!--errors-->
+      </section>
+
+      <section id="bac-a-sable" class="ad-sec">
+        <h2>Bac à sable</h2>
+        <p class="ad-lead">Suivez les 7 étapes dans l’ordre, modifiez les valeurs, provoquez des erreurs (un montant trop élevé, par exemple). Tout est calculé dans votre navigateur.</p>
+        <div data-api-play></div>
+      </section>
+
+      <section id="faq-api" class="ad-sec">
+        <h2>Questions d’intégration</h2>
+        <div class="faq">
+          <details><summary>Faut-il modifier notre système de paie ?</summary><div class="a"><p>Non. L’API n’a besoin que du salaire mensuel de référence et de la date de la dernière paie, que la banque connaît déjà par les virements reçus.</p></div></details>
+          <details><summary>Qui verse l’argent et qui porte le risque ?</summary><div class="a"><p>La banque. Elle verse l’avance sur le compte du client et la prélève à la paie. Earnly ne détient ni ne transfère aucun fonds.</p></div></details>
+          <details><summary>Combien de temps prend une intégration ?</summary><div class="a"><p>Elle dépend de votre architecture et se planifie avec vos équipes. Le parcours tient en 7 appels et peut d’abord être testé en environnement de test, sans client réel.</p></div></details>
+          <details><summary>Que se passe-t-il si un appel échoue en plein parcours ?</summary><div class="a"><p>Rejouez-le avec la même clé d’idempotence : l’avance n’est jamais créée deux fois. Une avance créée mais non versée peut être annulée sans frais.</p></div></details>
+          <details><summary>Peut-on afficher les écrans avec notre propre charte ?</summary><div class="a"><p>Oui. L’API fournit les données et les calculs ; l’interface reste celle de la banque. L’<a href="espace-client.html">application de démonstration</a> montre un exemple de parcours.</p></div></details>
+          <details><summary>Comment suivre l’activité et la facturation ?</summary><div class="a"><p>Par les webhooks en temps réel, le rapport mensuel <code>GET /v1/reports/fees</code> et la <a href="tableau-de-bord.html">console bancaire</a>.</p></div></details>
+        </div>
+        <div class="ad-cta"><div><b>Prêts à étudier l’intégration ?</b><span>Nous préparons avec vos équipes l’accès à l’environnement de test.</span></div><a class="btn btn-pu" href="contact.html?profil=banque">Contacter l’équipe</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!--@footer-->
+<footer class="foot">
+  <div class="w">
+    <div class="foot-top">
+      <div class="brand-wrap">
+        <a class="brand" href="index.html" aria-label="Earnly, accueil"><img src="logo.png" alt="Earnly" width="86" height="30" loading="lazy"></a>
+        <p>L’infrastructure qui permet aux banques de proposer à leurs clients un accès anticipé à leur rémunération déjà acquise.</p>
+      </div>
+      <div>
+        <h2>Solution</h2>
+        <ul>
+          <li><a href="banques.html">Pour les banques</a></li>
+          <li><a href="utilisateurs.html">Pour les utilisateurs</a></li>
+          <li><a href="utilisateurs.html#simulateur">Simulateur</a></li>
+          <li><a href="plateforme.html">Plateforme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Démonstrations</h2>
+        <ul>
+          <li><a href="tableau-de-bord.html">Console bancaire</a></li>
+          <li><a href="espace-client.html">Application client</a></li>
+          <li><a href="api.html">Documentation API</a></li>
+          <li><a href="securite.html">Sécurité et données</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cookies.html">Cookies et stockage</a></li>
+          <li><a href="conditions.html">Conditions d’utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-disc">Earnly est un fournisseur de technologie. Earnly n’est pas une banque, n’octroie pas de crédit et ne détient aucun fonds : les avances sont financées et versées par la banque partenaire, selon ses propres conditions. Le service n’est disponible qu’auprès des banques qui le proposent. Les chiffres affichés dans les démonstrations sont fictifs.</p>
+    <div class="foot-bot"><span>© <span data-year>2026</span> Earnly</span><span>Projet en préparation de lancement</span></div>
+  </div>
+</footer>
+<!--/@footer-->
+<script src="core.js"></script>
+<script src="api.js"></script>
+<script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="anim.js"></script>
+<script src="scene.js"></script>
+<script src="chatbot.js" defer></script>
+</body>
+</html>

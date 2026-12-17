@@ -129,3 +129,10 @@ body:not(.app) .is-light .an-words.go .fxw{color:inherit}
   body:not(.app) .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
   .fx-aurora i{filter:blur(50px)}
 }
+
+/* Accueil : cartes d'accès aux trois outils */
+.hub-c{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.hub-c .pill{align-self:flex-start}
+.hub-c h3{font-size:20px;margin:4px 0 0}
+.hub-c p{color:var(--ink-3)}
+.hub-c .link{margin-top:auto;font-weight:650}

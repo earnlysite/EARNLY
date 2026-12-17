@@ -32,6 +32,7 @@
         <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
       </div>
       <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="api.html" data-nav="api">API</a>
       <a href="securite.html" data-nav="securite">Sécurité</a>
       <a href="a-propos.html" data-nav="a-propos">À propos</a>
     </nav>
@@ -48,6 +49,7 @@
   <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
   <div class="mnav-k">Découvrir</div>
   <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="api.html" data-nav="api">Documentation API</a>
   <a href="securite.html" data-nav="securite">Sécurité et données</a>
   <a href="a-propos.html" data-nav="a-propos">À propos</a>
   <a href="contact.html" data-nav="contact">Contact</a>
@@ -173,7 +175,7 @@
 
       <div style="margin-top:72px" class="rv">
         <h3 class="h3">Fonctionnement de la commission, montant par montant</h3>
-        <p class="sub" style="margin-top:8px">Calcul exact au centime, identique à celui de la console et de l’espace client.</p>
+        <p class="sub" style="margin-top:8px">Calcul exact au centime, identique à celui de la console et de l’application client.</p>
         <div class="tbl-wrap" style="margin-top:20px">
           <table class="tbl">
             <thead><tr><th scope="col">Montant avancé</th><th scope="col" class="r">Frais (5,5 %)</th><th scope="col" class="r">Part Earnly (0,5 %)</th><th scope="col" class="r">Part banque (5 %)</th><th scope="col" class="r">Reçu par le client</th><th scope="col" class="r">Remboursé à la paie</th></tr></thead>
@@ -261,12 +263,13 @@
         <table class="tbl cmp">
           <thead><tr><th scope="col">Mode</th><th scope="col">Principe</th><th scope="col">Pour qui</th><th scope="col">État</th></tr></thead>
           <tbody>
-            <tr><td>API</td><td>Vos équipes construisent l’écran ; Earnly fournit calcul, enregistrement et suivi par API.</td><td>Banques disposant d’équipes mobiles internes</td><td><span class="pill am">Spécification avec le partenaire</span></td></tr>
+            <tr><td><a href="api.html">API</a></td><td>Vos équipes construisent l’écran ; Earnly fournit calcul, enregistrement et suivi par API, en 7 appels.</td><td>Banques disposant d’équipes mobiles internes</td><td><span class="pill am">Spécification v0.9 et bac à sable</span></td></tr>
             <tr><td>Module intégrable</td><td>Un parcours prêt à l’emploi, aux couleurs de la banque, intégré dans l’application existante.</td><td>Mise en service plus rapide, moins de développement</td><td><span class="pill am">Prototype d’interface disponible</span></td></tr>
             <tr><td>Console de pilotage</td><td>Interface web pour suivre avances, remboursements, revenus et paramètres.</td><td>Directions produit, finance, risques</td><td><span class="pill bl">Démonstration disponible</span></td></tr>
           </tbody>
         </table>
       </div>
+      <p class="rv" style="margin-top:20px"><a class="btn btn-pu" href="api.html">Lire la documentation API</a> <a class="btn btn-o" href="api.html#bac-a-sable">Tester le bac à sable</a></p>
       <ol class="steps pu rv" style="margin-top:56px">
         <li><h3>Cadrage</h3><p>Objectifs, population concernée, conditions commerciales et choix d’intégration.</p></li>
         <li><h3>Spécifications</h3><p>Flux de données, sécurité, règles d’éligibilité, recette et responsabilités.</p></li>
@@ -285,9 +288,10 @@
         <p class="lead">Avances, remboursements, rentabilité, pilote, simulation et API : explorez-la ici même.</p>
       </div>
       <div class="console-tabs rv" role="tablist" aria-label="Écrans de la console">
-        <button type="button" role="tab" aria-selected="true" data-ct="vue-generale">Aperçu</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="avances">Opérations</button>
+        <button type="button" role="tab" aria-selected="true" data-ct="vue-generale">Vue générale</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="avances">Avances</button>
         <button type="button" role="tab" aria-selected="false" data-ct="remboursements">Remboursements</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="analyse">Analyse financière</button>
         <button type="button" role="tab" aria-selected="false" data-ct="rentabilite">Rentabilité</button>
         <button type="button" role="tab" aria-selected="false" data-ct="pilote">Pilote</button>
         <button type="button" role="tab" aria-selected="false" data-ct="simulation">Simulation</button>
@@ -308,14 +312,14 @@
       <div class="hd rv">
         <span class="eyebrow pu">Sécurité et gestion des données</span>
         <h2 id="sec-t" class="d2">Conçu pour l’environnement bancaire.</h2>
-        <p class="lead">Les principes ci-dessous guident la conception. Les éléments contractuels et techniques (hébergement, certifications, audits) sont définis avec chaque partenaire et présentés comme tels.</p>
+        <p class="lead">Trois principes guident la conception du service.</p>
       </div>
       <div class="grid g3 rv">
         <div class="feat"><span class="n">Fonds</span><h3>Aucun fonds détenu</h3><p>Les avances sont financées, versées et prélevées par la banque. Earnly ne manipule aucun moyen de paiement.</p></div>
         <div class="feat"><span class="n">Données</span><h3>Le strict nécessaire</h3><p>Salaire de référence, jours écoulés, montants avancés : pas de données de dépenses, pas de revente de données.</p></div>
         <div class="feat"><span class="n">Accès</span><h3>Droits par rôle</h3><p>Accès à la console limités par profil, avec journal des actions. Gestion des accès disponible dans la démonstration.</p></div>
       </div>
-      <p class="rv" style="margin-top:32px"><a class="link pu" href="securite.html">Principes de sécurité, flux et état d’avancement →</a></p>
+      <p class="rv" style="margin-top:32px"><a class="link pu" href="securite.html">Sécurité et données : flux, responsabilités, protections →</a></p>
     </div>
   </section>
 
@@ -416,7 +420,8 @@
         <h2>Démonstrations</h2>
         <ul>
           <li><a href="tableau-de-bord.html">Console bancaire</a></li>
-          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="espace-client.html">Application client</a></li>
+          <li><a href="api.html">Documentation API</a></li>
           <li><a href="securite.html">Sécurité et données</a></li>
           <li><a href="a-propos.html">À propos</a></li>
         </ul>

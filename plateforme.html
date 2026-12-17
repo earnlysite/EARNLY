@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co https://*.workers.dev; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plateforme Earnly — Console bancaire et espace client</title>
+<title>Plateforme Earnly — Console bancaire, application client et API</title>
 <meta name="description" content="Les interfaces de la plateforme Earnly : console de pilotage pour les banques et parcours client intégrable. Démonstrations interactives avec données fictives.">
 <link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/plateforme.html">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Plateforme Earnly — Console bancaire et espace client"><meta property="og:description" content="Les interfaces de la plateforme Earnly : console de pilotage pour les banques et parcours client intégrable. Démonstrations interactives avec données fictives.">
+<meta property="og:title" content="Plateforme Earnly — Console bancaire, application client et API"><meta property="og:description" content="Les interfaces de la plateforme Earnly : console de pilotage pour les banques et parcours client intégrable. Démonstrations interactives avec données fictives.">
 <meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/plateforme.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="earnly.css">
@@ -31,6 +31,7 @@
         <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
       </div>
       <a href="plateforme.html" data-nav="plateforme" aria-current="page">Plateforme</a>
+      <a href="api.html" data-nav="api">API</a>
       <a href="securite.html" data-nav="securite">Sécurité</a>
       <a href="a-propos.html" data-nav="a-propos">À propos</a>
     </nav>
@@ -47,6 +48,7 @@
   <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
   <div class="mnav-k">Découvrir</div>
   <a href="plateforme.html" data-nav="plateforme" aria-current="page">Plateforme et démonstrations</a>
+  <a href="api.html" data-nav="api">Documentation API</a>
   <a href="securite.html" data-nav="securite">Sécurité et données</a>
   <a href="a-propos.html" data-nav="a-propos">À propos</a>
   <a href="contact.html" data-nav="contact">Contact</a>
@@ -59,10 +61,10 @@
 
 <main id="main">
 
-  <section class="page-hd"><div class="w"><span class="eyebrow pu"><i></i>Plateforme</span><h1 class="d2" style="max-width:20ch">Deux interfaces, un seul moteur de calcul.</h1><p class="lead">La console permet à la banque de piloter le service ; le parcours client s’intègre dans son application. Les deux reposent sur les mêmes règles : salaire acquis, plafond de 40 %, frais de 5,5 %.</p></div></section>
+  <section class="page-hd"><div class="w"><span class="eyebrow pu"><i></i>Plateforme</span><h1 class="d2" style="max-width:20ch">Trois outils, un seul moteur de calcul.</h1><p class="lead">La console pour piloter, l’application pour le client, l’API pour relier les deux aux systèmes de la banque. Tous appliquent les mêmes règles : salaire acquis, plafond de 40 %, frais de 5,5 %.</p></div></section>
 
   <section class="sec"><div class="w">
-    <div class="grid g2">
+    <div class="grid g3">
       <a class="panel panel-p rv" href="tableau-de-bord.html" style="text-decoration:none;display:flex;flex-direction:column;gap:14px">
         <span class="pill pu" style="align-self:flex-start">Pour la banque</span>
         <h2 class="h3">Console bancaire</h2>
@@ -72,24 +74,31 @@
       </a>
       <a class="panel panel-p rv" href="espace-client.html" style="text-decoration:none;display:flex;flex-direction:column;gap:14px">
         <span class="pill gr" style="align-self:flex-start">Pour l’utilisateur</span>
-        <h2 class="h3">Espace client</h2>
+        <h2 class="h3">Application client</h2>
         <p class="muted">Le parcours tel qu’il apparaîtrait dans l’application d’une banque : consultation, demande, confirmation, historique et remboursements.</p>
         <ul class="list-check "><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Salaire acquis et montant disponible en temps réel</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Frais et montant remboursé affichés avant validation</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Double confirmation de chaque avance</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Historique, remboursements et paramètres</span></li></ul>
         <span class="go link gr" style="margin-top:auto;align-self:flex-start">Ouvrir la démonstration →</span>
+      </a>
+          <a class="panel panel-p rv" href="api.html" style="text-decoration:none;display:flex;flex-direction:column;gap:14px">
+        <span class="pill bl" style="align-self:flex-start">Pour les équipes techniques</span>
+        <h2 class="h3">API d’intégration</h2>
+        <p class="muted">Le parcours complet en 7 appels : profil de paie, disponible, devis, avance, versement, remboursement, rapports.</p>
+        <ul class="list-check"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Référence des 11 points d’accès avec exemples</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Webhooks et gestion des erreurs</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg><span>Bac à sable interactif dans le navigateur</span></li></ul>
+        <span class="go link" style="margin-top:auto;align-self:flex-start">Lire la documentation →</span>
       </a>
     </div>
   </div></section>
 
   <section class="sec bg-soft" aria-labelledby="st-t"><div class="w">
-    <div class="hd rv"><span class="eyebrow">État d’avancement</span><h2 id="st-t" class="d2">Ce qui fonctionne, et ce qui reste à connecter.</h2><p class="lead">Nous distinguons clairement la démonstration de l’intégration réelle, qui se construit avec chaque banque partenaire.</p></div>
+    <div class="hd rv"><span class="eyebrow">État d’avancement</span><h2 id="st-t" class="d2">Où en est chaque composant.</h2><p class="lead">Nous distinguons clairement la démonstration de l’intégration réelle, qui se construit avec chaque banque partenaire.</p></div>
     <div class="tbl-wrap rv"><table class="tbl cmp">
       <thead><tr><th scope="col">Composant</th><th scope="col">Description</th><th scope="col">État</th></tr></thead>
       <tbody>
         <tr><td>Moteur de calcul</td><td>Salaire acquis, plafond, frais et répartition, validation des demandes. Testé automatiquement.</td><td><span class="pill gr">Opérationnel</span></td></tr>
         <tr><td>Simulateur public</td><td>Calcul en direct dans le navigateur, sans transmission de données.</td><td><span class="pill gr">Opérationnel</span></td></tr>
         <tr><td>Console bancaire</td><td>Interface complète sur un jeu de données fictif généré dans le navigateur.</td><td><span class="pill bl">Démonstration</span></td></tr>
-        <tr><td>Espace client</td><td>Parcours complet, enregistré localement dans le navigateur.</td><td><span class="pill bl">Démonstration</span></td></tr>
-        <tr><td>API d’intégration bancaire</td><td>Échange des données de salaire, d’éligibilité, de versement et de remboursement avec les systèmes de la banque.</td><td><span class="pill am">À spécifier avec la banque</span></td></tr>
+        <tr><td>Application client</td><td>Parcours complet, enregistré localement dans le navigateur.</td><td><span class="pill bl">Démonstration</span></td></tr>
+        <tr><td><a href="api.html">API d’intégration bancaire</a></td><td>Spécification v0.9 documentée, avec bac à sable. Ouverture en environnement de test avec chaque banque partenaire.</td><td><span class="pill am">Spécification</span></td></tr>
       </tbody>
     </table></div>
   </div></section>
@@ -119,7 +128,8 @@
         <h2>Démonstrations</h2>
         <ul>
           <li><a href="tableau-de-bord.html">Console bancaire</a></li>
-          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="espace-client.html">Application client</a></li>
+          <li><a href="api.html">Documentation API</a></li>
           <li><a href="securite.html">Sécurité et données</a></li>
           <li><a href="a-propos.html">À propos</a></li>
         </ul>

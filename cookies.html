@@ -31,6 +31,7 @@
         <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
       </div>
       <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="api.html" data-nav="api">API</a>
       <a href="securite.html" data-nav="securite">Sécurité</a>
       <a href="a-propos.html" data-nav="a-propos">À propos</a>
     </nav>
@@ -47,6 +48,7 @@
   <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
   <div class="mnav-k">Découvrir</div>
   <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="api.html" data-nav="api">Documentation API</a>
   <a href="securite.html" data-nav="securite">Sécurité et données</a>
   <a href="a-propos.html" data-nav="a-propos">À propos</a>
   <a href="contact.html" data-nav="contact">Contact</a>
@@ -59,7 +61,7 @@
 
 <main id="main">
   <section class="page-hd"><div class="w"><span class="eyebrow">Informations</span><h1 class="d2">Cookies et stockage local</h1><p class="sub">Aucun bandeau de consentement n’est nécessaire : le site n’utilise ni cookie publicitaire, ni outil de mesure d’audience, ni traceur tiers.</p><p class="xs muted">Dernière mise à jour : 11 décembre 2026</p></div></section>
-  <div class="w legal-grid is-light"><nav class="toc" aria-label="Sommaire"><a href="#s1">Cookies</a><a href="#s2">Stockage local du navigateur</a><a href="#s3">Mise en cache</a><a href="#s4">Supprimer ces données</a></nav><article class="prose"><h2 id="s1">1. Cookies</h2><p>Le Site ne dépose aucun cookie.</p><h2 id="s2">2. Stockage local du navigateur</h2><p>Pour que les démonstrations restent cohérentes d’une visite à l’autre, quelques informations techniques sont enregistrées dans votre navigateur, sur votre appareil uniquement. Elles ne sont jamais transmises.</p><div class="tbl-wrap" style="margin-top:14px"><table class="tbl cmp"><thead><tr><th>Clé</th><th>Usage</th><th>Type</th></tr></thead><tbody><tr><td class="mono">earnly.console.v2</td><td>Paramètres, accès et journal de la console de démonstration</td><td>Stockage local</td></tr><tr><td class="mono">earnly.client.v2</td><td>Profil et historique fictifs de l’espace client</td><td>Stockage local</td></tr><tr><td class="mono">earnly.chat</td><td>Conversation avec l’assistant, effacée à la fermeture de l’onglet</td><td>Stockage de session</td></tr></tbody></table></div><h2 id="s3">3. Mise en cache</h2><p>Un service worker conserve une copie des fichiers du Site pour accélérer le chargement et permettre un affichage hors ligne. Il ne contient aucune donnée personnelle.</p><h2 id="s4">4. Supprimer ces données</h2><p>Vous pouvez effacer ces informations à tout moment depuis les réglages de votre navigateur (données de site), ou avec le bouton ci-dessous.</p><p><button class="btn btn-o btn-s" type="button" onclick="try{localStorage.removeItem('earnly.console.v2');localStorage.removeItem('earnly.client.v2');sessionStorage.removeItem('earnly.chat');eaToast('Données de démonstration effacées de ce navigateur.')}catch(e){eaToast('Impossible d’accéder au stockage de ce navigateur.')}">Effacer les données de démonstration</button></p></article></div>
+  <div class="w legal-grid is-light"><nav class="toc" aria-label="Sommaire"><a href="#s1">Cookies</a><a href="#s2">Stockage local du navigateur</a><a href="#s3">Mise en cache</a><a href="#s4">Supprimer ces données</a></nav><article class="prose"><h2 id="s1">1. Cookies</h2><p>Le Site ne dépose aucun cookie.</p><h2 id="s2">2. Stockage local du navigateur</h2><p>Pour que les démonstrations restent cohérentes d’une visite à l’autre, quelques informations techniques sont enregistrées dans votre navigateur, sur votre appareil uniquement. Elles ne sont jamais transmises.</p><div class="tbl-wrap" style="margin-top:14px"><table class="tbl cmp"><thead><tr><th>Clé</th><th>Usage</th><th>Type</th></tr></thead><tbody><tr><td class="mono">earnly.console.v2</td><td>Paramètres, accès et journal de la console de démonstration</td><td>Stockage local</td></tr><tr><td class="mono">earnly.client.v2</td><td>Profil et historique fictifs de l’application client</td><td>Stockage local</td></tr><tr><td class="mono">earnly.chat</td><td>Conversation avec l’assistant, effacée à la fermeture de l’onglet</td><td>Stockage de session</td></tr></tbody></table></div><h2 id="s3">3. Mise en cache</h2><p>Un service worker conserve une copie des fichiers du Site pour accélérer le chargement et permettre un affichage hors ligne. Il ne contient aucune donnée personnelle.</p><h2 id="s4">4. Supprimer ces données</h2><p>Vous pouvez effacer ces informations à tout moment depuis les réglages de votre navigateur (données de site), ou avec le bouton ci-dessous.</p><p><button class="btn btn-o btn-s" type="button" onclick="try{localStorage.removeItem('earnly.console.v2');localStorage.removeItem('earnly.client.v2');sessionStorage.removeItem('earnly.chat');eaToast('Données de démonstration effacées de ce navigateur.')}catch(e){eaToast('Impossible d’accéder au stockage de ce navigateur.')}">Effacer les données de démonstration</button></p></article></div>
 </main>
 
 <!--@footer-->
@@ -83,7 +85,8 @@
         <h2>Démonstrations</h2>
         <ul>
           <li><a href="tableau-de-bord.html">Console bancaire</a></li>
-          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="espace-client.html">Application client</a></li>
+          <li><a href="api.html">Documentation API</a></li>
           <li><a href="securite.html">Sécurité et données</a></li>
           <li><a href="a-propos.html">À propos</a></li>
         </ul>

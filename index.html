@@ -33,6 +33,7 @@
         <a class="gr" href="utilisateurs.html" data-nav="utilisateurs">Utilisateurs</a>
       </div>
       <a href="plateforme.html" data-nav="plateforme">Plateforme</a>
+      <a href="api.html" data-nav="api">API</a>
       <a href="securite.html" data-nav="securite">Sécurité</a>
       <a href="a-propos.html" data-nav="a-propos">À propos</a>
     </nav>
@@ -49,6 +50,7 @@
   <a href="utilisateurs.html" data-nav="utilisateurs">Un utilisateur <span aria-hidden="true">→</span></a>
   <div class="mnav-k">Découvrir</div>
   <a href="plateforme.html" data-nav="plateforme">Plateforme et démonstrations</a>
+  <a href="api.html" data-nav="api">Documentation API</a>
   <a href="securite.html" data-nav="securite">Sécurité et données</a>
   <a href="a-propos.html" data-nav="a-propos">À propos</a>
   <a href="contact.html" data-nav="contact">Contact</a>
@@ -165,25 +167,14 @@
   <section class="sec" aria-labelledby="roles-t">
     <div class="w">
       <div class="hd rv">
-        <span class="eyebrow">Rôles</span>
-        <h2 id="roles-t" class="d2">Chacun son rôle, clairement délimité.</h2>
+        <span class="eyebrow">La plateforme</span>
+        <h2 id="roles-t" class="d2">Un service, trois rôles, trois outils.</h2>
+        <p class="lead">Chacun garde son rôle. Chaque outil se découvre en démonstration, avec des données fictives.</p>
       </div>
-      <div class="grid g3 rv">
-        <div class="feat"><span class="n">Banque partenaire</span><h3>Finance et distribue</h3><p>Finance intégralement les avances, entretient la relation avec son client, valide les conditions commerciales et perçoit 5 % du montant avancé.</p></div>
-        <div class="feat"><span class="n">Earnly</span><h3>Calcule, sécurise, suit</h3><p>Fournit le moteur de calcul, l’interface client intégrable, le suivi des opérations et la console de pilotage. Ne détient aucun fonds.</p></div>
-        <div class="feat"><span class="n">Utilisateur</span><h3>Décide en connaissance de cause</h3><p>Voit son salaire acquis, son plafond, les frais en euros et le montant remboursé avant de valider. Rien n’est automatique sans son accord.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-s">
-    <div class="w">
-      <div class="cta-band night rv">
-        <div>
-          <h2 class="d2" style="color:#fff">Voir la plateforme en fonctionnement.</h2>
-          <p class="sub" style="margin-top:12px">Console bancaire et espace client de démonstration, entièrement interactifs, avec des données fictives.</p>
-        </div>
-        <div class="actions"><a class="btn btn-pu btn-l" href="tableau-de-bord.html">Console bancaire</a><a class="btn btn-o btn-l" href="espace-client.html">Espace client</a></div>
+      <div class="grid g3 rv hub">
+        <a class="panel panel-p hub-c" href="espace-client.html"><span class="pill gr">L’utilisateur décide</span><h3>Application client</h3><p>Voit son salaire acquis, choisit un montant, lit les frais en euros, valide.</p><span class="link gr">Essayer l’application →</span></a>
+        <a class="panel panel-p hub-c" href="tableau-de-bord.html"><span class="pill pu">La banque finance et pilote</span><h3>Console bancaire</h3><p>Avances, remboursements, revenus (5 %), rentabilité et simulation annuelle.</p><span class="link pu">Ouvrir la console →</span></a>
+        <a class="panel panel-p hub-c" href="api.html"><span class="pill bl">Earnly calcule et relie</span><h3>API d’intégration</h3><p>Le parcours complet en 7 appels, documenté et testable dans un bac à sable.</p><span class="link">Lire la documentation →</span></a>
       </div>
     </div>
   </section>
@@ -210,7 +201,8 @@
         <h2>Démonstrations</h2>
         <ul>
           <li><a href="tableau-de-bord.html">Console bancaire</a></li>
-          <li><a href="espace-client.html">Espace client</a></li>
+          <li><a href="espace-client.html">Application client</a></li>
+          <li><a href="api.html">Documentation API</a></li>
           <li><a href="securite.html">Sécurité et données</a></li>
           <li><a href="a-propos.html">À propos</a></li>
         </ul>

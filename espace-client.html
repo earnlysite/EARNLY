@@ -56,6 +56,7 @@
               <button class="ea-btn" type="button" data-go="request" id="hCta">Demander un versement <span aria-hidden="true">→</span></button>
             </div>
 
+            <button type="button" class="ea-link" data-onb>Comment ça marche ? <span aria-hidden="true">→</span></button>
             <div class="ea-note"><b>Frais de service :</b> 5,5 % du montant demandé, affichés en euros avant toute validation. Remboursement automatique à la réception du salaire.</div>
 
             <div class="ea-card" id="hNext"></div>
@@ -86,6 +87,7 @@
           <!-- VERSEMENT -->
           <section class="scr" id="scr-request" aria-label="Demander un versement">
             <h2 class="ea-t">Demander un versement</h2>
+            <ol class="ea-steps" aria-label="Étapes"><li class="on">Montant</li><li id="stp2">Frais</li><li id="stp3">Confirmer</li></ol>
             <div class="ea-dark">
               <span class="ea-k">Montant accessible</span>
               <div class="ea-big" id="rAvail">—</div>
@@ -142,6 +144,14 @@
               <div class="arow"><span>Remboursement</span><b>À réception du salaire</b></div>
               <label class="check" style="margin-top:10px"><input type="checkbox" id="pNotif"><span>Me rappeler la date de prélèvement (démonstration)</span></label>
             </div>
+            <div class="ea-card ea-help">
+              <span class="ea-k">Aide</span>
+              <details><summary>Est-ce un crédit ?</summary><p>C’est une avance sur le salaire que vous avez déjà gagné ce mois-ci, plafonnée à 40 %. Elle est remboursée automatiquement à la paie.</p></details>
+              <details><summary>Combien ça coûte ?</summary><p>5,5 % du montant demandé, et rien d’autre : pas d’abonnement, pas d’intérêts. Exemple : 100 € coûtent 5,50 €.</p></details>
+              <details><summary>Quand suis-je prélevé ?</summary><p>Le jour où votre salaire arrive sur votre compte : l’avance et les frais sont prélevés en une fois.</p></details>
+              <details><summary>Puis-je faire plusieurs demandes ?</summary><p>Oui, tant que le total reste sous 40 % de votre salaire déjà gagné. Le montant accessible se met à jour après chaque demande.</p></details>
+              <button class="ea-btn ghost" type="button" data-onb>Revoir la présentation</button>
+            </div>
             <div class="ea-card">
               <span class="ea-k">Démonstration</span>
               <button class="ea-btn ghost" type="button" id="pPay">Simuler la réception du salaire</button>
@@ -159,6 +169,14 @@
         </nav>
 
         <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sheet-c" id="sheetC"></div></div>
+        <div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbT" hidden>
+          <div class="onb-slides" id="onbS">
+            <div class="onb-s on"><div class="onb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 19h36M15 6v8M33 6v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 28h6v6h-6z" fill="currentColor"/></svg></div><h2 id="onbT">Votre salaire se gagne chaque jour</h2><p>Chaque jour travaillé, une partie de votre salaire est acquise. L’application vous montre le montant déjà gagné depuis votre dernière paie.</p></div>
+            <div class="onb-s"><div class="onb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 7a17 17 0 0 1 15.6 10.2L24 24z" fill="currentColor"/></svg></div><h2>Jusqu’à 40 % disponibles</h2><p>Vous pouvez demander une partie de ce salaire déjà gagné, jusqu’à 40 %. La limite protège votre budget jusqu’à la paie.</p></div>
+            <div class="onb-s"><div class="onb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l9 9 19-20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Des frais clairs, un remboursement automatique</h2><p>5,5 % du montant, affichés en euros avant de valider. L’avance et les frais sont prélevés automatiquement à la réception de votre salaire.</p></div>
+          </div>
+          <div class="onb-f"><div class="onb-dots" id="onbD"><i class="on"></i><i></i><i></i></div><button type="button" class="onb-skip" id="onbSkip">Passer</button><button type="button" class="ea-btn gr onb-next" id="onbNext">Suivant</button></div>
+        </div>
       </div>
     </div>
   </div>

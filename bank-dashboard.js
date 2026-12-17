@@ -29,7 +29,7 @@
   var TABS = { overview: ['vue-generale', 'Vue générale', 'Activité de la période sélectionnée'], advances: ['avances', 'Avances', 'Historique et détail des avances distribuées'],
     repayments: ['remboursements', 'Remboursements', 'Suivi des montants récupérés et des opérations en attente'], finance: ['analyse', 'Analyse financière', 'Commissions générées et répartition des revenus'],
     profit: ['rentabilite', 'Rentabilité', 'Revenus, coût de financement et pertes de la période'], pilot: ['pilote', 'Pilote', 'Lecture d’un pilote fictif sur 12 semaines'],
-    sim: ['simulation', 'Simulation', 'Hypothèses de financement et de risque de la banque'], api: ['api', 'API et intégration', 'Points d’accès envisagés et événements transmis à la banque'],
+    sim: ['simulation', 'Simulation', 'Hypothèses de financement et de risque de la banque'], api: ['api', 'API et intégration', 'Bac à sable de l’API et événements transmis à la banque'],
     settings: ['parametres', 'Paramètres', 'Conditions, simulation et gestion des accès'] };
   function show(tab, push) {
     if (!TABS[tab]) tab = 'overview'; st.tab = tab;
@@ -40,6 +40,7 @@
     if (push !== false) history.replaceState(null, '', '#' + TABS[tab][0]);
     document.title = TABS[tab][1] + ' · Console bancaire Earnly (démonstration)';
     render();
+    if (help && help.classList.contains('open')) renderHelp();
   }
   document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); $('main').focus && window.scrollTo(0, 0); }); });
   document.querySelectorAll('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-goto')); }); });
@@ -429,47 +430,46 @@
   }
   SM.forEach(function (r) { r.addEventListener('input', function () { S.costRate = +smCost.value; S.lossRate = +smLoss.value; S.clients = +smClients.value; S.adopt = +smAdopt.value; S.freq = +smFreq.value; S.avg = +smAvg.value; save(); renderSimTab(); }); });
 
-  /* ---------- API ---------- */
-  var EP = [
-    { m: 'POST', p: '/v1/advances/quotes', t: 'Calculer le montant disponible et les frais', req: { customer_id: 'CL-48272', monthly_salary: 2400, days_elapsed: 14, already_advanced: 0, amount: 300 } },
-    { m: 'POST', p: '/v1/advances', t: 'Créer une avance après validation du client', req: { quote_id: 'qt_8f2c', customer_consent: true, idempotency_key: 'b2f1-7c9a' } },
-    { m: 'GET', p: '/v1/advances/AV-8553', t: 'Consulter une avance et son statut' },
-    { m: 'GET', p: '/v1/customers/CL-48272/balance', t: 'Salaire acquis et plafond d’un client' },
-    { m: 'POST', p: '/v1/repayments', t: 'Notifier le prélèvement à réception du salaire', req: { advance_id: 'AV-8553', amount: 316.5, collected_at: '2026-12-28' } },
-    { m: 'GET', p: '/v1/reports/fees?period=2026-11', t: 'Rapport de commissions d’une période' }
-  ];
-  var cur = 0;
-  function json(o) { return JSON.stringify(o, null, 2).replace(/"([^"]+)":/g, '<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g, ': <span class="s">"$1"</span>').replace(/: (-?\d+\.?\d*)/g, ': <span class="n">$1</span>').replace(/: (true|false|null)/g, ': <span class="b">$1</span>'); }
-  function apiRes(i) {
-    var q = E.quote({ salary: 2400, days: 14, amount: 300 });
-    var adv = { id: 'AV-8553', status: 'pending_repayment', amount: 300, fees: { total: q.fees.total, bank: q.fees.bank, earnly: q.fees.earnly }, net_received: q.netReceived, to_repay: q.toRepay, due_date: '2026-12-28' };
-    return [
-      { quote_id: 'qt_8f2c', earned_salary: q.earned, ceiling: q.ceiling, available: q.available, amount: 300, fees: { rate: 0.055, total: q.fees.total, bank: q.fees.bank, earnly: q.fees.earnly }, net_received: q.netReceived, to_repay: q.toRepay, valid: q.valid, expires_in: 600 },
-      Object.assign({}, adv, { created_at: '2026-12-11T09:41:00Z' }),
-      Object.assign({}, adv, { timeline: [{ event: 'advance.created', at: '2026-12-11T09:41:00Z' }, { event: 'advance.disbursed', at: '2026-12-11T09:41:03Z' }] }),
-      { customer_id: 'CL-48272', monthly_salary: 2400, days_elapsed: 14, earned_salary: q.earned, ceiling: q.ceiling, already_advanced: 0, available: q.available },
-      { repayment_id: 'rp_31d0', advance_id: 'AV-8553', amount: 316.5, status: 'succeeded', fee_split: { bank: q.fees.bank, earnly: q.fees.earnly } },
-      (function () { var a = D.aggregate(D.today - 29, D.today); return { period: 'derniers 30 jours (fictif)', advances: a.count, volume: a.advanced, fees_total: a.fees, bank_share: a.feesBank, earnly_share: a.feesEarnly }; })()
-    ][i];
-  }
+  /* ---------- API : bac à sable partagé (api.js) + journal des webhooks ---------- */
   function renderApi() {
-    $('apiList').innerHTML = EP.map(function (e, i) { return '<button type="button" data-ep="' + i + '" class="' + (i === cur ? 'on' : '') + '"><span class="m ' + e.m.toLowerCase() + '">' + e.m + '</span><span><code>' + esc(e.p) + '</code><small>' + esc(e.t) + '</small></span></button>'; }).join('');
-    var e = EP[cur];
-    $('apiTitle').innerHTML = '<span class="m ' + e.m.toLowerCase() + '">' + e.m + '</span> ' + esc(e.p);
-    var curl = 'curl -X ' + e.m + ' https://api.earnly.example' + e.p + ' \\\n  -H "Authorization: Bearer &lt;clé_banque&gt;"' + (e.req ? ' \\\n  -H "Content-Type: application/json" \\\n  -d \'' : '');
-    $('apiReq').innerHTML = '<span class="c">' + curl + '</span>' + (e.req ? json(e.req) + '\'' : '');
-    $('apiStatus').textContent = e.m === 'POST' && cur !== 0 ? '201 Created' : '200 OK';
-    $('apiRes').innerHTML = json(apiRes(cur));
     var ev = []; D.ops.slice(-40).forEach(function (o) {
       ev.push({ t: o.day, h: 9 + (+o.id.slice(3) % 9), n: 'advance.created', o: o.id, a: o.amount });
-      if (o.repaidDay != null) ev.push({ t: o.repaidDay, h: 7, n: 'repayment.succeeded', o: o.id, a: o.toRepay });
-      else if (D.statusAt(o) === 'late') ev.push({ t: o.due, h: 7, n: 'repayment.failed', o: o.id, a: o.toRepay });
+      if (o.repaidDay != null) ev.push({ t: o.repaidDay, h: 7, n: 'advance.repaid', o: o.id, a: o.toRepay });
+      else if (D.statusAt(o) === 'late') ev.push({ t: o.due + 1, h: 7, n: 'advance.late', o: o.id, a: o.toRepay });
     });
     ev.sort(function (x, y) { return y.t - x.t || y.h - x.h; });
-    $('apiLog').innerHTML = ev.slice(0, 12).map(function (x) { return '<tr><td class="mono">' + D.iso(x.t) + ' ' + String(x.h).padStart(2, '0') + ':' + String((x.a * 7) % 60 | 0).padStart(2, '0') + '</td><td><code class="ev ' + (x.n.indexOf('failed') > 0 ? 'bad' : x.n.indexOf('repay') === 0 ? 'ok' : '') + '">' + x.n + '</code></td><td class="mono">' + x.o + '</td><td class="r">' + F.eur(x.a) + '</td><td><span class="pill gr">200 · livré</span></td></tr>'; }).join('');
+    $('apiLog').innerHTML = ev.slice(0, 12).map(function (x) { return '<tr><td class="mono">' + D.iso(x.t) + ' ' + String(x.h).padStart(2, '0') + ':' + String((x.a * 7) % 60 | 0).padStart(2, '0') + '</td><td><code class="ev">' + x.n + '</code></td><td class="mono">' + x.o + '</td><td class="r">' + F.eur(x.a) + '</td><td><span class="pill gr">200 OK</span></td></tr>'; }).join('');
   }
-  $('apiList').addEventListener('click', function (e) { var b = e.target.closest('[data-ep]'); if (!b) return; cur = +b.getAttribute('data-ep'); renderApi(); });
-  $('apiCopy').addEventListener('click', function () { var t = $('apiReq').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { window.eaToast('Requête copiée.'); }, function () { window.eaToast('Copie impossible dans ce navigateur.'); }); });
+
+  /* ---------- Guide intégré ---------- */
+  var GUIDE = {
+    overview: ['L’essentiel de l’activité sur la période choisie.', ['Les 8 cartes résument volumes, remboursements et revenus. Le pourcentage compare à la période précédente de même durée.', 'Le « i » de chaque carte donne la définition exacte du chiffre.', 'Le graphique montre l’évolution des montants avancés et remboursés.'], ['Changer la période (7 j, 30 j, 90 j, 12 mois ou dates).', 'Cliquer une avance récente pour voir son détail.']],
+    advances: ['Toutes les avances versées, une par ligne.', ['Les cartes en haut totalisent les avances qui correspondent aux filtres.', 'Le statut indique où en est chaque avance : à rembourser, remboursée, en retard, impayée.', 'La colonne Rapprochement signale les remboursements à pointer en comptabilité.'], ['Rechercher un identifiant d’avance ou de client.', 'Filtrer par statut ou par montant, trier en cliquant un titre de colonne.', 'Cliquer une ligne pour le détail et l’historique.', 'Exporter la liste au format CSV.']],
+    repayments: ['Ce qui a été récupéré, ce qui est attendu, ce qui pose problème.', ['« En attente » : avances dont la date de paie n’est pas encore arrivée.', '« En retard » : date de paie dépassée depuis 30 jours au plus.', '« Impayés » : plus de 30 jours après la date de paie.', 'Le tableau des échéances annonce les montants attendus aux prochaines paies.'], ['Filtrer par situation avec les boutons au-dessus du tableau.', 'Cliquer une ligne pour le détail de l’avance.']],
+    finance: ['Les frais générés et leur répartition.', ['Frais de service = 5,5 % du montant avancé, payés par le client.', 'Répartition : 5 % pour la banque, 0,5 % pour Earnly.', '« Encaissés » : frais effectivement perçus grâce aux remboursements de la période.', 'La répartition par montant et par jour du cycle aide à comprendre les usages.'], ['Changer la période pour comparer les mois ou les semaines.']],
+    profit: ['Ce que le service rapporte réellement à la banque.', ['Résultat net = revenus banque (5 %) − coût de financement − pertes.', 'Le coût de financement dépend du taux annuel et de la durée moyenne d’une avance (environ 2 semaines).', 'Le bloc « pour 100 € avancés » montre la marge unitaire.'], ['Modifier le coût de financement et le taux de perte dans l’onglet Simulation.']],
+    pilot: ['La lecture d’un pilote de 12 semaines, semaine par semaine.', ['Chaque ligne donne les clients actifs, les avances, le volume et le taux de remboursement à l’échéance.', 'Les objectifs comparent les résultats aux seuils de réussite d’un pilote.'], ['Utiliser ce tableau comme modèle de suivi pour un vrai pilote.']],
+    sim: ['Projeter une année selon vos propres hypothèses.', ['Base de clients × part d’utilisateurs × avances par an × montant moyen = volume annuel.', 'Les revenus, le coût de financement et les pertes en découlent ; le graphique montre la marge selon le taux de perte.'], ['Déplacer les curseurs : tout se recalcule immédiatement.', 'Vos réglages sont conservés dans ce navigateur.']],
+    api: ['Tester l’intégration technique sans écrire de code.', ['Les 7 étapes suivent le parcours réel : authentification, profil de paie, disponible, devis, avance, versement, remboursement.', 'Chaque réponse est calculée par le moteur Earnly ; les webhooks émis s’affichent à droite.'], ['Cliquer « Jouer tout le parcours », puis modifier un montant pour provoquer une erreur.', 'Ouvrir la documentation complète pour les détails et les exemples de code.']],
+    settings: ['Les règles du service et l’administration.', ['Les règles de calcul (40 %, 5,5 %, répartition 5 % / 0,5 %) sont fixes et appliquées partout.', 'La modalité de perception des frais se règle ici.', 'Le journal conserve les actions des administrateurs.'], ['Inviter un utilisateur et choisir son rôle (administrateur, analyste, lecture).']]
+  };
+  var GLOSS = [['Salaire acquis', 'Salaire mensuel × jours écoulés depuis la dernière paie ÷ 30.'], ['Plafond', '40 % du salaire acquis.'], ['Disponible', 'Plafond moins les avances en cours.'], ['Frais de service', '5,5 % du montant avancé, payés par le client : 5 % banque, 0,5 % Earnly.'], ['Échéance', 'Date de la paie suivante, où l’avance et les frais sont prélevés.'], ['Rapprochement', 'Pointage comptable d’un remboursement reçu avec l’avance correspondante.'], ['Webhook', 'Notification envoyée automatiquement au système de la banque à chaque changement d’état.']];
+  var help = $('help');
+  function renderHelp() {
+    var g = GUIDE[st.tab] || GUIDE.overview, li = function (a) { return '<ul class="help-l">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+    $('hTitle').textContent = TABS[st.tab][1];
+    $('hBody').innerHTML = '<p class="help-lead">' + g[0] + '</p><h3 class="help-h">Comment lire cet écran</h3>' + li(g[1]) + '<h3 class="help-h">Ce que vous pouvez faire</h3>' + li(g[2]) +
+      '<h3 class="help-h">Lexique</h3><dl class="help-g">' + GLOSS.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' +
+      '<p class="xs muted" style="margin-top:18px">Toutes les données de cette console sont fictives.</p>';
+  }
+  function openHelp() { renderHelp(); help.classList.add('open'); help.setAttribute('aria-hidden', 'false'); help.querySelector('.x').focus({ preventScroll: true }); }
+  function closeHelp() { help.classList.remove('open'); help.setAttribute('aria-hidden', 'true'); }
+  $('helpBtn').addEventListener('click', openHelp);
+  help.addEventListener('click', function (e) { if (e.target.closest('[data-hclose]')) closeHelp(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && help.classList.contains('open')) closeHelp(); });
+  try { if (!localStorage.getItem('earnly.console.welcome')) $('welcome').hidden = false; } catch (e) {}
+  $('welcomeOk').addEventListener('click', function () { $('welcome').hidden = true; try { localStorage.setItem('earnly.console.welcome', '1'); } catch (e) {} });
+  $('welcomeGuide').addEventListener('click', openHelp);
 
   /* ---------- Rendu ---------- */
   function render() {

@@ -17,6 +17,7 @@
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
 <link rel="stylesheet" href="earnly.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="api.css">
 <link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="anim.css">
 </head>
@@ -42,7 +43,7 @@
       <button role="tab" id="t-api" aria-controls="v-api" aria-selected="false" data-tab="api"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg>API et intégration</button>
       <span class="k">Administration</span>
       <button role="tab" id="t-settings" aria-controls="v-settings" aria-selected="false" data-tab="settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4M15.3 15.3l-1.4-1.4M6.1 6.1 4.7 4.7"/></svg>Paramètres</button>
-      <a class="site-link" href="espace-client.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg>Voir l’espace client</a>
+      <a class="site-link" href="espace-client.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg>Voir l’application client</a>
     </nav>
     <div class="side-foot">
       <span>Connecté en tant que <b>Utilisateur démo</b> · Administrateur</span>
@@ -56,6 +57,7 @@
         <h1 id="viewTitle">Vue générale</h1>
         <p id="viewSub">Activité de la période sélectionnée</p>
       </div>
+      <button type="button" class="btn btn-o btn-s help-btn" id="helpBtn" aria-controls="help"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.4M10 14.2v.1"/></svg>Guide</button>
       <div class="top-tools" id="periodTools">
         <div class="seg" role="group" aria-label="Période">
           <button type="button" data-period="7">7 j</button>
@@ -70,6 +72,10 @@
 
     <!-- Vue générale -->
     <section class="view on" id="v-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="welcome" id="welcome" hidden>
+        <div><b>Bienvenue dans la console de démonstration.</b><span>Elle simule une banque fictive de 4 000 000 de clients. Choisissez une période en haut à droite, parcourez les onglets à gauche, et ouvrez le <b>Guide</b> pour l’explication de chaque écran.</span></div>
+        <div class="welcome-a"><button type="button" class="btn btn-pu btn-s" id="welcomeGuide">Ouvrir le guide</button><button type="button" class="btn btn-o btn-s" id="welcomeOk">J’ai compris</button></div>
+      </div>
       <div class="kpis" id="ovKpis"></div>
       <div class="cols">
         <div class="card">
@@ -234,16 +240,8 @@
 
     <!-- API -->
     <section class="view" id="v-api" role="tabpanel" aria-labelledby="t-api">
-      <div class="callout pu" style="margin-bottom:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg><span><b>Spécification préliminaire.</b> L’API n’est pas publiée : ces exemples décrivent l’intégration envisagée, à finaliser avec la banque partenaire. Les réponses sont calculées par le moteur Earnly.</span></div>
-      <div class="api">
-        <nav class="api-list" aria-label="Points d’accès" id="apiList"></nav>
-        <div class="api-code">
-          <div class="api-bar"><span id="apiTitle">—</span><button class="btn btn-xs api-copy" type="button" id="apiCopy">Copier</button></div>
-          <pre id="apiReq"></pre>
-          <div class="api-bar sub"><span>Réponse</span><span class="pill gr" id="apiStatus">200</span></div>
-          <pre id="apiRes"></pre>
-        </div>
-      </div>
+      <div class="api-lead"><p><b>Intégration en 7 appels.</b> Testez ici le parcours complet de l’API, calculé par le moteur Earnly dans votre navigateur. Spécification préliminaire : l’API sera ouverte avec chaque banque partenaire, d’abord en environnement de test.</p><a class="btn btn-pu btn-s" href="api.html" target="_top">Documentation complète →</a></div>
+      <div data-api-play></div>
       <div class="card mt"><div class="card-h"><div><h2>Journal des événements (webhooks)</h2><p>Notifications envoyées au système de la banque · dernières opérations fictives</p></div><span class="live"><i></i>Flux simulé</span></div>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Horodatage</th><th>Événement</th><th>Objet</th><th class="r">Montant</th><th>Livraison</th></tr></thead><tbody id="apiLog"></tbody></table></div>
       </div>
@@ -307,6 +305,13 @@
 </div>
 
 <!-- Détail d'une avance -->
+<div class="drawer" id="help" aria-hidden="true">
+  <div class="drawer-bg" data-hclose></div>
+  <div class="drawer-p" role="dialog" aria-modal="true" aria-labelledby="hTitle">
+    <div class="drawer-h"><div><span class="xs muted">Guide de la console</span><h2 id="hTitle" style="font-size:20px;margin-top:2px">—</h2></div><button class="x" type="button" data-hclose aria-label="Fermer le guide">×</button></div>
+    <div class="drawer-b" id="hBody"></div>
+  </div>
+</div>
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-bg" data-dclose></div>
   <div class="drawer-p" role="dialog" aria-modal="true" aria-labelledby="dTitle">
@@ -320,6 +325,7 @@
 <script src="site.js"></script>
 <script src="fx.js"></script>
 <script src="anim.js"></script>
+<script src="api.js"></script>
 <script src="bank-dashboard.js"></script>
 </body>
 </html>

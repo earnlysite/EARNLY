@@ -19,6 +19,8 @@
   var S;
   try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
   if (!S || !Array.isArray(S.users)) S = JSON.parse(JSON.stringify(DEF));
+  if (S.feeMode !== 'added' && S.feeMode !== 'deducted') S.feeMode = 'added'; // valeur corrompue : retour à la référence
+  if (!Array.isArray(S.audit)) S.audit = [];
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function log(msg) { S.audit.unshift({ t: Date.now(), m: msg }); S.audit = S.audit.slice(0, 30); save(); renderAudit(); }
 
@@ -341,6 +343,7 @@
   if (S.costRate == null) S.costRate = 3.5;   // coût de refinancement annuel, hypothèse modifiable
   if (S.lossRate == null) S.lossRate = 1;     // taux de perte de stress, hypothèse modifiable
   if (S.simV !== 2) { S.simV = 2; S.clients = D.BANK_CLIENTS; S.adopt = 12; S.freq = 8; S.avg = null; } // base de clients et hypothèses d'usage (fictives)
+  [['costRate', 3.5, 0, 10], ['lossRate', 1, 0, 10], ['clients', D.BANK_CLIENTS, 100000, 10000000], ['adopt', 12, 1, 50], ['freq', 8, 1, 24]].forEach(function (k) { var v = +S[k[0]]; S[k[0]] = isFinite(v) && v >= k[2] && v <= k[3] ? v : k[1]; });
   function avgDays(f, t) { var n = 0, d = 0; D.ops.forEach(function (o) { if (o.day >= f && o.day <= t) { n++; d += o.due - o.day; } }); return n ? d / n : 15; }
   function observedLoss() { var a = 0, u = 0; D.ops.forEach(function (o) { if (o.due <= D.today - 31) { a += o.amount; if (o.status === 'unpaid') u += o.amount; } }); return a ? u / a : 0; }
 

@@ -1,8 +1,9 @@
 /* Earnly : service worker (chargement rapide et affichage hors ligne).
-   Pages : réseau d'abord, cache en secours. Fichiers statiques : cache d'abord.
+   Réseau d'abord pour tout (pages et fichiers), cache seulement en secours hors ligne :
+   une mise à jour du site est toujours prise en compte immédiatement.
    Les envois de formulaires (POST, autres domaines) ne sont jamais interceptés.
    Après chaque modification du site, changez VERSION pour vider l'ancien cache. */
-const VERSION = 'earnly-v40';
+const VERSION = 'earnly-v41';
 const CORE = ['./', './index.html', './banques.html', './utilisateurs.html', './404.html',
   './earnly.css', './app.css', './core.js', './site.js',
   './simulator.js', './chatbot.js', './fx.css', './fx.js', './anim.css', './anim.js', './scene.js', './api.js', './api.css', './theme.css', './logo-light.png', './logo.png', './favicon.png'];
@@ -21,8 +22,8 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
     return;
   }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+  e.respondWith(fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return res;
-  })));
+  }).catch(() => caches.match(req, { ignoreSearch: true })));
 });

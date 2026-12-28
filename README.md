@@ -13,7 +13,7 @@ Earnly fournit aux banques l’infrastructure d’accès anticipé à la rémun�
 | Salaire acquis | salaire mensuel × jours écoulés / 30 |
 | Plafond d’avance | 40 % du salaire acquis, moins les avances déjà prises sur le cycle |
 | Frais de service | 5,5 % du montant avancé, supportés par l’utilisateur, affichés avant validation |
-| Répartition | 5 % banque partenaire · 0,5 % Earnly |
+| Répartition | 4,5 % banque partenaire · 1 % Earnly |
 | Facturation banque | aucun abonnement, aucune licence, aucun frais d’intégration |
 | Modalité de référence | l’utilisateur reçoit le montant demandé ; avance + frais remboursés à réception du salaire (modalité « frais retenus au versement » disponible en paramètre de simulation) |
 

@@ -117,7 +117,7 @@
   /* Bandeau défilant de principes (pages d'accueil des audiences) */
   var page = d.body.getAttribute('data-page');
   if (['accueil', 'banques', 'utilisateurs'].indexOf(page) >= 0) {
-    var items = ['Frais affichés avant toute validation', 'Plafond de 40 % du salaire acquis', 'Avances financées par la banque partenaire', '5 % pour la banque · 0,5 % pour Earnly', 'Aucun abonnement ni licence pour la banque', 'Remboursement automatique à la paie', 'Aucune revente de données', 'Intégré à l’application de la banque'];
+    var items = ['Frais affichés avant toute validation', 'Plafond de 40 % du salaire acquis', 'Avances financées par la banque partenaire', '4,5 % pour la banque · 1 % pour Earnly', 'Aucun abonnement ni licence pour la banque', 'Remboursement automatique à la paie', 'Aucune revente de données', 'Intégré à l’application de la banque'];
     var mq = d.createElement('div'); mq.className = 'fx-marquee'; mq.setAttribute('role', 'list'); mq.setAttribute('aria-label', 'Principes du service');
     var row = items.map(function (t) { return '<span role="listitem">' + t + '</span>'; }).join('');
     mq.innerHTML = '<div class="tr">' + row + '<div aria-hidden="true" style="display:contents">' + items.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div>';

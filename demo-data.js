@@ -1,7 +1,7 @@
 /* Earnly — jeu de données de DÉMONSTRATION (entièrement fictif).
  * Généré dans le navigateur à partir d'une graine fixe : aucune donnée réelle, aucune banque réelle.
  * Chaque avance respecte les règles du moteur (core.js) : montant ≤ 40 % du salaire acquis,
- * frais = 5,5 % (0,5 % Earnly + 5 % banque), remboursement à la date de paie.
+ * frais = 5,5 % (1 % Earnly + 4,5 % banque), remboursement à la date de paie.
  * À remplacer par l'API de la banque partenaire lors de l'intégration (voir README, « À connecter »).
  */
 (function (root) {

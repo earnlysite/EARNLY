@@ -16,7 +16,7 @@
   var STATUSES = [
     ['pending_disbursement', 'En attente de versement', 'Avance créée après accord du client ; la banque doit verser les fonds.'],
     ['disbursed', 'Versée, à rembourser', 'Fonds crédités sur le compte du client ; remboursement attendu à la date de paie.'],
-    ['repaid', 'Remboursée', 'Avance et frais prélevés à la paie. La commission est répartie (4,5 % banque, 1 % Earnly).'],
+    ['repaid', 'Remboursée', 'Avance et frais prélevés à la paie. La commission est répartie (5 % banque, 0,5 % Earnly).'],
     ['late', 'En retard', 'Date de paie dépassée depuis 30 jours au plus, remboursement non reçu.'],
     ['unpaid', 'Impayée', 'Date de paie dépassée depuis plus de 30 jours.'],
     ['cancelled', 'Annulée', 'Annulée avant le versement. Aucun frais.']
@@ -56,7 +56,7 @@
       when: 'À chaque ouverture de l’écran « avance » dans votre application.',
       path: [['customer_id', 'texte', true, 'Identifiant du client.']], pv: { customer_id: 'CL-48272' } },
     { id: 'quote', g: 'Avances', m: 'POST', p: '/v1/advances/quotes', t: 'Calculer un devis (frais et montant à rembourser)',
-      d: 'Calcule, pour un montant choisi par le client, les frais de 5,5 % (4,5 % banque, 1 % Earnly), le montant reçu et le montant prélevé à la paie. À afficher au client avant toute validation. Un devis est valable 15 minutes.',
+      d: 'Calcule, pour un montant choisi par le client, les frais de 5,5 % (5 % banque, 0,5 % Earnly), le montant reçu et le montant prélevé à la paie. À afficher au client avant toute validation. Un devis est valable 15 minutes.',
       when: 'Quand le client choisit ou modifie un montant.',
       body: [['customer_id', 'texte', true, 'Identifiant du client.'], ['amount', 'nombre (€)', true, 'Montant demandé par le client.']],
       ex: { customer_id: 'CL-48272', amount: 300 } },

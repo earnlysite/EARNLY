@@ -5,7 +5,7 @@
  * Règles métier validées (cahier des charges) :
  *  - Salaire acquis = salaire mensuel × jours écoulés / 30
  *  - Plafond d'avance = 40 % du salaire acquis
- *  - Frais de service = 5,5 % du montant avancé : 1 % Earnly + 4,5 % banque partenaire
+ *  - Frais de service = 5,5 % du montant avancé : 0,5 % Earnly + 5 % banque partenaire
  *  - Les frais sont affichés avant toute validation. Pas d'abonnement, de licence
  *    ni de frais d'intégration facturés à la banque.
  */
@@ -16,8 +16,8 @@
     DAYS_IN_CYCLE: 30,          // mois ramené par convention à 30 jours
     ADVANCE_CAP: 0.40,          // 40 % du salaire acquis
     FEE_TOTAL: 0.055,           // 5,5 % du montant avancé
-    FEE_EARNLY: 0.01,           // 1 % conservé par Earnly
-    FEE_BANK: 0.045,            // 4,5 % pour la banque partenaire
+    FEE_EARNLY: 0.005,          // 0,5 % conservé par Earnly
+    FEE_BANK: 0.05,             // 5 % pour la banque partenaire
     // Modalité de référence : l'utilisateur reçoit le montant demandé ; l'avance et les frais
     // sont remboursés en une fois à réception du salaire. Modalité à confirmer avec chaque banque.
     FEE_MODE: 'added'           // 'added' (frais ajoutés au remboursement) | 'deducted' (frais retenus sur le versement)

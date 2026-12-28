@@ -93,8 +93,8 @@
       kpi('Nombre d’avances', F.int(a.count), delta(a.count, p && p.count) + vs(p), '', 'Nombre d’avances validées et versées sur la période.') +
       kpi('Montants remboursés', F.eur(a.repaid, 0), F.int(a.repaidCount) + ' remboursements', '', 'Avances et frais récupérés sur la période, à la date de remboursement.') +
       kpi('En attente de remboursement', F.eur(a.outstanding, 0), F.int(a.outstandingCount) + ' avances avant échéance', '', 'Avances non encore arrivées à échéance à la date de fin (avance + frais).') +
-      kpi('Revenus banque (4,5 %)', F.eur(a.feesBank, 0), delta(a.feesBank, p && p.feesBank) + vs(p), 'pu', 'Part banque des frais générés par les avances de la période.') +
-      kpi('Revenus Earnly (1 %)', F.eur(a.feesEarnly, 0), 'Part technologique', '', 'Part Earnly des frais générés par les avances de la période.') +
+      kpi('Revenus banque (5 %)', F.eur(a.feesBank, 0), delta(a.feesBank, p && p.feesBank) + vs(p), 'pu', 'Part banque des frais générés par les avances de la période.') +
+      kpi('Revenus Earnly (0,5 %)', F.eur(a.feesEarnly, 0), 'Part technologique', '', 'Part Earnly des frais générés par les avances de la période.') +
       kpi('Clients actifs', F.int(a.activeClients), F.pct(a.activeClients / D.BANK_CLIENTS, 1) + ' des ' + F.int(D.BANK_CLIENTS) + ' clients', '', 'Clients distincts ayant obtenu au moins une avance sur la période, sur une base fictive de ' + F.int(D.BANK_CLIENTS) + ' clients.') +
       kpi('Montant moyen', F.eur(a.avg), 'Par avance', '', 'Volume avancé divisé par le nombre d’avances.');
     var s = D.series(st.f, st.t);
@@ -112,7 +112,7 @@
     var tot = a.fees || 1;
     return '<div class="small muted">Frais générés</div><div style="font-size:28px;font-weight:680;letter-spacing:-.02em;margin-top:4px" class="num">' + F.eur(a.fees) + '</div>' +
       '<div class="bar" style="height:12px;margin-top:14px" role="img" aria-label="Part banque ' + F.eur(a.feesBank) + ', part Earnly ' + F.eur(a.feesEarnly) + '"><i class="b-pu" style="width:' + (a.feesBank / tot * 100) + '%"></i><i class="b-ink" style="width:' + (a.feesEarnly / tot * 100) + '%"></i></div>' +
-      '<div class="rows" style="margin-top:16px"><div><span>Part banque (4,5 % du montant avancé)</span><b style="color:var(--pu)">' + F.eur(a.feesBank) + '</b></div><div><span>Part Earnly (1 %)</span><b>' + F.eur(a.feesEarnly) + '</b></div><div><span>Volume avancé</span><b>' + F.eur(a.advanced) + '</b></div><div><span>Contrôle : frais / volume</span><b>' + (a.advanced ? F.pct(a.fees / a.advanced, 2) : '—') + '</b></div></div>';
+      '<div class="rows" style="margin-top:16px"><div><span>Part banque (5 % du montant avancé)</span><b style="color:var(--pu)">' + F.eur(a.feesBank) + '</b></div><div><span>Part Earnly (0,5 %)</span><b>' + F.eur(a.feesEarnly) + '</b></div><div><span>Volume avancé</span><b>' + F.eur(a.advanced) + '</b></div><div><span>Contrôle : frais / volume</span><b>' + (a.advanced ? F.pct(a.fees / a.advanced, 2) : '—') + '</b></div></div>';
   }
 
   /* ---------- Avances ---------- */
@@ -205,8 +205,8 @@
       '<div class="sub-row"><span>Utilisation du plafond</span><b>' + F.pct(o.amount / q.ceiling, 0) + (o.amount <= q.ceiling ? ' · conforme' : ' · hors plafond') + '</b></div></div>' +
       '<h3 class="h4" style="margin-top:24px">Frais et répartition</h3><div class="rows" style="margin-top:10px">' +
       '<div><span>Frais de service (5,5 %)</span><b>' + F.eur(o.fee) + '</b></div>' +
-      '<div class="sub-row"><span>Part banque (4,5 %)</span><b style="color:var(--pu)">' + F.eur(o.feeBank) + '</b></div>' +
-      '<div class="sub-row"><span>Part Earnly (1 %)</span><b>' + F.eur(o.feeEarnly) + '</b></div>' +
+      '<div class="sub-row"><span>Part banque (5 %)</span><b style="color:var(--pu)">' + F.eur(o.feeBank) + '</b></div>' +
+      '<div class="sub-row"><span>Part Earnly (0,5 %)</span><b>' + F.eur(o.feeEarnly) + '</b></div>' +
       '<div class="tot"><span>Montant à rembourser</span><b>' + F.eur(o.toRepay) + '</b></div></div>' +
       '<h3 class="h4" style="margin-top:24px;margin-bottom:14px">Chronologie</h3><ul class="timeline">' + tl + '</ul>' +
       '<p class="xs muted" style="margin-top:8px">Opération fictive générée pour la démonstration.</p>';
@@ -263,8 +263,8 @@
     var a = D.aggregate(st.f, st.t), p = prevAgg(), s = D.series(st.f, st.t);
     $('finKpis').innerHTML =
       kpi('Frais générés', F.eur(a.fees, 0), delta(a.fees, p && p.fees) + vs(p), '', '5,5 % du montant des avances de la période.') +
-      kpi('Revenus banque', F.eur(a.feesBank, 0), 'Encaissés : ' + F.eur(a.collectedBank, 0), 'pu', 'Part banque (4,5 %) des frais générés ; « encaissés » = perçus via les remboursements de la période.') +
-      kpi('Revenus Earnly', F.eur(a.feesEarnly, 0), 'Encaissés : ' + F.eur(a.collectedEarnly, 0), '', 'Part Earnly (1 %) des frais générés.') +
+      kpi('Revenus banque', F.eur(a.feesBank, 0), 'Encaissés : ' + F.eur(a.collectedBank, 0), 'pu', 'Part banque (5 %) des frais générés ; « encaissés » = perçus via les remboursements de la période.') +
+      kpi('Revenus Earnly', F.eur(a.feesEarnly, 0), 'Encaissés : ' + F.eur(a.collectedEarnly, 0), '', 'Part Earnly (0,5 %) des frais générés.') +
       kpi('Volume avancé', F.eur(a.advanced, 0), F.int(a.count) + ' avances · moy. ' + F.eur(a.avg, 0));
     $('finChartSub').textContent = periodLabel() + ' · par ' + s.kind;
     $('finChart').innerHTML = D.barSVG(s.labels, [{ v: s.feesBank, c: '#7c3aed', n: 'Part banque' }, { v: s.feesEarnly, c: '#0f172a', n: 'Part Earnly' }], { stacked: true, label: 'Commissions par ' + s.kind });
@@ -354,8 +354,8 @@
     var loss = 0; D.ops.forEach(function (o) { if (o.day >= st.f && o.day <= st.t && D.statusAt(o, D.today) === 'unpaid') loss += o.amount * D.W; });
     loss = E.round2(loss);
     var net = E.round2(a.feesBank - cost - loss);
-    $('pfKpis').innerHTML = kpi('Revenus banque (4,5 %)', F.eur(a.feesBank, 0), F.int(a.count) + ' avances', 'pu') + kpi('Coût de financement', (cost ? '−' : '') + F.eur(cost, 0), S.costRate.toLocaleString('fr-FR') + ' % / an · ' + Math.round(dur) + ' j en moyenne') + kpi('Pertes constatées', (loss ? '−' : '') + F.eur(loss, 0), 'Impayés de plus de 30 jours') + kpi('Résultat net banque', F.eur(net, 0), a.advanced ? F.pct(net / a.advanced, 2) + ' du volume' : '—');
-    var rows = [['Volume avancé', 'Somme des avances émises', a.advanced, ''], ['Frais de service', 'Volume × 5,5 %', a.fees, ''], ['Part Earnly', 'Volume × 1 %', -a.feesEarnly, 'sub'], ['Revenus banque', 'Volume × 4,5 %', a.feesBank, 'tot'],
+    $('pfKpis').innerHTML = kpi('Revenus banque (5 %)', F.eur(a.feesBank, 0), F.int(a.count) + ' avances', 'pu') + kpi('Coût de financement', (cost ? '−' : '') + F.eur(cost, 0), S.costRate.toLocaleString('fr-FR') + ' % / an · ' + Math.round(dur) + ' j en moyenne') + kpi('Pertes constatées', (loss ? '−' : '') + F.eur(loss, 0), 'Impayés de plus de 30 jours') + kpi('Résultat net banque', F.eur(net, 0), a.advanced ? F.pct(net / a.advanced, 2) + ' du volume' : '—');
+    var rows = [['Volume avancé', 'Somme des avances émises', a.advanced, ''], ['Frais de service', 'Volume × 5,5 %', a.fees, ''], ['Part Earnly', 'Volume × 0,5 %', -a.feesEarnly, 'sub'], ['Revenus banque', 'Volume × 5 %', a.feesBank, 'tot'],
       ['Coût de financement', 'Volume × ' + S.costRate.toLocaleString('fr-FR') + ' % × ' + Math.round(dur) + ' j / 365', -cost, 'sub'], ['Pertes', 'Avances impayées au-delà de 30 jours', -loss, 'sub'], ['Résultat net banque', 'Revenus − financement − pertes', net, 'tot']];
     $('pfBody').innerHTML = rows.map(function (r) { return '<tr' + (r[3] === 'tot' ? ' style="background:var(--surface-2)"' : '') + '><td>' + (r[3] === 'tot' ? '<b>' + r[0] + '</b>' : r[0]) + '</td><td class="muted">' + r[1] + '</td><td class="r"><b' + (r[2] < 0 ? ' style="color:var(--red)"' : r[3] === 'tot' ? ' style="color:var(--p1)"' : '') + '>' + (r[2] < 0 ? '−' : '') + F.eur(Math.abs(r[2])) + '</b></td></tr>'; }).join('');
     var u = unit(S.costRate, E.round2(observedLoss() * 100), dur);
@@ -378,7 +378,7 @@
     for (var w = 0; w < 12; w++) { var f = start + w * 7, t = f + 6, a = D.aggregate(f, t); W.push({ f: f, t: t, a: a }); }
     var tot = D.aggregate(start, D.today);
     var first = W[0].a, last = W[11].a;
-    $('plKpis').innerHTML = kpi('Clients actifs', F.int(tot.activeClients), 'Sur 12 semaines') + kpi('Avances', F.int(tot.count), 'Moyenne ' + F.eur(tot.avg, 0)) + kpi('Volume avancé', F.eur(tot.advanced, 0), delta(last.advanced, first.advanced) + ' semaine 12 vs 1') + kpi('Revenus banque', F.eur(tot.feesBank, 0), '4,5 % du volume', 'pu');
+    $('plKpis').innerHTML = kpi('Clients actifs', F.int(tot.activeClients), 'Sur 12 semaines') + kpi('Avances', F.int(tot.count), 'Moyenne ' + F.eur(tot.avg, 0)) + kpi('Volume avancé', F.eur(tot.advanced, 0), delta(last.advanced, first.advanced) + ' semaine 12 vs 1') + kpi('Revenus banque', F.eur(tot.feesBank, 0), '5 % du volume', 'pu');
     $('plChart').innerHTML = D.barSVG(W.map(function (x, i) { return 'S' + (i + 1); }), [{ v: W.map(function (x) { return x.a.advanced; }), c: '#7c3aed', n: 'Volume' }], { label: 'Volume avancé par semaine', ticks: 12 });
     var ontime = tot.dueCount ? tot.repaidOnTime / tot.dueCount : 0, lossObs = observedLoss();
     var goals = [['Remboursé à l’échéance', ontime, 0.95, F.pct(ontime, 1), '≥ 95 %'], ['Taux de perte observé', 1 - lossObs * 10, 0.9, F.pct(lossObs, 2), '≤ 1 %'], ['Part du plafond utilisée en moyenne', avgUse(start), 1, '≈ ' + F.pct(avgUse(start), 0), 'suivi'], ['Avances par client actif', Math.min(1, tot.count / Math.max(1, tot.activeClients) / 4), 1, (tot.count / Math.max(1, tot.activeClients)).toLocaleString('fr-FR', { maximumFractionDigits: 1 }), 'suivi']];
@@ -419,8 +419,8 @@
       '</div>' +
       '<div class="rows" style="margin-top:14px">' +
         row('Frais payés par les utilisateurs (5,5 %)', Y.fee) +
-        row('Part Earnly (1 %)', -Y.earnly, 'sub-row') +
-        row('Revenus banque (4,5 %)', Y.bank) +
+        row('Part Earnly (0,5 %)', -Y.earnly, 'sub-row') +
+        row('Revenus banque (5 %)', Y.bank) +
         row('Coût de financement (' + Math.round(dur) + ' j en moyenne)', -Y.cost, 'sub-row') +
         row('Pertes (' + nf(S.lossRate, 1) + ' %)', -Y.loss, 'sub-row') +
         row('Marge nette banque sur l’année', Y.net, 'tot') +
@@ -449,14 +449,14 @@
     overview: ['L’essentiel de l’activité sur la période choisie.', ['Les 8 cartes résument volumes, remboursements et revenus. Le pourcentage compare à la période précédente de même durée.', 'Le « i » de chaque carte donne la définition exacte du chiffre.', 'Le graphique montre l’évolution des montants avancés et remboursés.'], ['Changer la période (7 j, 30 j, 90 j, 12 mois ou dates).', 'Cliquer une avance récente pour voir son détail.']],
     advances: ['Toutes les avances versées, une par ligne.', ['Les cartes en haut totalisent les avances qui correspondent aux filtres.', 'Le statut indique où en est chaque avance : à rembourser, remboursée, en retard, impayée.', 'La colonne Rapprochement signale les remboursements à pointer en comptabilité.'], ['Rechercher un identifiant d’avance ou de client.', 'Filtrer par statut ou par montant, trier en cliquant un titre de colonne.', 'Cliquer une ligne pour le détail et l’historique.', 'Exporter la liste au format CSV.']],
     repayments: ['Ce qui a été récupéré, ce qui est attendu, ce qui pose problème.', ['« En attente » : avances dont la date de paie n’est pas encore arrivée.', '« En retard » : date de paie dépassée depuis 30 jours au plus.', '« Impayés » : plus de 30 jours après la date de paie.', 'Le tableau des échéances annonce les montants attendus aux prochaines paies.'], ['Filtrer par situation avec les boutons au-dessus du tableau.', 'Cliquer une ligne pour le détail de l’avance.']],
-    finance: ['Les frais générés et leur répartition.', ['Frais de service = 5,5 % du montant avancé, payés par le client.', 'Répartition : 4,5 % pour la banque, 1 % pour Earnly.', '« Encaissés » : frais effectivement perçus grâce aux remboursements de la période.', 'La répartition par montant et par jour du cycle aide à comprendre les usages.'], ['Changer la période pour comparer les mois ou les semaines.']],
-    profit: ['Ce que le service rapporte réellement à la banque.', ['Résultat net = revenus banque (4,5 %) − coût de financement − pertes.', 'Le coût de financement dépend du taux annuel et de la durée moyenne d’une avance (environ 2 semaines).', 'Le bloc « pour 100 € avancés » montre la marge unitaire.'], ['Modifier le coût de financement et le taux de perte dans l’onglet Simulation.']],
+    finance: ['Les frais générés et leur répartition.', ['Frais de service = 5,5 % du montant avancé, payés par le client.', 'Répartition : 5 % pour la banque, 0,5 % pour Earnly.', '« Encaissés » : frais effectivement perçus grâce aux remboursements de la période.', 'La répartition par montant et par jour du cycle aide à comprendre les usages.'], ['Changer la période pour comparer les mois ou les semaines.']],
+    profit: ['Ce que le service rapporte réellement à la banque.', ['Résultat net = revenus banque (5 %) − coût de financement − pertes.', 'Le coût de financement dépend du taux annuel et de la durée moyenne d’une avance (environ 2 semaines).', 'Le bloc « pour 100 € avancés » montre la marge unitaire.'], ['Modifier le coût de financement et le taux de perte dans l’onglet Simulation.']],
     pilot: ['La lecture d’un pilote de 12 semaines, semaine par semaine.', ['Chaque ligne donne les clients actifs, les avances, le volume et le taux de remboursement à l’échéance.', 'Les objectifs comparent les résultats aux seuils de réussite d’un pilote.'], ['Utiliser ce tableau comme modèle de suivi pour un vrai pilote.']],
     sim: ['Projeter une année selon vos propres hypothèses.', ['Base de clients × part d’utilisateurs × avances par an × montant moyen = volume annuel.', 'Les revenus, le coût de financement et les pertes en découlent ; le graphique montre la marge selon le taux de perte.'], ['Déplacer les curseurs : tout se recalcule immédiatement.', 'Vos réglages sont conservés dans ce navigateur.']],
     api: ['Tester l’intégration technique sans écrire de code.', ['Les 7 étapes suivent le parcours réel : authentification, profil de paie, disponible, devis, avance, versement, remboursement.', 'Chaque réponse est calculée par le moteur Earnly ; les webhooks émis s’affichent à droite.'], ['Cliquer « Jouer tout le parcours », puis modifier un montant pour provoquer une erreur.', 'Ouvrir la documentation complète pour les détails et les exemples de code.']],
-    settings: ['Les règles du service et l’administration.', ['Les règles de calcul (40 %, 5,5 %, répartition 4,5 % / 1 %) sont fixes et appliquées partout.', 'La modalité de perception des frais se règle ici.', 'Le journal conserve les actions des administrateurs.'], ['Inviter un utilisateur et choisir son rôle (administrateur, analyste, lecture).']]
+    settings: ['Les règles du service et l’administration.', ['Les règles de calcul (40 %, 5,5 %, répartition 5 % / 0,5 %) sont fixes et appliquées partout.', 'La modalité de perception des frais se règle ici.', 'Le journal conserve les actions des administrateurs.'], ['Inviter un utilisateur et choisir son rôle (administrateur, analyste, lecture).']]
   };
-  var GLOSS = [['Salaire acquis', 'Salaire mensuel × jours écoulés depuis la dernière paie ÷ 30.'], ['Plafond', '40 % du salaire acquis.'], ['Disponible', 'Plafond moins les avances en cours.'], ['Frais de service', '5,5 % du montant avancé, payés par le client : 4,5 % banque, 1 % Earnly.'], ['Échéance', 'Date de la paie suivante, où l’avance et les frais sont prélevés.'], ['Rapprochement', 'Pointage comptable d’un remboursement reçu avec l’avance correspondante.'], ['Webhook', 'Notification envoyée automatiquement au système de la banque à chaque changement d’état.']];
+  var GLOSS = [['Salaire acquis', 'Salaire mensuel × jours écoulés depuis la dernière paie ÷ 30.'], ['Plafond', '40 % du salaire acquis.'], ['Disponible', 'Plafond moins les avances en cours.'], ['Frais de service', '5,5 % du montant avancé, payés par le client : 5 % banque, 0,5 % Earnly.'], ['Échéance', 'Date de la paie suivante, où l’avance et les frais sont prélevés.'], ['Rapprochement', 'Pointage comptable d’un remboursement reçu avec l’avance correspondante.'], ['Webhook', 'Notification envoyée automatiquement au système de la banque à chaque changement d’état.']];
   var help = $('help');
   function renderHelp() {
     var g = GUIDE[st.tab] || GUIDE.overview, li = function (a) { return '<ul class="help-l">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };

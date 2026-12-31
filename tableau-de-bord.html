@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Console bancaire Earnly — Démonstration (données fictives)</title>
-<meta name="description" content="Démonstration interactive de la console de pilotage Earnly pour les banques : avances, remboursements, analyse financière et paramètres. Données entièrement fictives.">
+<meta name="description" content="Démonstration interactive de la console de pilotage Earnly pour les banques : portefeuille, recouvrement, risque de crédit, trésorerie, comptabilité, contrôles et étude de rentabilité. Données entièrement fictives.">
 <link rel="canonical" href="https://earnlysite.github.io/EarnlyWS/tableau-de-bord.html">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Earnly"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Console bancaire Earnly — Démonstration">
-<meta property="og:description" content="Avances, remboursements, revenus et paramètres : la console de pilotage, en démonstration avec des données fictives.">
+<meta property="og:description" content="Risque, trésorerie, comptabilité, contrôles et rentabilité : la console de pilotage, en démonstration avec des données fictives.">
 <meta property="og:url" content="https://earnlysite.github.io/EarnlyWS/tableau-de-bord.html"><meta property="og:image" content="https://earnlysite.github.io/EarnlyWS/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="api.css?v=44">
 <link rel="stylesheet" href="fx.css?v=44">
 <link rel="stylesheet" href="anim.css?v=44">
+<link rel="stylesheet" href="console.css?v=45">
 </head>
 <body class="app" data-page="console">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -27,38 +28,33 @@
 <div class="shell">
   <aside class="side" aria-label="Navigation de la console">
     <div class="side-top">
-      <a class="brand" href="index.html" aria-label="Retour au site Earnly"><img src="logo.png" alt="Earnly" width="80" height="28"></a>
+      <a class="brand" href="index.html" target="_top" aria-label="Retour au site Earnly"><img src="logo-light.png" alt="Earnly" width="76" height="26"></a>
       <a class="btn btn-o btn-xs m-top" href="index.html">Quitter</a>
     </div>
     <div class="org"><span class="org-av" aria-hidden="true">BD</span><div><b>Banque de démonstration</b><span>Établissement fictif</span></div></div>
-    <nav class="side-nav" role="tablist" aria-label="Sections">
-      <span class="k">Pilotage</span>
-      <button role="tab" id="t-overview" aria-controls="v-overview" aria-selected="true" data-tab="overview"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>Vue générale</button>
-      <button role="tab" id="t-advances" aria-controls="v-advances" aria-selected="false" data-tab="advances"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>Avances</button>
-      <button role="tab" id="t-repayments" aria-controls="v-repayments" aria-selected="false" data-tab="repayments"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Remboursements</button>
-      <button role="tab" id="t-finance" aria-controls="v-finance" aria-selected="false" data-tab="finance"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17V9M8 17V4M13 17v-6M18 17H2"/></svg>Analyse financière</button>
-      <button role="tab" id="t-profit" aria-controls="v-profit" aria-selected="false" data-tab="profit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M12.5 7.5c-.6-.8-1.5-1.2-2.5-1.2-1.6 0-2.8 1-2.8 2.2 0 2.8 5.6 1.4 5.6 4.2 0 1.3-1.2 2.2-2.8 2.2-1.1 0-2.1-.5-2.6-1.3M10 4.5v11"/></svg>Rentabilité</button>
-      <button role="tab" id="t-pilot" aria-controls="v-pilot" aria-selected="false" data-tab="pilot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 17V3l11 4-11 4"/></svg>Pilote</button>
-      <button role="tab" id="t-sim" aria-controls="v-sim" aria-selected="false" data-tab="sim"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" fill="#fff"/><circle cx="13" cy="10" r="1.8" fill="#fff"/><circle cx="6" cy="15" r="1.8" fill="#fff"/></svg>Simulation</button>
-      <button role="tab" id="t-api" aria-controls="v-api" aria-selected="false" data-tab="api"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg>API et intégration</button>
-      <span class="k">Administration</span>
-      <button role="tab" id="t-settings" aria-controls="v-settings" aria-selected="false" data-tab="settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4M15.3 15.3l-1.4-1.4M6.1 6.1 4.7 4.7"/></svg>Paramètres</button>
-      <a class="site-link" href="espace-client.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg>Voir l’application client</a>
-    </nav>
+    <label class="role"><span>Menu adapté à</span><select id="role"></select></label>
+    <nav class="side-nav" id="nav" role="tablist" aria-orientation="vertical" aria-label="Écrans"></nav>
     <div class="side-foot">
-      <span>Connecté en tant que <b>Utilisateur démo</b> · Administrateur</span>
-      <a href="banques.html">← Retour à l’offre banques</a>
+      <span>Connecté : <b>Utilisateur démo</b></span>
+      <a href="banques.html">Retour à l’offre banques</a>
     </div>
   </aside>
 
   <main class="main" id="main">
+    <div class="bar-top">
+      <button type="button" class="find" id="findBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3 3"/></svg><span>Rechercher un écran, un client, une avance</span><kbd id="findKey">Ctrl K</kbd></button>
+      <span class="asof"><span>Situation arrêtée au </span><b id="asof"></b></span>
+      <span class="pill demo">Données fictives</span>
+      <button type="button" class="btn btn-o btn-s help-btn" id="helpBtn" aria-controls="help">Guide</button>
+    </div>
+    <div class="page">
     <div class="top">
       <div>
         <h1 id="viewTitle">Vue générale</h1>
-        <p id="viewSub">Activité de la période sélectionnée</p>
+        <p id="viewSub"></p>
       </div>
-      <button type="button" class="btn btn-o btn-s help-btn" id="helpBtn" aria-controls="help"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.4M10 14.2v.1"/></svg>Guide</button>
       <div class="top-tools" id="periodTools">
+        <div class="daterange" id="dateRange"><label>Du <input type="date" id="dFrom"></label><label>au <input type="date" id="dTo"></label></div>
         <div class="seg" role="group" aria-label="Période">
           <button type="button" data-period="7">7 j</button>
           <button type="button" data-period="30" aria-pressed="true">30 j</button>
@@ -66,42 +62,26 @@
           <button type="button" data-period="365">12 mois</button>
           <button type="button" data-period="custom">Dates</button>
         </div>
-        <div class="daterange" id="dateRange"><label>Du <input type="date" id="dFrom"></label><label>au <input type="date" id="dTo"></label></div>
       </div>
     </div>
 
-    <!-- Vue générale -->
-    <section class="view on" id="v-overview" role="tabpanel" aria-labelledby="t-overview">
-      <div class="welcome" id="welcome" hidden>
-        <div><b>Bienvenue dans la console de démonstration.</b><span>Elle simule une banque fictive de 4 000 000 de clients. Choisissez une période en haut à droite, parcourez les onglets à gauche, et ouvrez le <b>Guide</b> pour l’explication de chaque écran.</span></div>
-        <div class="welcome-a"><button type="button" class="btn btn-pu btn-s" id="welcomeGuide">Ouvrir le guide</button><button type="button" class="btn btn-o btn-s" id="welcomeOk">J’ai compris</button></div>
+    <section class="view" id="v-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="roles" id="welcome" hidden>
+        <h2>Quel est votre métier dans la banque ?</h2>
+        <p>La console adapte le menu à votre rôle et ouvre l’écran qui vous concerne. Vous pourrez changer à tout moment, en haut du menu. La banque présentée est fictive et compte 4 millions de clients.</p>
+        <div class="roles-g" id="roleCards"></div>
       </div>
-      <div class="kpis" id="ovKpis"></div>
-      <div class="cols">
-        <div class="card">
-          <div class="card-h"><div><h2>Évolution de l’activité</h2><p id="ovChartSub"></p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Montants avancés</span><span><i style="background:#22c68a"></i>Montants remboursés</span></div></div>
-          <div class="card-b" id="ovChart"></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h2>Encours à date de fin</h2></div>
-          <div class="card-b"><div class="slist" id="ovStatus"></div></div>
-        </div>
-      </div>
-      <div class="cols">
-        <div class="card">
-          <div class="card-h"><h2>Dernières avances</h2><button class="btn btn-g btn-xs" type="button" data-goto="advances">Tout voir →</button></div>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Référence</th><th>Date</th><th>Client</th><th class="r">Montant</th><th class="r">Frais</th><th>Statut</th></tr></thead><tbody id="ovRecent"></tbody></table></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h2>Répartition des frais générés</h2></div>
-          <div class="card-b" id="ovSplit"></div>
-        </div>
-      </div>
+      <div class="strip" id="ovStrip"></div>
+      <div class="cols w32"><div class="card"><div class="card-h"><div><h2>À traiter aujourd’hui</h2><p>Ce qui demande une action ou une décision</p></div></div><div class="wq" id="ovQueue"></div></div><div class="card"><div class="card-h"><div><h2>Qualité de l’encours</h2><p id="ovQSub"></p></div><button class="btn btn-g btn-xs" type="button" data-goto="risk">Voir le risque</button></div><div class="card-b" id="ovQual"></div></div></div>
+      <div class="cols"><div class="card"><div class="card-h"><div><h2>Avances versées et remboursements reçus</h2><p id="ovChartSub"></p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Versé aux clients</span><span><i style="background:#0f9d6a"></i>Remboursé</span></div></div><div class="card-b"><div class="cv" id="ovChart"></div></div></div><div class="card"><div class="card-h"><div><h2>Résultat du service</h2><p id="ovResSub"></p></div><button class="btn btn-g btn-xs" type="button" data-goto="profit">Voir le détail</button></div><div class="card-b" id="ovCasc"></div></div></div>
     </section>
-
-    <!-- Avances -->
+    <section class="view" id="v-reports" role="tabpanel" aria-labelledby="t-reports">
+      <div class="cols w32">
+        <div class="paper" id="paper"></div>
+        <div class="no-print"><div class="card"><div class="card-h"><div><h2>Rapport de comité</h2><p>Une page A4, sur la période choisie</p></div></div><div class="card-b"><p class="small">Le rapport reprend les chiffres de la console : activité, résultat, qualité de l’encours et contrôles.</p><button class="btn btn-pu btn-s" type="button" id="repPrint" style="margin-top:12px">Imprimer ou enregistrer en PDF</button></div></div><div class="mt"><div class="card"><div class="card-h"><div><h2>Exports pour vos outils</h2><p>Fichiers CSV, séparateur point-virgule</p></div></div><div class="rep-l" id="repList"></div></div></div></div></div>
+    </section>
     <section class="view" id="v-advances" role="tabpanel" aria-labelledby="t-advances">
-      <div class="kpis" id="advKpis"></div>
+      <div class="strip" id="advKpis" style="--n:4"></div>
       <div class="card mt">
         <div class="filters">
           <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3 3"/></svg><span class="sr">Rechercher</span><input class="in" id="advQ" placeholder="Référence ou identifiant client"></label>
@@ -109,144 +89,81 @@
           <label><span class="sr">Montant minimum</span><input class="in num-in" id="advMin" inputmode="decimal" placeholder="Min €"></label>
           <label><span class="sr">Montant maximum</span><input class="in num-in" id="advMax" inputmode="decimal" placeholder="Max €"></label>
           <button class="btn btn-g btn-s" type="button" id="advReset">Réinitialiser</button>
-          <button class="btn btn-o btn-s" type="button" id="advCsv"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M3 13h10"/></svg>Exporter (CSV)</button>
+          <button class="btn btn-o btn-xs" type="button" id="advCsv">Exporter (CSV)</button>
         </div>
-        <div class="tbl-wrap">
-          <table class="tbl" id="advTable">
-            <thead><tr>
-              <th aria-sort="none"><button data-sort="id">Référence</button></th>
-              <th aria-sort="descending"><button data-sort="day">Date</button></th>
-              <th>Client</th>
-              <th class="r" aria-sort="none"><button data-sort="amount">Montant</button></th>
-              <th class="r">Frais</th><th class="r">Part banque</th><th class="r">Part Earnly</th>
-              <th aria-sort="none"><button data-sort="due">Échéance</button></th>
-              <th>Statut</th>
-              <th>Rapprochement</th>
-            </tr></thead>
-            <tbody id="advBody"></tbody>
-          </table>
-        </div>
+        <div class="tbl-wrap"><table class="tbl" id="advTable"><thead><tr>
+          <th aria-sort="none"><button data-sort="id">Référence</button></th><th aria-sort="descending"><button data-sort="day">Date</button></th><th>Client</th>
+          <th class="r" aria-sort="none"><button data-sort="amount">Montant</button></th><th>Plafond utilisé</th><th class="r">Frais client</th><th class="r">Part banque</th><th class="r">Part Earnly</th>
+          <th aria-sort="none"><button data-sort="due">Échéance</button></th><th>Statut</th></tr></thead><tbody id="advBody"></tbody></table></div>
         <div class="tbl-foot"><span id="advInfo"></span><div class="pager"><button class="btn btn-o btn-xs" type="button" id="advPrev">Précédent</button><span id="advPage"></span><button class="btn btn-o btn-xs" type="button" id="advNext">Suivant</button></div></div>
       </div>
     </section>
-
-    <!-- Remboursements -->
     <section class="view" id="v-repayments" role="tabpanel" aria-labelledby="t-repayments">
-      <div class="kpis k5" id="repKpis"></div>
-      <div class="cols">
-        <div class="card">
-          <div class="card-h"><div><h2>Remboursements reçus</h2><p>Montants récupérés (avance + frais) sur la période</p></div></div>
-          <div class="card-b" id="repChart"></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><div><h2>Prochaines échéances</h2><p>Remboursements attendus aux dates de paie</p></div></div>
-          <div class="tbl-wrap"><table class="tbl" style="min-width:0"><thead><tr><th>Date de paie</th><th class="r">Avances</th><th class="r">À récupérer</th></tr></thead><tbody id="repUpcoming"></tbody></table></div>
-        </div>
-      </div>
-      <div class="card mt">
-        <div class="card-h"><div><h2>Suivi des remboursements</h2><p>Avances arrivées à échéance sur la période, et opérations en attente</p></div>
-          <div class="seg" role="group" aria-label="Filtrer les remboursements" id="repSeg">
-            <button type="button" data-rf="all" aria-pressed="true">Tous</button>
-            <button type="button" data-rf="repaid">Remboursés</button>
-            <button type="button" data-rf="pending">En attente</button>
-            <button type="button" data-rf="late">En retard</button>
-            <button type="button" data-rf="unpaid">Impayés</button>
-          </div>
-        </div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Référence</th><th>Client</th><th>Échéance</th><th class="r">À rembourser</th><th>Remboursé le</th><th class="r">Montant récupéré</th><th>Statut</th></tr></thead><tbody id="repBody"></tbody></table></div>
-        <div class="tbl-foot"><span id="repInfo"></span><div class="pager"><button class="btn btn-o btn-xs" type="button" id="repPrev">Précédent</button><span id="repPage"></span><button class="btn btn-o btn-xs" type="button" id="repNext">Suivant</button></div></div>
-      </div>
+      <div class="strip" id="repKpis" style="--n:5"></div>
+      <div class="cols"><div class="card"><div class="card-h"><div><h2>Remboursements reçus</h2><p>Capital et frais prélevés à la paie</p></div></div><div class="card-b"><div class="cv" id="repChart"></div></div></div><div class="card"><div class="card-h"><div><h2>Prochaines échéances</h2><p>Prélèvements attendus aux dates de paie</p></div></div><div class="tbl-wrap"><table class="tbl " style="min-width:0"><thead><tr><th>Date de paie</th><th class="r">Avances</th><th class="r">À prélever</th></tr></thead><tbody id="repUpcoming"></tbody></table></div></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Suivi des remboursements</h2><p>Échéances de la période et opérations encore ouvertes</p></div><div class="seg" role="group" aria-label="Filtrer les remboursements"><button type="button" data-rf="all" aria-pressed="true">Tous</button><button type="button" data-rf="recon">À rapprocher</button><button type="button" data-rf="repaid">Remboursés</button><button type="button" data-rf="pending">À venir</button><button type="button" data-rf="late">En retard</button></div></div><div class="bulk" id="rcBulk" hidden><b id="rcTxt"></b><button class="btn btn-pu btn-xs" type="button" id="rcAll">Tout rapprocher</button></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Référence</th><th>Client</th><th>Échéance</th><th class="r">À rembourser</th><th>Reçu le</th><th class="r">Montant reçu</th><th>Statut</th><th>Rapprochement</th></tr></thead><tbody id="repBody"></tbody></table></div><div class="tbl-foot"><span id="repInfo"></span><div class="pager"><button class="btn btn-o btn-xs" type="button" id="repPrev">Précédent</button><span id="repPage"></span><button class="btn btn-o btn-xs" type="button" id="repNext">Suivant</button></div></div></div>
     </section>
-
-    <!-- Analyse financière -->
-    <section class="view" id="v-finance" role="tabpanel" aria-labelledby="t-finance">
-      <div class="kpis" id="finKpis"></div>
-      <div class="cols">
-        <div class="card">
-          <div class="card-h"><div><h2>Commissions générées</h2><p id="finChartSub"></p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Part banque (5 %)</span><span><i style="background:#0f172a"></i>Part Earnly (0,5 %)</span></div></div>
-          <div class="card-b" id="finChart"></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h2>Répartition des revenus</h2></div>
-          <div class="card-b" id="finSplit"></div>
-        </div>
-      </div>
-      <div class="cols eq">
-        <div class="card">
-          <div class="card-h"><div><h2>Répartition des montants avancés</h2><p>Nombre d’avances par tranche</p></div></div>
-          <div class="card-b"><div class="slist" id="finDist"></div></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><div><h2>Moment de la demande dans le cycle</h2><p>Avances selon les jours écoulés depuis la paie</p></div></div>
-          <div class="card-b" id="finCycle"></div>
-        </div>
-      </div>
-      <div class="card mt">
-        <div class="card-h"><div><h2>Volumes par période</h2><p id="finTblSub"></p></div><button class="btn btn-o btn-s" type="button" id="finCsv">Exporter (CSV)</button></div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Période</th><th class="r">Avances</th><th class="r">Volume avancé</th><th class="r">Montant moyen</th><th class="r">Frais générés</th><th class="r">Part banque</th><th class="r">Part Earnly</th><th class="r">Remboursé</th></tr></thead><tbody id="finBody"></tbody><tfoot id="finFoot"></tfoot></table></div>
-      </div>
+    <section class="view" id="v-collect" role="tabpanel" aria-labelledby="t-collect">
+      <div class="strip" id="colKpis" style="--n:5"></div>
+      <div class="card mt"><div class="card-h"><div><h2>Dossiers en retard</h2><p>Les plus récents d’abord : ce sont ceux qui se récupèrent le mieux</p></div><div class="seg" role="group" aria-label="Filtrer les dossiers"><button type="button" data-cf="all" aria-pressed="true">Tous</button><button type="button" data-cf="1">1 à 5 j</button><button type="button" data-cf="2">6 à 15 j</button><button type="button" data-cf="3">16 à 30 j</button><button type="button" data-cf="4">31 à 90 j</button><button type="button" data-cf="5">Plus de 90 j</button></div><button class="btn btn-o btn-xs" type="button" id="colCsv">Exporter (CSV)</button></div><div class="bulk" id="colBulk" hidden><b id="colSel"></b><button class="btn btn-o btn-xs" type="button" data-bulk="debit">Représenter le prélèvement</button><button class="btn btn-o btn-xs" type="button" data-bulk="msg">Relancer</button><button class="btn btn-o btn-xs" type="button" data-bulk="advisor">Confier au conseiller</button></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th><input type="checkbox" id="colAll" aria-label="Tout sélectionner sur la page"></th><th>Référence</th><th>Client</th><th>Échéance</th><th>Retard</th><th class="r">Reste dû</th><th>Phase</th><th>Étape en cours</th><th>Prochaine action</th></tr></thead><tbody id="colBody"></tbody></table></div><div class="tbl-foot"><span id="colInfo"></span><div class="pager"><button class="btn btn-o btn-xs" type="button" id="colPrev">Précédent</button><span id="colPage"></span><button class="btn btn-o btn-xs" type="button" id="colNext">Suivant</button></div></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Procédure appliquée</h2><p>Calendrier de démonstration, à aligner sur la politique de recouvrement de la banque</p></div></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Retard</th><th>Action</th><th>Responsable</th><th>Effet pour le client</th><th>Traitement du risque</th></tr></thead><tbody id="colProc"></tbody></table></div></div>
     </section>
-
-    <!-- Rentabilité -->
+    <section class="view" id="v-clients" role="tabpanel" aria-labelledby="t-clients">
+      <div class="strip" id="cliKpis" style="--n:4"></div>
+      <div class="card mt"><div class="filters"><label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3 3"/></svg><span class="sr">Rechercher un client</span><input class="in" id="cliQ" placeholder="Identifiant client"></label><div class="seg" role="group" aria-label="Filtrer les clients"><button type="button" data-kf="all" aria-pressed="true">Tous</button><button type="button" data-kf="open">Avance en cours</button><button type="button" data-kf="watch">Usage répété</button><button type="button" data-kf="late">En retard</button><button type="button" data-kf="off">Accès fermé</button></div></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Client</th><th class="r">Salaire domicilié</th><th>Paie</th><th class="r">Avances 12 mois</th><th class="r">Volume 12 mois</th><th>À l’échéance</th><th class="r">Encours</th><th class="r">Disponible</th><th>Situation</th></tr></thead><tbody id="cliBody"></tbody></table></div><div class="tbl-foot"><span id="cliInfo"></span><div class="pager"><button class="btn btn-o btn-xs" type="button" id="cliPrev">Précédent</button><span id="cliPage"></span><button class="btn btn-o btn-xs" type="button" id="cliNext">Suivant</button></div></div></div>
+      <p class="note">Usage répété : au moins une avance sur chacun des 6 derniers mois. Le client reste éligible ; l’indicateur aide à repérer une difficulté budgétaire et à proposer un rendez-vous.</p>
+    </section>
+    <section class="view" id="v-risk" role="tabpanel" aria-labelledby="t-risk">
+      <div class="strip" id="rkKpis" style="--n:5"></div>
+      <div class="mt"><div class="card"><div class="card-h"><div><h2>Encours par ancienneté de retard</h2><p id="rkSub"></p></div><button class="btn btn-g btn-xs" type="button" data-goto="settings">Modifier les taux</button></div><div class="tbl-wrap"><table class="tbl " style="min-width:620px"><thead><tr><th>Retard</th><th>Phase</th><th class="r">Avances</th><th class="r">Capital</th><th class="r">Part</th><th class="r">Taux</th><th class="r">Dépréciation</th></tr></thead><tbody id="rkBody"></tbody><tfoot id="rkFoot"></tfoot></table></div></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Impayés par génération d’échéance</h2><p>Part du capital encore due après l’échéance. Une ligne se lit de gauche à droite : elle montre la vitesse de récupération.</p></div><button class="btn btn-o btn-xs" type="button" id="rkCsv">Exporter (CSV)</button></div><div class="tbl-wrap"><table class="tbl heat"><thead><tr><th>Mois d’échéance</th><th class="r">Capital échu</th><th>Le jour même</th><th>Après 5 j</th><th>Après 15 j</th><th>Après 30 j</th><th>Après 60 j</th><th>Après 90 j</th></tr></thead><tbody id="rkVint"></tbody></table></div></div>
+      <p class="note" id="rkNote"></p>
+      <div class="mt"><div class="card"><div class="card-h"><div><h2>Impayés de plus de 30 jours par profil</h2><p>Part du capital, 12 derniers mois et plus</p></div></div><div class="card-b" id="rkSeg"></div></div></div>
+    </section>
+    <section class="view" id="v-controls" role="tabpanel" aria-labelledby="t-controls">
+      <div class="strip" id="ctKpis" style="--n:4"></div>
+      <div class="card mt"><div class="card-h"><div><h2>Contrôles permanents</h2><p id="ctSub"></p></div><div class="actions" style="gap:8px"><button class="btn btn-o btn-xs" type="button" id="ctRun">Relancer les contrôles</button><button class="btn btn-o btn-xs" type="button" id="ctCsv">Exporter (CSV)</button></div></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>N°</th><th>Contrôle</th><th>Règle vérifiée</th><th>Fréquence</th><th class="r">Population</th><th class="r">Anomalies</th><th>Résultat</th></tr></thead><tbody id="ctBody"></tbody></table></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Points à valider avant un lancement</h2><p>Liste de travail pour vos équipes. Earnly fournit les éléments, la banque décide.</p></div><span class="pill" id="dilCount"></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Sujet</th><th>Ce qui doit être tranché</th><th>Référence</th><th>Pilote</th><th>Avancement</th></tr></thead><tbody id="dilBody"></tbody></table></div></div>
+    </section>
+    <section class="view" id="v-treasury" role="tabpanel" aria-labelledby="t-treasury">
+      <div class="strip" id="trKpis" style="--n:5"></div>
+      <div class="card mt"><div class="card-h"><div><h2>Capital à financer</h2><p>60 derniers jours et projection à 30 jours</p></div><div class="ch-legend"><span><i class="l" style="background:#7c3aed"></i>Constaté</span><span><i class="l" style="background:#a78bfa"></i>Projeté</span></div></div><div class="card-b"><div class="cv" id="trChart"></div></div></div>
+      <div class="cols"><div class="card"><div class="card-h"><div><h2>Entrées et sorties prévues</h2><p>Par jour, 30 prochains jours</p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Avances à verser</span><span><i style="background:#0f9d6a"></i>Remboursements attendus</span></div></div><div class="card-b"><div class="cv" id="trFlow"></div></div></div><div class="card"><div class="card-h"><div><h2>Dates à surveiller</h2><p>Les plus fortes échéances du mois</p></div></div><div class="tbl-wrap"><table class="tbl " style="min-width:0"><thead><tr><th>Date de paie</th><th class="r">Entrée prévue</th><th class="r">Dont connue</th></tr></thead><tbody id="trPeaks"></tbody></table></div></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Prévision jour par jour</h2><p>14 prochains jours</p></div><button class="btn btn-o btn-xs" type="button" id="trCsv">Exporter (CSV)</button></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Date</th><th class="r">Avances à verser</th><th class="r">Remboursements attendus</th><th class="r">Solde du jour</th><th class="r">Capital à financer</th><th>Ligne utilisée</th></tr></thead><tbody id="trBody"></tbody></table></div></div>
+      <p class="note">Méthode : les échéances déjà connues sont reprises telles quelles ; les nouvelles avances rejouent l’activité des 28 derniers jours, au même jour de la semaine. Les remboursements sont diminués de la perte finale observée.</p>
+    </section>
+    <section class="view" id="v-ledger" role="tabpanel" aria-labelledby="t-ledger">
+      <div class="card"><div class="filters"><label class="small" for="lgDate" style="font-weight:600">Journée comptable</label><button class="btn btn-o btn-xs" type="button" id="lgPrev" aria-label="Jour précédent">←</button><input class="in" type="date" id="lgDate"><button class="btn btn-o btn-xs" type="button" id="lgNext" aria-label="Jour suivant">→</button><span id="lgOk" style="margin-left:auto"></span><button class="btn btn-o btn-xs" type="button" id="lgCsv">Exporter (CSV)</button></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Journal</th><th>Libellé et compte</th><th class="r">Débit</th><th class="r">Crédit</th></tr></thead><tbody id="lgBody"></tbody><tfoot id="lgFoot"></tfoot></table></div></div>
+      <div class="cols w32"><div class="card"><div class="card-h"><div><h2>Balance des comptes</h2><p id="lgBalSub"></p></div><button class="btn btn-o btn-xs" type="button" id="lgBalCsv">Exporter (CSV)</button></div><div class="tbl-wrap"><table class="tbl " style="min-width:600px"><thead><tr><th>Compte</th><th class="r">Débits</th><th class="r">Crédits</th><th class="r">Solde</th></tr></thead><tbody id="lgBal"></tbody></table></div></div><div class="card"><div class="card-h"><div><h2>Relevé mensuel Earnly</h2><p>0,5 % des avances, seule somme due à Earnly</p></div></div><div class="tbl-wrap"><table class="tbl " style="min-width:0"><thead><tr><th>Mois</th><th class="r">Volume</th><th class="r">Net à régler</th><th>Statut</th></tr></thead><tbody id="lgInv"></tbody></table></div></div></div>
+      <p class="note">Schéma proposé, à rattacher au plan de comptes de la banque. Hypothèse retenue : quand une créance passe en perte, la commission de la banque et la part Earnly sont annulées ensemble. Ce point est à fixer au contrat.</p>
+    </section>
     <section class="view" id="v-profit" role="tabpanel" aria-labelledby="t-profit">
-      <div class="kpis" id="pfKpis"></div>
-      <div class="cols">
-        <div class="card">
-          <div class="card-h"><div><h2>Compte de résultat de la période (banque)</h2><p>Calculé sur les avances émises pendant la période</p></div><span class="pill demo">Données fictives</span></div>
-          <div class="tbl-wrap"><table class="tbl" style="min-width:560px"><thead><tr><th>Poste</th><th>Calcul</th><th class="r">Montant</th></tr></thead><tbody id="pfBody"></tbody></table></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h2>De 100 € avancés…</h2></div>
-          <div class="card-b" id="pfUnit"></div>
-        </div>
-      </div>
-      <p class="xs muted mt">Le coût de financement et les pertes reposent sur les hypothèses de l’onglet Simulation. Des frais bruts ne sont pas un bénéfice.</p>
+      <div class="strip" id="pfKpis" style="--n:5"></div>
+      <div class="cols"><div class="card"><div class="card-h"><div><h2>Compte de résultat du service</h2><p id="pfSub"></p></div><button class="btn btn-o btn-xs" type="button" id="pfCsv">Exporter (CSV)</button></div><div class="tbl-wrap"><table class="tbl " style="min-width:620px"><thead><tr><th>Poste</th><th>Calcul</th><th class="r">Montant</th><th class="r">% du volume</th></tr></thead><tbody id="pfBody"></tbody></table></div></div><div class="card"><div class="card-h"><div><h2>Pour 100 € avancés</h2><p>Ce que paie le client et ce que garde la banque</p></div></div><div class="card-b" id="pfUnit"></div></div></div>
+      <div class="card mt"><div class="card-h"><div><h2>Résultat par mois</h2><p>Mois complets, avant frais généraux et impôt</p></div></div><div class="card-b"><div class="cv" id="pfChart"></div></div></div>
+      <p class="note">Résultat avant frais généraux, coût du projet et impôt. L’étude de rentabilité les ajoute. <button class="btn btn-g btn-xs" type="button" data-goto="sim">Ouvrir l’étude</button></p>
     </section>
-
-    <!-- Pilote -->
-    <section class="view" id="v-pilot" role="tabpanel" aria-labelledby="t-pilot">
-      <div class="callout am" style="margin-bottom:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 2 17h16L10 3Z"/><path d="M10 8v4M10 14.5v.1"/></svg><span><b>Pilote fictif.</b> Lecture sur 12 semaines du jeu de démonstration : aucune phase pilote réelle n’a eu lieu.</span></div>
-      <div class="kpis" id="plKpis"></div>
-      <div class="cols">
-        <div class="card"><div class="card-h"><div><h2>Évolution hebdomadaire</h2><p>Avances et volume par semaine</p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Volume avancé</span></div></div><div class="card-b" id="plChart"></div></div>
-        <div class="card"><div class="card-h"><h2>Critères de réussite</h2></div><div class="card-b"><div class="slist" id="plGoals"></div></div></div>
-      </div>
-      <div class="card mt"><div class="card-h"><h2>Indicateurs par semaine</h2></div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Semaine</th><th class="r">Clients actifs</th><th class="r">Avances</th><th class="r">Volume</th><th class="r">Montant moyen</th><th class="r">Revenus banque</th><th class="r">Remboursé à l’échéance</th></tr></thead><tbody id="plBody"></tbody></table></div>
-      </div>
+    <section class="view" id="v-finance" role="tabpanel" aria-labelledby="t-finance">
+      <div class="strip" id="finKpis" style="--n:4"></div>
+      <div class="cols"><div class="card"><div class="card-h"><div><h2>Commissions facturées</h2><p id="finChartSub"></p></div><div class="ch-legend"><span><i style="background:#7c3aed"></i>Part banque (5 %)</span><span><i style="background:#0f172a"></i>Part Earnly (0,5 %)</span></div></div><div class="card-b"><div class="cv" id="finChart"></div></div></div><div class="card"><div class="card-h"><div><h2>Montant des avances</h2><p>Nombre d’avances par tranche</p></div></div><div class="card-b"><div class="slist" id="finDist"></div></div></div></div>
+      <div class="cols" style="align-items:start"><div class="card"><div class="card-h"><div><h2>Volumes par période</h2><p id="finTblSub"></p></div><button class="btn btn-o btn-xs" type="button" id="finCsv">Exporter (CSV)</button></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Période</th><th class="r">Avances</th><th class="r">Volume</th><th class="r">Moyenne</th><th class="r">Part banque</th><th class="r">Part Earnly</th><th class="r">Remboursé</th></tr></thead><tbody id="finBody"></tbody><tfoot id="finFoot"></tfoot></table></div></div><div class="card"><div class="card-h"><div><h2>Moment de la demande</h2><p>Jours écoulés depuis la paie</p></div></div><div class="card-b"><div class="cv" id="finCycle"></div></div></div></div>
     </section>
-
-    <!-- Simulation -->
     <section class="view" id="v-sim" role="tabpanel" aria-labelledby="t-sim">
-      <div class="cols eq" style="margin-top:0">
-        <div class="card">
-          <div class="card-h"><div><h2>Hypothèses de la banque</h2><p>À remplacer par vos propres paramètres</p></div></div>
-          <div class="card-b" id="smIn" style="display:grid;gap:22px">
-            <div class="ctl"><div class="ctl-h"><label for="smCost">Coût de financement annuel</label><span class="ctl-v"><b id="smCostV">—</b></span></div><input id="smCost" class="range pu" type="range" min="0" max="10" step="0.1"></div>
-            <div class="ctl"><div class="ctl-h"><label for="smLoss">Taux de perte (stress)</label><span class="ctl-v"><b id="smLossV">—</b></span></div><input id="smLoss" class="range pu" type="range" min="0" max="10" step="0.1"><span class="xs muted">Part des montants avancés jamais remboursés. Observé sur la démonstration : <b id="smObs">—</b>.</span></div>
-            <div class="ctl"><div class="ctl-h"><label for="smClients">Base de clients de la banque (sur l’année)</label><span class="ctl-v"><b id="smClientsV">—</b></span></div><input id="smClients" class="range pu" type="range" min="100000" max="10000000" step="100000"><span class="xs muted">Base de référence de la simulation : 4 000 000 de clients (fictive).</span></div>
-            <div class="ctl"><div class="ctl-h"><label for="smAdopt">Part des clients utilisant le service dans l’année</label><span class="ctl-v"><b id="smAdoptV">—</b></span></div><input id="smAdopt" class="range pu" type="range" min="1" max="50" step="1"></div>
-            <div class="ctl"><div class="ctl-h"><label for="smFreq">Avances par utilisateur et par an</label><span class="ctl-v"><b id="smFreqV">—</b></span></div><input id="smFreq" class="range pu" type="range" min="1" max="24" step="1"></div>
-            <div class="ctl"><div class="ctl-h"><label for="smAvg">Montant moyen d’une avance</label><span class="ctl-v"><b id="smAvgV">—</b></span></div><input id="smAvg" class="range pu" type="range" min="50" max="600" step="10"><span class="xs muted">Moyenne observée sur la démonstration : <b id="smAvgObs">—</b>.</span></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h2>Résultat estimé</h2><span class="pill demo">Estimation</span></div>
-          <div class="card-b" id="smOut"></div>
-        </div>
-      </div>
-      <div class="card mt"><div class="card-h"><div><h2>Sensibilité de la marge banque</h2><p>Marge nette sur l’année selon le taux de perte</p></div></div><div class="card-b" id="smChart"></div></div>
+      <div class="cols eq"><div class="card"><div class="card-h"><div><h2>Vos hypothèses</h2><p>Partez d’un scénario, puis ajustez</p></div><div class="seg" role="group" aria-label="Scénario"><button type="button" data-sc="c" aria-pressed="true">Central</button><button type="button" data-sc="p">Prudent</button><button type="button" data-sc="a">Ambitieux</button></div></div><div class="card-b sim-f" id="smIn"></div></div><div class="stk"><div class="card"><div class="card-h"><div><h2>Ce que le service rapporte</h2><p>En année pleine, une fois l’usage installé</p></div><span class="pill demo">Estimation</span></div><div class="card-b" id="smOut"></div></div><div class="card"><div class="card-h"><div><h2>Si les hypothèses se dégradent</h2><p>Résultat annuel selon l’adoption et les pertes</p></div></div><div class="tbl-wrap"><table class="tbl heat" style="min-width:0" id="smHeat"></table></div></div></div></div>
+      <div class="mt"><div class="card"><div class="card-h"><div><h2>Résultat cumulé sur 3 ans</h2><p id="smCumSub"></p></div></div><div class="card-b"><div class="cv" id="smCum"></div></div></div></div>
+      <div class="next no-print"><div><b>Refaire cette étude avec vos données</b><p>Base de clients, taux internes, coûts informatiques : nous préparons le dossier avec vos équipes finance et risques.</p></div><div class="actions"><button class="btn btn-o btn-s" type="button" id="smCsv">Exporter l’étude (CSV)</button><a class="btn btn-pu btn-s" href="contact.html?profil=banque" target="_top">Prendre contact</a></div></div>
     </section>
-
-    <!-- API -->
+    <section class="view" id="v-pilot" role="tabpanel" aria-labelledby="t-pilot">
+      <div class="callout am" style="margin-bottom:14px"><span><b>Pilote fictif.</b> Cet écran montre comment un pilote de 12 semaines serait suivi. Aucun pilote réel n’a eu lieu.</span></div>
+      <div class="strip" id="plKpis" style="--n:4"></div>
+      <div class="cols w32"><div class="card"><div class="card-h"><div><h2>Volume avancé par semaine</h2></div></div><div class="card-b"><div class="cv" id="plChart"></div></div></div><div class="card"><div class="card-h"><div><h2>Critères de décision</h2><p>Seuils proposés pour passer à la généralisation</p></div></div><div class="tbl-wrap"><table class="tbl " style="min-width:0"><thead><tr><th>Critère</th><th class="r">Mesuré</th><th class="r">Seuil</th><th>Résultat</th></tr></thead><tbody id="plGoals"></tbody></table></div></div></div>
+      <div class="card mt"><div class="card-h"><h2>Suivi semaine par semaine</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Semaine</th><th class="r">Clients actifs</th><th class="r">Avances</th><th class="r">Volume</th><th class="r">Moyenne</th><th class="r">Part banque</th><th class="r">À l’échéance</th></tr></thead><tbody id="plBody"></tbody></table></div></div>
+    </section>
     <section class="view" id="v-api" role="tabpanel" aria-labelledby="t-api">
-      <div class="api-lead"><p><b>Intégration en 7 appels.</b> Testez ici le parcours complet de l’API, calculé par le moteur Earnly dans votre navigateur. Spécification préliminaire : l’API sera ouverte avec chaque banque partenaire, d’abord en environnement de test.</p><a class="btn btn-pu btn-s" href="api.html" target="_top">Documentation complète →</a></div>
+      <div class="api-lead"><p><b>Intégration en 7 appels.</b> Testez ici le parcours complet de l’API, calculé par le moteur Earnly dans votre navigateur. Spécification préliminaire : l’API sera ouverte avec chaque banque partenaire, d’abord en environnement de test.</p><a class="btn btn-pu btn-s" href="api.html" target="_top">Documentation complète</a></div>
       <div data-api-play></div>
-      <div class="card mt"><div class="card-h"><div><h2>Journal des événements (webhooks)</h2><p>Notifications envoyées au système de la banque · dernières opérations fictives</p></div><span class="live"><i></i>Flux simulé</span></div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Horodatage</th><th>Événement</th><th>Objet</th><th class="r">Montant</th><th>Livraison</th></tr></thead><tbody id="apiLog"></tbody></table></div>
-      </div>
+      <div class="card mt"><div class="card-h"><div><h2>Notifications envoyées à la banque (webhooks)</h2><p>Dernières opérations fictives</p></div></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>Horodatage</th><th>Événement</th><th>Objet</th><th class="r">Montant</th><th>Livraison</th></tr></thead><tbody id="apiLog"></tbody></table></div></div>
     </section>
-
     <!-- Paramètres -->
     <section class="view" id="v-settings" role="tabpanel" aria-labelledby="t-settings">
       <div class="card"><div class="card-b" style="padding-top:0;padding-bottom:0">
@@ -262,6 +179,19 @@
               <tr><td>Abonnement, licence, frais d’intégration</td><td class="r"><b>Aucun</b></td></tr>
             </tbody></table></div>
             <p class="lock" style="margin-top:10px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Taux verrouillés : toute évolution des conditions relève de l’accord contractuel entre la banque et Earnly, et non d’un réglage de la console.</p>
+          </div>
+        </div>
+        <div class="set-grid">
+          <div><h3>Hypothèses de la banque</h3><p>Utilisées par la rentabilité, le risque et la trésorerie. À remplacer par vos paramètres internes.</p></div>
+          <div>
+            <div class="form-grid" id="hyp">
+              <label class="field"><span>Coût de refinancement annuel</span><div class="in-suffix"><input class="in num" data-h="costRate" inputmode="decimal"><em>%</em></div></label>
+              <label class="field"><span>Ligne de financement allouée</span><div class="in-suffix"><input class="in num" data-h="line" inputmode="decimal"><em>M€</em></div></label>
+              <label class="field"><span>Dépréciation phase 1 (0 à 30 jours de retard)</span><div class="in-suffix"><input class="in num" data-h="p1" inputmode="decimal"><em>%</em></div></label>
+              <label class="field"><span>Dépréciation phase 2 (31 à 90 jours)</span><div class="in-suffix"><input class="in num" data-h="p2" inputmode="decimal"><em>%</em></div></label>
+              <label class="field"><span>Dépréciation phase 3 (91 à 180 jours)</span><div class="in-suffix"><input class="in num" data-h="p3" inputmode="decimal"><em>%</em></div></label>
+            </div>
+            <p class="note" id="hypMsg" role="status">Les phases reprennent la logique d’IFRS 9. Au-delà de 180 jours de retard, la créance est passée en perte.</p>
           </div>
         </div>
         <div class="set-grid">
@@ -301,8 +231,11 @@
         </div>
       </div></div>
     </section>
+    </div>
   </main>
 </div>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Recherche"><div class="pal-c"><input id="palQ" type="text" autocomplete="off" spellcheck="false" placeholder="Écran, CL-…, AV-…" role="combobox" aria-expanded="true" aria-controls="palL" aria-label="Rechercher"><ul id="palL" role="listbox"></ul><p>Flèches pour choisir, Entrée pour ouvrir, Échap pour fermer</p></div></div>
 
 <!-- Détail d'une avance -->
 <div class="drawer" id="help" aria-hidden="true">
@@ -315,17 +248,18 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-bg" data-dclose></div>
   <div class="drawer-p" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-    <div class="drawer-h"><div><span class="xs muted">Avance · données fictives</span><h2 id="dTitle" style="font-size:20px;margin-top:2px">—</h2></div><button class="x" type="button" data-dclose aria-label="Fermer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <div class="drawer-h"><div><span class="xs muted" id="dKind">Avance</span><h2 id="dTitle" style="font-size:20px;margin-top:2px">—</h2></div><button class="x" type="button" data-dclose aria-label="Fermer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
     <div class="drawer-b" id="dBody"></div>
   </div>
 </div>
 
 <script src="core.js?v=44"></script>
-<script src="demo-data.js?v=44"></script>
+<script src="demo-data.js?v=45"></script>
+<script src="console-engine.js?v=45"></script>
 <script src="site.js?v=44"></script>
 <script src="fx.js?v=44"></script>
 <script src="anim.js?v=44"></script>
 <script src="api.js?v=44"></script>
-<script src="bank-dashboard.js?v=44"></script>
+<script src="bank-dashboard.js?v=45"></script>
 </body>
 </html>

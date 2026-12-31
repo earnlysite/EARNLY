@@ -27,7 +27,7 @@ Ne modifiez jamais un taux ailleurs que dans `RULES` (objet gelé). Toutes les p
 | `banques.html` | Page commerciale : enjeux, circuit, responsabilités, rémunération, commission, projection, infrastructure, intégration, pilotage, sécurité, partenariat, FAQ, contact |
 | `utilisateurs.html` | Principe, calcul, conditions, plafond, frais, simulateur, sécurité, FAQ |
 | `plateforme.html` | Présentation des interfaces et état d’avancement (fonctionnel / démonstration / à connecter) |
-| `tableau-de-bord.html` | Console bancaire de démonstration : vue générale, avances, remboursements, analyse financière, paramètres |
+| `tableau-de-bord.html` | Console bancaire de démonstration, 16 écrans classés par métier : pilotage, opérations, risques et conformité, finance, projet, administration |
 | `espace-client.html` | Espace client de démonstration : accueil, demande avec double confirmation, activité, profil |
 | `securite.html`, `a-propos.html`, `contact.html` | Pages communes |
 | `mentions-legales.html`, `confidentialite.html`, `cookies.html`, `conditions.html` | Pages juridiques (passages `[à compléter]` en surbrillance) |
@@ -38,10 +38,12 @@ Ne modifiez jamais un taux ailleurs que dans `RULES` (objet gelé). Toutes les p
 ```
 earnly.css     système de design (site)
 app.css        interfaces applicatives (console, espace client)
+console.css    habillage de la console bancaire
 core.js         moteur de calcul + formats (aucune dépendance au DOM)
 simulator.js    simulateur, exemples calculés, tableau des frais, projection banque
 demo-data.js    jeu de données FICTIF de la console (graine fixe)
-bank-dashboard.js  console bancaire
+console-engine.js  calculs de la console : encours, retards, dépréciations, résultat, trésorerie, écritures, contrôles
+bank-dashboard.js  écrans et interactions de la console
 client-app.js   espace client
 site.js         navigation, modales, notifications, formulaires
 chatbot.js      assistant (local ; IA facultative)
@@ -58,7 +60,7 @@ node --test tests/          # tests (Node 18+)
 python3 -m http.server 8080 # aperçu local : http://localhost:8080
 ```
 
-Après chaque mise en ligne, incrémentez `VERSION` dans `sw.js` (actuellement `earnly-v20`).
+Après chaque mise en ligne, incrémentez `VERSION` dans `sw.js` (actuellement `earnly-v45`).
 
 ## Ce qui fonctionne réellement / ce qui reste à connecter
 

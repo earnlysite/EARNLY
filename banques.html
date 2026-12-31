@@ -265,7 +265,7 @@
           <tbody>
             <tr><td><a href="api.html">API</a></td><td>Vos équipes construisent l’écran ; Earnly fournit calcul, enregistrement et suivi par API, en 7 appels.</td><td>Banques disposant d’équipes mobiles internes</td><td><span class="pill am">Spécification v0.9 et bac à sable</span></td></tr>
             <tr><td>Module intégrable</td><td>Un parcours prêt à l’emploi, aux couleurs de la banque, intégré dans l’application existante.</td><td>Mise en service plus rapide, moins de développement</td><td><span class="pill am">Prototype d’interface disponible</span></td></tr>
-            <tr><td>Console de pilotage</td><td>Interface web pour suivre avances, remboursements, revenus et paramètres.</td><td>Directions produit, finance, risques</td><td><span class="pill bl">Démonstration disponible</span></td></tr>
+            <tr><td>Console de pilotage</td><td>Interface web : portefeuille, recouvrement, risque, trésorerie, comptabilité, contrôles et rentabilité.</td><td>Directions produit, finance, risques</td><td><span class="pill bl">Démonstration disponible</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -285,21 +285,21 @@
       <div class="hd c rv">
         <span class="eyebrow pu"><i></i>Outils de pilotage</span>
         <h2 id="pil-t" class="d2">La console, en direct.</h2>
-        <p class="lead">Avances, remboursements, rentabilité, pilote, simulation et API : explorez-la ici même.</p>
+        <p class="lead">Risque, trésorerie, comptabilité, contrôles et rentabilité : chaque métier de la banque y trouve son écran.</p>
       </div>
       <div class="console-tabs rv" role="tablist" aria-label="Écrans de la console">
         <button type="button" role="tab" aria-selected="true" data-ct="vue-generale">Vue générale</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="avances">Avances</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="remboursements">Remboursements</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="analyse">Analyse financière</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="risque">Risque de crédit</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="tresorerie">Trésorerie</button>
         <button type="button" role="tab" aria-selected="false" data-ct="rentabilite">Rentabilité</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="pilote">Pilote</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="simulation">Simulation</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="comptabilite">Comptabilité</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="recouvrement">Recouvrement</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="controles">Contrôles</button>
+        <button type="button" role="tab" aria-selected="false" data-ct="simulation">Étude de rentabilité</button>
         <button type="button" role="tab" aria-selected="false" data-ct="api">API</button>
-        <button type="button" role="tab" aria-selected="false" data-ct="parametres">Paramètres</button>
       </div>
       <div class="browser rv">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="url">console.earnly · Banque de démonstration</span><span class="pill demo">Données fictives</span><a class="btn btn-o btn-xs" href="tableau-de-bord.html" target="_blank" rel="noopener">Plein écran ↗</a></div>
+        <div class="browser-bar is-light"><i></i><i></i><i></i><span class="url">console.earnly · Banque de démonstration</span><span class="pill demo">Données fictives</span><a class="btn btn-o btn-xs" href="tableau-de-bord.html" target="_blank" rel="noopener">Plein écran ↗</a></div>
         <iframe id="consoleFrame" title="Console bancaire Earnly (démonstration)" src="tableau-de-bord.html?embed=1#vue-generale" loading="lazy"></iframe>
       </div>
       <p class="xs muted rv" style="text-align:center;margin-top:14px">Console de démonstration : banque fictive, données générées dans votre navigateur, aucune connexion bancaire.</p>
@@ -444,7 +444,7 @@
 <!--/@footer-->
 <script src="core.js?v=44"></script>
 <script src="simulator.js?v=44"></script>
-<script src="demo-data.js?v=44"></script>
+<script src="demo-data.js?v=45"></script>
 <script>
 /* Aperçus de la console : mêmes données fictives et même moteur que tableau-de-bord.html */
 (function(){var D=window.EarnlyDemo,E=window.Earnly;if(!D||!E)return;var F=E.fmt;

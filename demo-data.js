@@ -1,7 +1,8 @@
 /* Earnly — jeu de données de DÉMONSTRATION (entièrement fictif).
  * Généré dans le navigateur à partir d'une graine fixe : aucune donnée réelle, aucune banque réelle.
- * Chaque avance respecte les règles du moteur (core.js) : montant ≤ 40 % du salaire acquis,
- * frais = 5,5 % (0,5 % Earnly + 5 % banque), remboursement à la date de paie.
+ * Chaque avance respecte les règles du moteur (core.js) : cumul du cycle ≤ 40 % du salaire acquis,
+ * frais = 5,5 % (0,5 % Earnly + 5 % banque), remboursement à la date de paie (jour ouvré).
+ * Un client ayant une échéance dépassée non réglée ne peut pas obtenir de nouvelle avance.
  * À remplacer par l'API de la banque partenaire lors de l'intégration (voir README, « À connecter »).
  */
 (function (root) {
@@ -19,13 +20,21 @@
   function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   // Dates de paie fictives variées selon les clients (jour du mois, borné à la longueur du mois)
   var PAYDAYS = [25, 26, 27, 28, 28, 28, 30, 31, 31, 1, 5, 10];
-  function payOn(y, m, pd) { var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return Date.UTC(y, m, Math.min(pd, last)) / DAY; }
-  function prevPay(d, pd) { pd = pd || PAYDAY; var x = dd(d), y = x.getUTCFullYear(), m = x.getUTCMonth(); var p = payOn(y, m, pd); return p < d ? p : payOn(y, m - 1, pd); }
-  function nextPay(d, pd) { pd = pd || PAYDAY; var x = dd(d), y = x.getUTCFullYear(), m = x.getUTCMonth(); var p = payOn(y, m, pd); return p > d ? p : payOn(y, m + 1, pd); }
+  // Jours de fermeture des paiements interbancaires (calendrier TARGET) : week-ends, 1er janvier, vendredi saint, lundi de Pâques, 1er mai, 25 et 26 décembre
+  function easter(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1) / DAY; }
+  var HOL = {};
+  for (var hy = now.getFullYear() - 2; hy <= now.getFullYear() + 1; hy++) { var es = easter(hy);[es - 2, es + 1, Date.UTC(hy, 0, 1) / DAY, Date.UTC(hy, 4, 1) / DAY, Date.UTC(hy, 11, 25) / DAY, Date.UTC(hy, 11, 26) / DAY].forEach(function (n) { HOL[n] = 1; }); }
+  function closed(n) { var wd = dd(n).getUTCDay(); return wd === 0 || wd === 6 || !!HOL[n]; }
+  // Paie tombant un jour de fermeture : versée le jour ouvré précédent
+  function payOn(y, m, pd) { var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), p = Date.UTC(y, m, Math.min(pd, last)) / DAY; while (closed(p)) p--; return p; }
+  function workday(n) { while (closed(n)) n++; return n; }
+  function prevPay(d, pd) { pd = pd || PAYDAY; var x = dd(d), y = x.getUTCFullYear(), m = x.getUTCMonth(); for (var k = 1; k > -3; k--) { var p = payOn(y, m + k, pd); if (p < d) return p; } }
+  function nextPay(d, pd) { pd = pd || PAYDAY; var x = dd(d), y = x.getUTCFullYear(), m = x.getUTCMonth(); for (var k = 0; k < 3; k++) { var p = payOn(y, m + k, pd); if (p > d) return p; } }
 
   /* Clients fictifs (identifiants pseudonymisés, pas de noms) */
-  var CLIENTS = [];
-  for (var c = 0; c < 1460; c++) CLIENTS.push({ id: 'CL-' + String(10000 + Math.floor(rnd() * 89999)), salary: Math.round((1450 + Math.pow(rnd(), 1.4) * 2600) / 10) * 10, payday: PAYDAYS[Math.floor(rnd() * PAYDAYS.length)] });
+  var CLIENTS = [], used = {};
+  function newId() { var id; do { id = 'CL-' + String(10000 + Math.floor(rnd() * 89999)); } while (used[id]); used[id] = 1; return id; }
+  for (var c = 0; c < 1460; c++) CLIENTS.push({ id: newId(), ops: [], salary: Math.round((1450 + Math.pow(rnd(), 1.4) * 2600) / 10) * 10, payday: PAYDAYS[Math.floor(rnd() * PAYDAYS.length)] });
 
   var NWD = 50, NWE = 17;
   var ops = [], seq = 400000;
@@ -37,21 +46,31 @@
       var cl = CLIENTS[Math.floor(rnd() * CLIENTS.length)];
       var elapsed = Math.min(30, d - prevPay(d, cl.payday));
       if (elapsed < 8 && rnd() < 0.45) continue; // demandes plus rares en début de cycle
-      var q = E.quote({ salary: cl.salary, days: elapsed, amount: 0 });
+      var due = nextPay(d, cl.payday), already = 0, blocked = false;
+      for (var h = cl.ops.length - 1; h >= 0 && h >= cl.ops.length - 12; h--) {
+        var x = cl.ops[h];
+        if (x.due === due) already += x.amount;
+        if (x.due < d && (x.repaidDay == null || x.repaidDay > d)) blocked = true;
+      }
+      if (blocked) continue; // échéance dépassée non réglée : accès suspendu
+      var q = E.quote({ salary: cl.salary, days: elapsed, alreadyAdvanced: already, amount: 0 });
       if (q.available < 20) continue;
       var amount = Math.max(20, Math.min(Math.floor(q.available / 10) * 10, Math.round((20 + Math.pow(rnd(), 1.45) * 430) / 10) * 10));
-      var f = E.fees(amount), due = nextPay(d, cl.payday);
+      var f = E.fees(amount);
       var o = {
-        id: 'AV-' + (seq++), client: cl.id, day: d, salary: cl.salary, days: elapsed,
+        id: 'AV-' + (seq++), client: cl.id, day: d, salary: cl.salary, payday: cl.payday, days: elapsed, already: already,
         earned: q.earned, ceiling: q.ceiling, amount: amount, fee: f.total, feeEarnly: f.earnly, feeBank: f.bank,
         toRepay: E.round2(amount + f.total), due: due, repaidDay: null, status: 'pending', channel: rnd() < 0.82 ? 'Application mobile' : 'Espace web'
       };
       if (due <= today) {
-        var r = rnd();
-        if (r < 0.968) { o.repaidDay = due; o.status = 'repaid'; }
-        else if (r < 0.992) { var late = due + 1 + Math.floor(rnd() * 12); if (late <= today) { o.repaidDay = late; o.status = 'repaid_late'; } else o.status = 'late'; }
-        else o.status = today - due > 30 ? 'unpaid' : 'late';
+        // Risque fictif un peu plus élevé quand le plafond est très utilisé et le salaire plus bas
+        var risk = (0.55 + 0.75 * (already + amount) / q.ceiling) * (cl.salary < 1900 ? 1.25 : cl.salary > 2800 ? 0.75 : 1), r = rnd(), r2 = rnd();
+        if (r < 0.008 * risk) { var rec = r2 < 0.4 ? workday(due + 32 + Math.floor(r2 / 0.4 * 100)) : null; if (rec != null && rec <= today) o.repaidDay = rec; }
+        else if (r < 0.034 * risk) { var late = workday(due + 1 + Math.floor(Math.pow(r2, 2) * 26)); if (late <= today) o.repaidDay = late; }
+        else o.repaidDay = due;
+        o.status = o.repaidDay != null ? (o.repaidDay > due ? 'repaid_late' : 'repaid') : due === today ? 'pending' : today - due > 30 ? 'unpaid' : 'late';
       }
+      cl.ops.push(o);
       ops.push(o);
     }
   }
@@ -63,8 +82,8 @@
   /* Statut d'une avance à une date donnée (pour les analyses sur période passée) */
   function statusAt(o, t) {
     if (t == null || t >= today) return o.status;
-    if (o.due > t) return 'pending';
     if (o.repaidDay != null && o.repaidDay <= t) return o.repaidDay > o.due ? 'repaid_late' : 'repaid';
+    if (o.due >= t) return 'pending';
     return t - o.due > 30 ? 'unpaid' : 'late';
   }
   function statusPill(o, t) { var s = STATUS[statusAt(o, t)]; return '<span class="pill ' + s[1] + '">' + s[0] + '</span>'; }
@@ -146,6 +165,6 @@
   function iso(n) { return dd(n).toISOString().slice(0, 10); }
   function fromIso(s) { return Math.floor(Date.parse(s + 'T00:00:00Z') / DAY); }
 
-  root.EarnlyDemo = { W: W, BANK_CLIENTS: BANK_CLIENTS, ops: ops, today: today, first: today - HIST, PAYDAY: PAYDAY, STATUS: STATUS, statusAt: statusAt, statusPill: statusPill,
-    aggregate: aggregate, series: series, barSVG: barSVG, fdate: fdate, iso: iso, fromIso: fromIso, prevPay: prevPay, nextPay: nextPay };
+  root.EarnlyDemo = { W: W, BANK_CLIENTS: BANK_CLIENTS, ops: ops, clients: CLIENTS, today: today, first: today - HIST, PAYDAY: PAYDAY, STATUS: STATUS, statusAt: statusAt, statusPill: statusPill,
+    aggregate: aggregate, series: series, barSVG: barSVG, fdate: fdate, iso: iso, fromIso: fromIso, prevPay: prevPay, nextPay: nextPay, closed: closed };
 })(typeof window !== 'undefined' ? window : globalThis);
